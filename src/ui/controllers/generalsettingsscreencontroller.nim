@@ -114,8 +114,11 @@ proc registerControllerCallbacks(self: GeneralSettingsScreenController) {.impl: 
     "options.fov.format", SettingsScreenControllerBase.defaultProgressSliderOptionLabeller)
   self.setUpCallbacksForStepOption(OptionID(20), "render_distance", proc (value: int32): string {.closure, raises: [].} = renderDistanceLabel(value), true, true)
   self.setUpCallbacksForStepOption(OptionID(54), "vr_render_distance", proc (value: int32): string {.closure, raises: [].} = renderDistanceLabel(value), true, true)
-  self.setUpCallbacksForStepOption(OptionID(37), "max_framerate", proc (value: int32): string {.closure, raises: [].} =
-    I18n.get(if value > 0: "options.maxFramerateFormat" else: "options.framerateLimit.max", @[$value]), true, true)
+  self.setUpCallbacksForStepOption(OptionID.maxFramerate, "max_framerate", proc (value: int32): string {.closure, raises: [].} =
+    case value
+    of 0: "V-Sync"
+    of -1: "∞"
+    else: $value, true, true)
   self.setUpCallbacksForDropdownOption(OptionID(121), "dev_debug_hud_dropdown",
     nameMap([("#debug_hud_radio_off", 0'i32), ("#debug_hud_radio_basic", 1'i32), ("#debug_hud_radio_workerthreads", 2'i32),
       ("#debug_hud_radio_renderchunks", 3'i32), ("#debug_hud_radio_debugtextures", 4'i32)]),
@@ -131,7 +134,8 @@ proc registerControllerCallbacks(self: GeneralSettingsScreenController) {.impl: 
     discard self.model.getOptions()
     Options.mOptions[OptionID(86)].getValues().len > 1, always)
   self.setUpCallbacksForBooleanOption(OptionID(35), "texel_aa", true)
-  self.bindBool(initStringHash("#show_texel_aa"), proc (): bool {.closure, raises: [].} = false, always)
+  let showTexelAA = not defined(android) and (desktopTexelAA or Gl.isOpenGLES3())
+  self.bindBool(initStringHash("#show_texel_aa"), proc (): bool {.closure, raises: [].} = showTexelAA, always)
   self.setUpCallbacksForFloatOption(OptionID(21), "particle_render_distance", SettingsScreenControllerBase.defaultOptionFormat, SettingsScreenControllerBase.defaultProgressSliderOptionLabeller, true)
   self.setUpCallbacksForFloatOption(OptionID(49), "vr_particle_render_distance", SettingsScreenControllerBase.defaultOptionFormat, SettingsScreenControllerBase.defaultProgressSliderOptionLabeller, true)
   self.setUpCallbacksForDropdownOption(OptionID(2), "third_person_dropdown",

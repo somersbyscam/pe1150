@@ -1,6 +1,8 @@
 import std/[bitops, locks, typetraits]
 import api
 
+const sectionsPerPage = 8
+
 type
   SectionSlot = object
     value: SubChunk
@@ -9,7 +11,9 @@ type
   SectionPage = object
     prev, next: ptr SectionPage
     available: uint32
-    slots: array[32, SectionSlot]
+    slots: array[sectionsPerPage, SectionSlot]
+
+const allAvailable = (1'u32 shl sectionsPerPage) - 1
 
 static:
   doAssert supportsCopyMem(SectionSlot)
@@ -47,7 +51,7 @@ proc allocateSection*(): ptr SubChunk =
       page = allocatePage(csize_t(sizeof(SectionPage)))
       if page == nil:
         raise newException(OutOfMemDefect, "cannot allocate terrain sections")
-      page.available = high(uint32)
+      page.available = allAvailable
       link(page)
     let index = countTrailingZeroBits(page.available)
     let slot = addr page.slots[index]
@@ -65,6 +69,6 @@ proc releaseSection*(section: ptr SubChunk) =
     if page.available == 0:
       link(page)
     page.available = page.available or slot.bit
-    if page.available == high(uint32):
+    if page.available == allAvailable:
       unlink(page)
       freePage(page)

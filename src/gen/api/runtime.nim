@@ -3223,6 +3223,7 @@ var
   nbGlBindTextureHook*: proc (target: uint32, texture: uint32) {.nimcall, raises: [].}
   nbGlBlendFuncHook*: proc (sfactor: uint32, dfactor: uint32) {.nimcall, raises: [].}
   nbGlBlendFuncSeparateHook*: proc (srcRgb: uint32, dstRgb: uint32, srcAlpha: uint32, dstAlpha: uint32) {.nimcall, raises: [].}
+  desktopTexelAA*: bool
   nbGlBlitFramebufferHook*: proc (srcX0: int32, srcY0: int32, srcX1: int32, srcY1: int32, dstX0: int32, dstY0: int32, dstX1: int32, dstY1: int32, mask: uint32, filter: uint32) {.nimcall, raises: [].}
   nbGlBufferDataHook*: proc (target: uint32, size: int32, data: pointer, usage: uint32) {.nimcall, raises: [].}
   nbGlBufferSubDataHook*: proc (target: uint32, offset: int32, size: int32, data: pointer) {.nimcall, raises: [].}

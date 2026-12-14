@@ -132,7 +132,8 @@ method swapBuffers*(self: AppPlatformWinClient) =
     timer.frameTime = -begin
     if timer.parent != nil:
       timer.parent.time = begin + timer.parent.time
-    discard eglSwapInterval(self.engine.display, if MceRendererSettings.instance.unk30: 1 else: 0)
+    let vsync = MceRendererSettings.instance.unk30 and Options.mOptions[OptionID.maxFramerate].getInt() == 0
+    discard eglSwapInterval(self.engine.display, int32(vsync))
     discard eglSwapBuffers(self.engine.display, self.engine.surface)
     var discardColor = [0x1800'u32]
     Mce.glInvalidateFramebufferMCE(0x8d40, 1, addr discardColor[0])

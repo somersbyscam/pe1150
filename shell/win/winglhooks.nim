@@ -215,6 +215,7 @@ proc swapBuffersHook(display: pointer, surface: pointer): bool {.nimcall, raises
 proc installGlHooks*(wanted: GlPresentation) =
   presentation = if wanted == gpEs3 and canPresentEs3(): gpEs3 else: gpEs2
   let es3 = presentation == gpEs3
+  desktopTexelAA = es3 or (not caps.es and caps.glslEs3 != 0)
   vendorText = caps.vendor
   rendererText = caps.renderer
   if caps.es:
@@ -376,11 +377,12 @@ proc installGlHooks*(wanted: GlPresentation) =
     nbGlRenderbufferStorageHook = proc (target: uint32, internalformat: uint32, width: int32, height: int32) {.nimcall, raises: [].} =
       wingl.glRenderbufferStorage(target, renderbufferFormat(internalformat), width, height)
 
-  if es3:
+  if es3 or (not caps.es and caps.fbo == fkCore and caps.blit and caps.multisample):
     nbGlBlitFramebufferHook = proc (srcX0: int32, srcY0: int32, srcX1: int32, srcY1: int32, dstX0: int32, dstY0: int32, dstX1: int32, dstY1: int32, mask: uint32, filter: uint32) {.nimcall, raises: [].} =
       wingl.glBlitFramebuffer(srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter)
     nbGlRenderbufferStorageMultisampleHook = proc (target: uint32, samples: int32, internalformat: uint32, width: int32, height: int32) {.nimcall, raises: [].} =
       wingl.glRenderbufferStorageMultisample(target, samples, renderbufferFormat(internalformat), width, height)
+  if es3:
     nbGlTexStorage2DHook = proc (target: uint32, levels: int32, internalformat: uint32, width: int32, height: int32) {.nimcall, raises: [].} =
       wingl.glTexStorage2D(target, levels, internalformat, width, height)
     if wingl.glTexStorage2DMultisample != nil:

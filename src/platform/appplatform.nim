@@ -18,7 +18,10 @@ proc textureFromImage(image: var MceImageBuffer): MceTextureContainer =
   result.setImage(image, 0'u32)
 
 proc supportsMSAA(self: AppPlatform): bool {.impl: "appplatform_supportsMSAA".} =
-  false
+  when defined(android):
+    false
+  else:
+    IntOption(Options.mOptions[OptionID.msaa]).values.len > 1
 
 proc getPlatformDpi(self: AppPlatform): int32 {.impl: "appplatform_getPlatformDpi".} =
   0

@@ -127,13 +127,14 @@ proc tick(self: LeafBlock, region: BlockSource, pos: BlockPos, random: var Rando
   let decaying = stateBool(self, 0x27, data)
   let persistent = stateBool(self, 0x1d, data)
   if not persistent and decaying:
-    var cells: array[32 * 32 * 32, int32]
     let center = initVec3(pos)
     var box = initAABB()
     box.set(center, center)
     let grown = box.grow(Vec3(x: 5'f32, y: 5'f32, z: 5'f32))
     if region.hasChunksAt(grown):
-      template at(x, y, z: int): int = (x + 16) * 1024 + (y + 16) * 32 + (z + 16)
+      # one border cell surrounds the decay search
+      var cells: array[11 * 11 * 11, int8]
+      template at(x, y, z: int): int = (x + 5) * 121 + (y + 5) * 11 + (z + 5)
       for dx in -4 .. 4:
         for dy in -4 .. 4:
           for dz in -4 .. 4:
@@ -144,7 +145,7 @@ proc tick(self: LeafBlock, region: BlockSource, pos: BlockPos, random: var Rando
               cells[at(dx, dy, dz)] = -2
             else:
               cells[at(dx, dy, dz)] = -1
-      for pass in 1'i32 .. 4:
+      for pass in 1'i8 .. 4:
         for dx in -4 .. 4:
           for dy in -4 .. 4:
             for dz in -4 .. 4:

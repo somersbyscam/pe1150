@@ -1132,23 +1132,20 @@ proc relightCoord(rl: SubChunkRelighter, x, y, z: int32): uint32 =
 
 proc generateOriginalLightingSubChunk(self: LevelChunk, region: BlockSource, index: uint32) {.impl: "levelchunk_generateOriginalLightingSubChunk".} =
   var rl = initSubChunkRelighter(region, index, self.position, false, false)
-  for z in 0x10'i32 .. 0x1f'i32:
-    for x in 0x10'i32 .. 0x1f'i32:
-      for y in 0x10'i32 .. 0x1f'i32:
-        let c = relightCoord(rl, x, y, z)
-        let sub = rl.subChunks[(c shr (rl.coordMasks[11] and 0x1f)) and rl.coordMasks[7]][
-          (c shr (rl.coordMasks[10] and 0x1f)) and rl.coordMasks[7]][
-          (c shr (rl.coordMasks[9] and 0x1f)) and rl.coordMasks[7]]
+  for z in 0'i32 ..< 16:
+    for x in 0'i32 ..< 16:
+      let column = (x shl 8) or (z shl 4)
+      for y in 0'i32 ..< 16:
+        let sub = rl.subChunks[1][1][1]
         var id = rl.airId
         var light = rl.defaultLight
         if not sub.isNil:
-          let idx = ((rl.coordMasks[4] and c) shr (rl.coordMasks[5] and 0x1f)) or
-            ((rl.coordMasks[1] and c) shr (rl.coordMasks[2] and 0x1f)) or (rl.coordMasks[0] and c)
+          let idx = column or y
           id = sub.blocks[idx]
           light = sub.light[idx]
         let emission = Block.mLightEmission[id].value and 0xf
         if (light shr 4) != Brightness.MIN.value or emission != Brightness.MIN.value:
-          rl.setAndPropagateLight(Pos(x: x, y: y, z: z), (light and 0xf0) or emission)
+          rl.setAndPropagateLight(Pos(x: x + 16, y: y + 16, z: z + 16), (light and 0xf0) or emission)
   rl.runPropagation()
   destruct(rl)
 

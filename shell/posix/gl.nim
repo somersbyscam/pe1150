@@ -11,7 +11,10 @@ else:
 proc eglDisplay*(): pointer {.importc: "eglGetCurrentDisplay", header: "<EGL/egl.h>".}
 proc eglSurface*(kind: int32): pointer {.importc: "eglGetCurrentSurface", header: "<EGL/egl.h>".}
 proc lookup(name: cstring): pointer {.importc: "eglGetProcAddress", header: "<EGL/egl.h>".}
-proc swapInterval(display: pointer, interval: int32): uint32 {.importc: "eglSwapInterval", header: "<EGL/egl.h>".}
+when defined(android):
+  proc swapInterval(display: pointer, interval: int32): uint32 {.importc: "eglSwapInterval", header: "<EGL/egl.h>".}
+else:
+  proc swapInterval(interval: cint): cint {.importc: "SDL_GL_SetSwapInterval", cdecl.}
 
 macro bindGl(hook: typed): untyped =
   let symbol = newLit("gl" & hook.strVal[4 .. ^5])
@@ -67,7 +70,9 @@ proc installGlHooks*() =
   nbGladImgMultisampledRenderToTextureHook = proc (): bool =
     glHasFramebufferTexture2DMultisampleImg() and glHasRenderbufferStorageMultisampleImg()
   nbEglGetProcAddressHook = proc (name: cstring): pointer = lookup(name)
-  nbEglSwapIntervalHook = proc (display: pointer, interval: int32): bool = swapInterval(display, interval) != 0
+  nbEglSwapIntervalHook = proc (display: pointer, interval: int32): bool =
+    when defined(android): swapInterval(display, interval) != 0
+    else: swapInterval(interval) == 0
   # the activity presents each frame
   nbEglSwapBuffersHook = proc (display, surface: pointer): bool = true
   bindGl nbGlActiveTextureHook

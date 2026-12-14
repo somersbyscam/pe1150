@@ -2244,6 +2244,8 @@ proc construct(self: var MceFeatureSupportOGL) {.impl: "mce_constructV52".} =
       rendererName.find("PowerVR Rogue G6200") >= 0 or rendererName.find("PowerVR Rogue GX6250") >= 0
     if not blocked:
       multisample = glHasRenderbufferStorageMultisample()
+  when defined(windows):
+    multisample = glHasRenderbufferStorageMultisample() and nbGlBlitFramebufferHook != nil
   self.features[1] = multisample
   self.features[2] = false
   self.features[3] = self.unk8 != 0
@@ -3038,7 +3040,9 @@ proc construct(self: MceShaderProgramOGL, shaderType: MceShaderType, source: var
   var lengths: array[2, int32]
   var last = 0
   if processed.startsWith("// __multiversion__"):
-    sources[0] = if Gl.isOpenGLES3(): cstring("#version 300 es\n") else: cstring("#version 100\n")
+    let aaShader = desktopTexelAA and (MceRendererSettings.instance.unk31 or
+      MceRendererSettings.instance.sampleDescription.count > 1)
+    sources[0] = if aaShader or Gl.isOpenGLES3(): cstring("#version 300 es\n") else: cstring("#version 100\n")
     last = 1
   sources[last] = cstring(processed)
   for i in 0 .. last:

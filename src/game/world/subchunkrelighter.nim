@@ -123,8 +123,14 @@ proc propagateLight(self: var SubChunkRelighter, coord: uint32) {.impl: "subchun
 
 proc checkAndAddToQueue(self: var SubChunkRelighter, coord: uint32, a1: int32, a2: int32) {.impl: "subchunkrelighter_checkAndAddToQueue".} =
   var c = coord
-  let pair = self.lightAt(c)
-  let id = self.idAt(c)
+  let sub = self.subChunks[self.scX(c)][self.scZ(c)][self.scY(c)]
+  let idx = self.blockIndex(c)
+  let pair = if sub == nil: self.defaultLight else: sub.light[idx]
+  # each step attenuates light by at least one
+  if ((c and self.coordMasks[13]) == 0 or a1 <= int32(pair shr 4) + 1) and
+      ((c and self.coordMasks[12]) == 0 or a2 <= int32(pair and 0xf) + 1):
+    return
+  let id = if sub == nil: self.airId else: sub.blocks[idx]
   var lb = int32(bv(Block.mLightBlock[id]))
   if lb == 0:
     lb = 1

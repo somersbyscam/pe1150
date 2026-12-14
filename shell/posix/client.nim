@@ -11,6 +11,7 @@ var
   importJob: ImportJob
   client: AppPlatformPosix
   touches: array[12, Touch]
+  appliedInterval = -1'i32
   focused = true
 
 proc releaseTouches() =
@@ -118,6 +119,7 @@ proc engineContext(self: AppPlatformPosix): var AppContext =
   cast[ptr AppContext](addr self.engine.display)[]
 
 proc attachDisplay(self: AppPlatformPosix) =
+  appliedInterval = -1
   self.engine.display = eglDisplay()
   self.engine.surface = eglSurface(0x3059)
   self.engine.unk18 = 1
@@ -130,6 +132,7 @@ proc clientResize*(width, height, dpi: int32) =
   client.engine.width = width
   client.engine.height = height
   client.densityDpi = max(1'i32, dpi)
+  appliedInterval = -1
   client.engine.display = eglDisplay()
   client.engine.surface = eglSurface(0x3059)
   client.hardwareInformation.unk24 = width
@@ -233,6 +236,11 @@ proc clientFrame*(): bool =
   while AppPlatform_android.nativeCallQueue.tryDequeue(task):
     task()
   client.game.update()
+  let interval = int32(Options.mOptions[OptionID.maxFramerate].getInt() == 0)
+  if interval != appliedInterval:
+    if not eglSwapInterval(client.engine.display, interval):
+      shellLog("could not set swap interval to " & $interval)
+    appliedInterval = interval
   if importJob != nil and importJob.done:
     client.game.finishImport(importJob)
     if importJob.error.len > 0:

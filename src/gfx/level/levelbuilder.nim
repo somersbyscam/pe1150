@@ -274,12 +274,10 @@ proc scheduleChunksForBuildAndCull(self: LevelBuilder, cameraPos: Vec3, a1: bool
             let dark = chunk.isAllDark() and not chunk.isSkyLit()
             e.flags = (e.flags and 0xbf) or (uint8(ord(dark)) shl 6)
             e[].updateVisibilityMatrix(chunk.visibility)
-            if chunk.isDirty(Tick(t: cast[uint64](self.levelRenderer.ticks)), 0, 0):
-              if not chunk.isReady():
-                continue
-            else:
+            # the previous mesh stays visible while its replacement builds
+            if not chunk.isPending():
               e.flags = e.flags or 0x20
-          elif not chunk.isReady():
+          else:
             continue
           current = e.flags
         if (current and 1) == 0:
@@ -347,7 +345,8 @@ proc cullerIsVisible(self: LevelBuilder, bb: AABB): bool {.impl: "levelbuilder_c
 
 proc tryRebuild(self: LevelBuilder, chunk: var Boxed_RenderChunk, cameraPos: Vec3, a2: bool) {.impl: "levelbuilder_tryRebuild".} =
   let rc = chunk.value
-  if rc.isBuildState(RenderChunkBuildState(1)):
+  # the sorter still reads the current face lists
+  if rc.sorter != nil or rc.isBuildState(RenderChunkBuildState(1)):
     return
   var rebuild = false
   if rc.isDirty(Tick(t: cast[uint64](self.levelRenderer.ticks)), 0, 10) and not rc.isBuildState(RenderChunkBuildState(1)):

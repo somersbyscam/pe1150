@@ -93,6 +93,12 @@ proc seesSkyDirectly(self: RenderChunkBuilder, chunk: RenderChunk, region: Block
 proc sortBlocks(self: RenderChunkBuilder, region: BlockSource, chunk: RenderChunk, visibility: VisibilityExtimator, a3: bool): bool {.impl: "renderchunkbuilder_sortBlocks".} =
   var lo = chunk.getPosition()
   var hi = BlockPos(x: lo.x +% 0x10, y: lo.y +% 0x10, z: lo.z +% 0x10)
+  var section: ptr SubChunk
+  if not self.guiRendering and ((lo.x or lo.y or lo.z) and 15) == 0 and
+      lo.y >= 0 and hi.y <= int32(region.maxHeight):
+    let column = region.getChunkAt(lo)
+    if column != nil and uint32(lo.y shr 4) < column.subChunkCount:
+      section = column.subChunks[lo.y shr 4]
   if self.guiRendering and not self.buildBoundingBox.isEmpty():
     let bmin = initBlockPos(self.buildBoundingBox.min)
     if lo.x < bmin.x: lo.x = bmin.x
@@ -107,10 +113,12 @@ proc sortBlocks(self: RenderChunkBuilder, region: BlockSource, chunk: RenderChun
     p.z = lo.z
     while p.z < hi.z:
 
+      let base = ((p.x and 15) shl 8) or ((p.z and 15) shl 4)
       var dark = self.propagatedBrightness(region, BlockPos(x: p.x, y: p.y +% 1, z: p.z))
       p.y = lo.y
       while p.y < hi.y:
-        let blk = region.getBlock(p)
+        let blk = if section == nil: region.getBlock(p)
+                  else: Block.mBlocks[section.blocks[base or (p.y and 15)]]
         if not blk.isType(Block.mAir):
           if visibility != nil:
             visibility.setBlock(p, blk)

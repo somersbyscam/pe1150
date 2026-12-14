@@ -804,6 +804,8 @@ proc init(self: MinecraftGame) {.impl: "minecraftgame_init".} =
     discard self.textures.loadTexture(self.skinRepository.getCustomSkinLocation(), false)
   self.textures.loadList(ResourceLocation(path: "startup.images", fileSystem: ResourceFileSystem(1), unk8: ""), true)
   self.textures.loadList(ResourceLocation(path: "background.images", fileSystem: ResourceFileSystem(1), unk8: ""), true)
+  when not defined(android):
+    MceRendererSettings.instance.unk31 = (desktopTexelAA or Gl.isOpenGLES3()) and Options.mOptions[OptionID.texelAA].getBool()
   self.reloadShaders(false)
   ScreenRenderer.singleton()[].reloadResources(self.textures)
   self.guiData = newGuiData(self.clientInstances[0])
@@ -1470,15 +1472,18 @@ proc update(self: MinecraftGame) {.impl: "minecraftgame_update".} =
   self.endFrame()
   self.screenStack[].resetScreenChangeDirtyFlag()
   let maxFramerate = Options.mOptions[OptionID.maxFramerate].getInt()
-  if 0 < maxFramerate:
+  if maxFramerate > 0:
+    let period = 1.0 / float64(maxFramerate)
     let now = getTimeS()
-    var one = 1.0
-    var thousand = 1000.0
-    let ms = float32(((one / float64(maxFramerate) - now) + self.lastFrameTime) * thousand)
-    if 0'f32 < ms:
-      let sec = ftoi64(0.001'f32 * ms)
-      let nsec = ftoi64((float32(sec) * -1000'f32 + ms) * 1000000'f32)
-      nanosleepPort(cast[int32](uint32(sec and 0xffffffff)), cast[int32](uint32(nsec and 0xffffffff)))
+    # compensate for sleep granularity without catching up after stalls
+    let deadline = self.frameDeadline + period
+    if deadline > now and deadline <= now + period:
+      nanosleepPort(0, int32((deadline - now) * 1e9))
+      self.frameDeadline = deadline
+    else:
+      self.frameDeadline = now
+  else:
+    self.frameDeadline = 0
   self.lastFrameTime = getTimeS()
   scope.endScope()
 

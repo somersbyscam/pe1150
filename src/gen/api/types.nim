@@ -915,6 +915,7 @@ type
     clientRandomId*: uint64
     localKeys*: PrivateKeyManager
     localCertificate*: Certificate
+    frameDeadline*: float64
   RemotePlayer* = ref object of Player
     regionListener*: LocalPlayerRegionListener
     unk1214*: int32

@@ -132,7 +132,6 @@ const char *gameOpen(const char *driver, const char *title, const char *icon) {
         }
         stbi_image_free(pixels);
     }
-    SDL_GL_SetSwapInterval(1);
     SDL_StopTextInput();
     focused = (SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS) != 0;
     return NULL;

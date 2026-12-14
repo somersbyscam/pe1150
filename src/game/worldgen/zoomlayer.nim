@@ -12,7 +12,13 @@ proc fillArea(self: ZoomLayer, data: var LayerData, x: int32, z: int32, width: i
   let pz = ashr(z, 1)
   self.parent.fillArea(data, px, pz, pw, hh + 2)
   let stride = hw * 2 + 2
-  var tmp = newSeq[int32](max(1024, int(stride) * (int(hh) * 2 + 3) + 4))
+  var tile {.noinit.}: array[1024, int32]
+  var large: seq[int32]
+  var tmp = cast[ptr UncheckedArray[int32]](addr tile[0])
+  let count = int(stride) * (int(hh) * 2 + 2)
+  if count > tile.len:
+    large = newSeqUninit[int32](count)
+    tmp = cast[ptr UncheckedArray[int32]](addr large[0])
   let front = cast[ptr UncheckedArray[int32]](data.front)
   if hh != -1 and hw > -1:
     for j in 0'i32 .. hh:
@@ -36,8 +42,8 @@ proc fillArea(self: ZoomLayer, data: var LayerData, x: int32, z: int32, width: i
   var off = int(z and 1) * int(stride)
   for j in 0 ..< int(height):
     let s = off or int(x and 1)
-    for i in 0 ..< int(width):
-      back[j * int(width) + i] = tmp[s + i]
+    if width > 0:
+      copyMem(addr back[j * int(width)], addr tmp[s], int(width) * sizeof(int32))
     off += int(stride)
   data.swap()
 

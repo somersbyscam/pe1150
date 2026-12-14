@@ -197,8 +197,16 @@ proc endRebuild(self: RenderChunk, cameraPos: Vec3): RenderChunkBuilder {.impl: 
         self.mesh.assign(built)
         built.destruct()
       self.quadCount = uint32(tess.unk90.len)
-      for i in 0 .. 6:
-        self.facingQuads[i].setLen(0)
+      var sizes: array[7, int]
+      for face in tess.unk90:
+        inc sizes[face]
+      for i, size in sizes:
+        if size == 0:
+          self.facingQuads[i] = @[]
+        elif self.facingQuads[i].len < size or self.facingQuads[i].len > size * 2:
+          self.facingQuads[i] = newSeqOfCap[uint32](size)
+        else:
+          self.facingQuads[i].setLen(0)
       for i in 0 ..< tess.unk90.len:
         self.facingQuads[cast[int8](tess.unk90[i])].add(uint32(i))
       tess.setOffset(0.0'f32, 0.0'f32, 0.0'f32)
@@ -292,6 +300,12 @@ proc sortFaces(self: RenderChunk) {.impl: "renderchunk_sortFaces".} =
   sorter.indices32.setLen(0)
   var total = 0'i32
   for layer in 0'u32 .. 9'u32:
+    self.sortRanges[layer].start = total
+    let first = cast[uint32](self.renderLayerRanges[layer].start)
+    let count = cast[uint32](self.renderLayerRanges[layer].count)
+    if count == 0:
+      self.sortRanges[layer].count = 0
+      continue
     var order: array[7, int]
     var n = 0
     if (layer or 1) == 9 or layer - 5 < 2:
@@ -327,15 +341,14 @@ proc sortFaces(self: RenderChunk) {.impl: "renderchunk_sortFaces".} =
         inc n
       order[n] = 6
       inc n
-    self.sortRanges[layer].start = total
-    let first = cast[uint32](self.renderLayerRanges[layer].start)
-    let count = cast[uint32](self.renderLayerRanges[layer].count)
     for k in 0 ..< n:
       let face = order[k]
       for j in 0 ..< self.facingQuads[face].len:
         let quad = self.facingQuads[face][j]
         let index = quad * 6
-        if first <= index and index < first + count:
+        if index >= first + count:
+          break
+        if first <= index:
           let base = quad shl 2
           if self.indexSize == 2:
             let b = uint16(base and 0xffff)

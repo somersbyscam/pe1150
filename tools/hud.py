@@ -3,39 +3,52 @@ import re
 
 
 LABELS = {
-    "bg_BG": ("Меню за отстраняване на грешки", "Показване на координатите"),
-    "cs_CZ": ("Nabídka ladění", "Zobrazit souřadnice"),
-    "da_DK": ("Fejlfindingsmenu", "Vis koordinater"),
-    "de_DE": ("Debug-Menü", "Koordinaten anzeigen"),
-    "el_GR": ("Μενού εντοπισμού σφαλμάτων", "Εμφάνιση συντεταγμένων"),
-    "en_GB": ("Debug menu", "Show coordinates"),
-    "en_US": ("Debug menu", "Show coordinates"),
-    "es_ES": ("Menú de depuración", "Mostrar coordenadas"),
-    "es_MX": ("Menú de depuración", "Mostrar coordenadas"),
-    "fi_FI": ("Virheenkorjausvalikko", "Näytä koordinaatit"),
-    "fr_CA": ("Menu de débogage", "Afficher les coordonnées"),
-    "fr_FR": ("Menu de débogage", "Afficher les coordonnées"),
-    "hu_HU": ("Hibakeresési menü", "Koordináták megjelenítése"),
-    "id_ID": ("Menu debug", "Tampilkan koordinat"),
-    "it_IT": ("Menu di debug", "Mostra coordinate"),
-    "ja_JP": ("デバッグメニュー", "座標を表示"),
-    "ko_KR": ("디버그 메뉴", "좌표 표시"),
-    "nb_NO": ("Feilsøkingsmeny", "Vis koordinater"),
-    "nl_NL": ("Debugmenu", "Coördinaten weergeven"),
-    "pl_PL": ("Menu debugowania", "Pokaż współrzędne"),
-    "pt_BR": ("Menu de depuração", "Mostrar coordenadas"),
-    "pt_PT": ("Menu de depuração", "Mostrar coordenadas"),
-    "ru_RU": ("Дебаг меню", "Показывать координаты"),
-    "sk_SK": ("Ponuka ladenia", "Zobraziť súradnice"),
-    "sv_SE": ("Felsökningsmeny", "Visa koordinater"),
-    "tr_TR": ("Hata ayıklama menüsü", "Koordinatları göster"),
-    "uk_UA": ("Меню налагодження", "Показувати координати"),
-    "zh_CN": ("调试菜单", "显示坐标"),
-    "zh_TW": ("偵錯選單", "顯示座標"),
+    "bg_BG": ("Меню за отстраняване на грешки", "Показване на координатите", "Най-много кадри в секунда"),
+    "cs_CZ": ("Nabídka ladění", "Zobrazit souřadnice", "Limit FPS"),
+    "da_DK": ("Fejlfindingsmenu", "Vis koordinater", "Højeste framerate"),
+    "de_DE": ("Debug-Menü", "Koordinaten anzeigen", "Max. Bildrate"),
+    "el_GR": ("Μενού εντοπισμού σφαλμάτων", "Εμφάνιση συντεταγμένων", "Μέγιστη απόδοση"),
+    "en_GB": ("Debug menu", "Show coordinates", "Framerate"),
+    "en_US": ("Debug menu", "Show coordinates", "Framerate"),
+    "es_ES": ("Menú de depuración", "Mostrar coordenadas", "FPS máximos"),
+    "es_MX": ("Menú de depuración", "Mostrar coordenadas", "FPS máximos"),
+    "fi_FI": ("Virheenkorjausvalikko", "Näytä koordinaatit", "Maksimikuvataajuus"),
+    "fr_CA": ("Menu de débogage", "Afficher les coordonnées", "FPS maximum"),
+    "fr_FR": ("Menu de débogage", "Afficher les coordonnées", "FPS max"),
+    "hu_HU": ("Hibakeresési menü", "Koordináták megjelenítése", "Max FPS"),
+    "id_ID": ("Menu debug", "Tampilkan koordinat", "Tkt Bingkai Mks"),
+    "it_IT": ("Menu di debug", "Mostra coordinate", "FPS massimi"),
+    "ja_JP": ("デバッグメニュー", "座標を表示", "最大フレームレート"),
+    "ko_KR": ("디버그 메뉴", "좌표 표시", "최대 프레임률"),
+    "nb_NO": ("Feilsøkingsmeny", "Vis koordinater", "Maksimal bildefrekvens"),
+    "nl_NL": ("Debugmenu", "Coördinaten weergeven", "Max. framerate"),
+    "pl_PL": ("Menu debugowania", "Pokaż współrzędne", "Maksymalne FPS"),
+    "pt_BR": ("Menu de depuração", "Mostrar coordenadas", "Limite de quadros"),
+    "pt_PT": ("Menu de depuração", "Mostrar coordenadas", "Taxa de FPS máxima"),
+    "ru_RU": ("Дебаг меню", "Показывать координаты", "Частота кадров"),
+    "sk_SK": ("Ponuka ladenia", "Zobraziť súradnice", "Limit FPS"),
+    "sv_SE": ("Felsökningsmeny", "Visa koordinater", "Max. bildfrekvens"),
+    "tr_TR": ("Hata ayıklama menüsü", "Koordinatları göster", "Maks. Kare hızı"),
+    "uk_UA": ("Меню налагодження", "Показувати координати", "Частота кадрів"),
+    "zh_CN": ("调试菜单", "显示坐标", "最大帧率"),
+    "zh_TW": ("偵錯選單", "顯示座標", "最大 FPS"),
 }
 
 
 def video_settings(source):
+    sliders = {}
+    for match in re.finditer(r'\{\s*"[^"]+@settings_common\.option_slider"\s*:', source):
+        slider, end = json.JSONDecoder().raw_decode(source, match.start())
+        control = next(iter(slider.values()))
+        sliders[control.get("$slider_name")] = (match.start(), end, slider)
+    start, end, slider = sliders["max_framerate"]
+    after_fov = sliders["field_of_view"][1]
+    next(iter(slider.values())).pop("ignored", None)
+    if after_fov >= start or not source[end:].lstrip().startswith(","):
+        raise ValueError("Unexpected video slider order in the APK")
+    source = source[:start] + source[source.index(",", end) + 1:]
+    source = source[:after_fov] + ",\n" + json.dumps(slider) + source[after_fov:]
+
     anchor = re.search(r'\{\s*"option_toggle@settings_common\.option_toggle"\s*:\s*\{[^{}]*"options\.hidegui"', source)
     if not anchor:
         raise ValueError("Missing video settings in the APK")
@@ -97,6 +110,6 @@ def install_hud(pack):
         path = pack / "ui" / name
         path.write_text(patch(path.read_text(encoding="utf-8-sig")), encoding="utf-8", newline="\n")
     for path in (pack / "texts").glob("*.lang"):
-        debug, coords = LABELS.get(path.stem, LABELS["en_US"])
+        debug, coords, framerate = LABELS.get(path.stem, LABELS["en_US"])
         with path.open("a", encoding="utf-8", newline="\n") as output:
-            output.write(f"\noptions.debugMenu={debug}\noptions.showCoordinates={coords}\n")
+            output.write(f"\noptions.debugMenu={debug}\noptions.showCoordinates={coords}\noptions.framerate={framerate}\n")

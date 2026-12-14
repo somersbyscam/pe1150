@@ -44,7 +44,6 @@ final class ModernSurface extends DisplaySurface {
         detach();
         window = eglCreateWindowSurface(display, config, holder.getSurface(), new int[]{EGL_NONE}, 0);
         check(ready() && eglMakeCurrent(display, window, window, context));
-        eglSwapInterval(display, 1);
         Log.i("synonim", GLES20.glGetString(GLES20.GL_RENDERER) + " " +
             GLES20.glGetString(GLES20.GL_VERSION));
     }

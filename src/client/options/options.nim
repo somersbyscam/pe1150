@@ -12,7 +12,7 @@ const
   aimSensitivityValues = [0'i32, 1, 2, 3, 4, 5, 6, 7]
   guiScaleValues = [-2'i32, -1, 0]
   guiScaleValuesSmall = [-1'i32, 0]
-  maxFramerateValues = [10'i32, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 0]
+  maxFramerateValues = [0'i32, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, -1]
   debugHudValues = [0'i32, 1, 2, 3, 4]
   connectionQualityValues = [0'i32, 1, 2, 3, 4, 5]
   realmsEnvironmentValues = [0'i32, 1, 2, 3, 4]
@@ -149,7 +149,7 @@ proc registerOptions(self: Options) {.impl: "options_registerOptions".} =
   discard opt(OptionID(35)).registerTelemetryProperty("texelAA")
   add newFloatOption(OptionID(36), "options.gamma", "gfx_gamma", 0.5'f32, 0'f32, 1'f32)
   discard opt(OptionID(36)).registerTelemetryProperty("gamma")
-  add newIntOption(OptionID(37), "options.maxFramerate", "gfx_max_framerate", 0, @maxFramerateValues, true)
+  add newIntOption(OptionID.maxFramerate, "options.framerate", "gfx_max_framerate", 0, @maxFramerateValues, true)
   add newBoolOption(OptionID(38), "options.fullscreen", "gfx_fullscreen", false)
   discard opt(OptionID(38)).registerTelemetryProperty("fullscreen")
   add newBoolOption(OptionID(39), "options.showAdvancedVideoSettings", "show_advanced_video_settings", false)
