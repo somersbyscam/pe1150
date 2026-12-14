@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=持ち物を開く	#
+options.achievementsDisabled=この世界では実績を獲得できません。	#
+options.achievementsDisabled.onLoad=この設定でプレイを始めると、この世界では実績は一切獲得できなくなります。	#
+options.turnOffAchievements.message=実績はチートをオフにしたサバイバル モードでのみ利用可能です。このまま続けると、たとえプレイする前に設定を戻したとしても、この世界では誰も実績を獲得できなくなります。	#

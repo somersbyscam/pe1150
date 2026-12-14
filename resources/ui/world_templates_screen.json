@@ -1,0 +1,13 @@
+{
+  "header_panel/new_realm_panel": {
+    "ignored": true
+  },
+
+  "world_template_screen_content_stack_panel/padding_2": {
+    "ignored": true
+  },
+
+  "world_template_screen_content_stack_panel/realms_templates_info": {
+    "ignored": true
+  }
+}

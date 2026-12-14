@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Ouvrir l'inventaire	#
+options.achievementsDisabled=Vous ne pouvez pas obtenir de succès dans ce monde.	#
+options.achievementsDisabled.onLoad=Si vous commencez à modifier ces paramètres, vous ne pourrez plus obtenir de succès dans ce monde.	#
+options.turnOffAchievements.message=Les succès ne sont disponibles que dans les mondes en mode Survie avec commandes de triche désactivées. Si vous continuez, plus aucun succès ne sera gagné dans ce monde, même en modifiant ce choix par la suite.	#

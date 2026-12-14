@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Abra seu inventário	#
+options.achievementsDisabled=Conquistas não estão disponíveis neste mundo.	#
+options.achievementsDisabled.onLoad=Se você começar a jogar com essas definições, as conquistas não poderão ser obtidas neste mundo.	#
+options.turnOffAchievements.message=As conquistas estão disponíveis somente em mundos em modo de sobrevivência sem cheats. Se você continuar, ninguém nunca mais receberá conquistas jogando neste mundo, mesmo se você trocar novamente antes de jogar.	#

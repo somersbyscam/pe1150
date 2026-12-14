@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Envanterinizi açın	#
+options.achievementsDisabled=Bu dünyada başarı kazanılamaz.	#
+options.achievementsDisabled.onLoad=Bu ayarlarla oynamaya başlarsanız, bu dünyada başarı kazanamazsınız.	#
+options.turnOffAchievements.message=Başarılar yalnızca hilelerin kapanıp hayatta kalma modu etkinleştirilmiş dünyalarda kullanılabilir. Devam ederseniz oyundan önce tekrar değiştirseniz bile aynı dünyada bir daha başarı kazanılmaz.	#

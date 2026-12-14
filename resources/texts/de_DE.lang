@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Öffne dein Inventar	#
+options.achievementsDisabled=In dieser Welt können keine Erfolge verdient werden.	#
+options.achievementsDisabled.onLoad=Wenn du mit diesen Einstellungen spielst, können in dieser Welt keine Erfolge mehr verdient werden.	#
+options.turnOffAchievements.message=Erfolge sind nur in Welten im Überlebensmodus und mit deaktivierten Cheats verfügbar. Wenn du fortfährst, wird niemand jemals in dieser Welt Erfolge verdienen, auch nicht, wenn du vor dem Spielen wieder wechselst.	#

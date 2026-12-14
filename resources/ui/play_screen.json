@@ -1,0 +1,100 @@
+{
+  "local_add_server_content": {
+    "type": "panel",
+    "size": [ "100%", "100%" ],
+    "controls": [
+      {
+        "icon_panel": {
+          "type": "panel",
+          "size": [ "100% - 8px", "100%" ],
+          "controls": [
+            {
+              "icon@play.add_server_icon": {
+                "layer": 1,
+                "anchor_from": "left_middle",
+                "anchor_to": "left_middle",
+                "color": "$text_color",
+                "offset": "$button_offset"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "label@common_buttons.new_ui_binding_button_label": { }
+      }
+    ]
+  },
+
+  "local_add_server_button@common_buttons.light_text_button": {
+    "$pressed_button_name": "button.menu_network_add_external",
+    "$button_text": "addExternalServerScreen.addServer",
+    "$button_type_panel": "play.local_add_server_content",
+    "layer": 1
+  },
+
+  "friends_scroll_panel/stack_panel/header_button/add_friends_server": {
+    "$primary_header_button": "play.local_add_server_button",
+    "$secondary_visible": false
+  },
+
+  "friends_scroll_panel/stack_panel/header_button/add_server_button_panel": {
+    "$primary_header_button": "play.local_add_server_button"
+  },
+
+  "worlds_stack_panel/realms_label": {
+    "ignored": true
+  },
+
+  "worlds_stack_panel/personal_realms": {
+    "ignored": true
+  },
+
+  "worlds_stack_panel/placeholder_personal_realms_panel": {
+    "ignored": true
+  },
+
+  "worlds_stack_panel/realms_trial_panel": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/friends_realms_label": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/friends_realms": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/placeholder_loading_friends_panel": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/no_realms_grid": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/friends_grid": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/pad_hack_panel": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/no_friends_grid": {
+    "ignored": true
+  },
+
+  "friends_scroll_panel/stack_panel/multiplayer_privileges_blocked": {
+    "ignored": true
+  },
+
+  "friends_scroll_content/scrolling_panel": {
+    "$scroll_bar_left_padding_size": [ 1, 0 ]
+  },
+
+  "friends_navigation_tab": {
+    "$tab_text_name": "options.group.multiplayer"
+  }
+}

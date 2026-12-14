@@ -1,0 +1,3 @@
+﻿achievement.openInventory.desc=Öppna förrådet	#
+options.achievementsDisabled=Det går inte att få achievements i den här världen.	#
+options.turnOffAchievements.message=Achievements är endast tillgängliga i världar inställda för överlevnadsläge med fusk avstängda. Om du fortsätter kommer ingen att kunna få achievements i den här världen, oavsett om du byter tillbaka innan du börjar spela.	#

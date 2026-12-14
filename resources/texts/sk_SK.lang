@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Otvorte inventár	#
+options.achievementsDisabled=V tomto svete nemožno dosahovať výsledky.	#
+options.achievementsDisabled.onLoad=Ak začnete hrať s týmito nastaveniami, v tomto svete už nebudete môcť dosahovať výsledky.	#
+options.turnOffAchievements.message=Dosiahnuté výsledky sú k dispozícii len vo svetoch nastavených na režim prežitia s vypnutým podvádzaním. Ak budete pokračovať, pri hraní v tomto svete už nikto nikdy nebude môcť dosahovať výsledky, a to aj keď pred hraním prepnete režim späť.	#

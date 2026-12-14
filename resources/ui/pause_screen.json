@@ -1,0 +1,13 @@
+{
+  "menu_background/button_panel/buy_button": {
+    "ignored": true
+  },
+
+  "menu_background/button_panel/buy": {
+    "ignored": true
+  },
+
+  "player_list/invite_players_button_panel": {
+    "ignored": true
+  }
+}

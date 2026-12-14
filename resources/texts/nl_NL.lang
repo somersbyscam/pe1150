@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Open je inventaris	#
+options.achievementsDisabled=Er kunnen geen achievements worden verdiend in deze wereld.	#
+options.achievementsDisabled.onLoad=Als je met deze instellingen gaat spelen, kunnen er geen achievements meer worden verdiend in deze wereld.	#
+options.turnOffAchievements.message=Achievements zijn alleen beschikbaar met de instelling Overlevingsmodus met cheats uit.  Als je doorgaat, verdient niemand ooit meer achievements in deze wereld, zelfs als je teruggaat voor je begint te spelen.	#

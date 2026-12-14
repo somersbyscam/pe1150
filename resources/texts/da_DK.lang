@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Åbn din taske	#
+options.achievementsDisabled=Du kan ikke opnå gennemførelser i denne verden.	#
+options.achievementsDisabled.onLoad=Hvis du starter spillet med de aktuelle indstillinger, vil du ikke længere kunne opnå gennemførelser i denne verden.	#
+options.turnOffAchievements.message=Gennemførelser kan kun opnås i Overlevelsesverdener, hvis snyderkoder er slået fra. Hvis du fortsætter, vil ingen opnå gennemførelser i denne verden. Heller ikke, hvis du skifter tilbage igen, inden du spiller.	#

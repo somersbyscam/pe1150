@@ -1,0 +1,35 @@
+{
+  "title_panel_win10": {
+    "controls": [
+      {
+        "title_image_pocket@common_art.title_image_pocket": {
+          "size": [ "181.81818%", "12.5%x" ]
+        }
+      },
+      {
+        "splash_text@splash_text": {
+          "offset": [ -8, 10 ]
+        }
+      }
+    ]
+  },
+
+  "pause_logo_panel": {
+    "modifications": [
+      {
+        "array_name": "variables",
+        "operation": "replace",
+        "where": { "requires": "$win10_edition" },
+        "value": {
+          "requires": "$win10_edition",
+          "$title_panel": "common_art.title_image_pocket",
+          "$title_panel_size": [ "100%", "21.769%x" ],
+          "$logo_max_size": [ 260, "21.769%x" ],
+          "$logo_size": [ "90%", "21.769%x" ],
+          "$title_uv": [ 119, 1 ],
+          "$title_uv_size": [ 274, 63 ]
+        }
+      }
+    ]
+  }
+}

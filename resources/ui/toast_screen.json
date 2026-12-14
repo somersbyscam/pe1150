@@ -1,0 +1,115 @@
+{
+  "local_toast_text": {
+    "type": "label",
+    "color": [ 1.0, 1.0, 1.0 ],
+    "layer": 1,
+    "shadow": false,
+    "font_size": "normal",
+    "size": [ "default", "default" ],
+    "text": "#local_toast_text",
+    "bindings": [
+      {
+        "binding_name": "#local_toast_text"
+      }
+    ]
+  },
+
+  "local_toast": {
+    "type": "image",
+    "uv": [ 0, 0 ],
+    "nineslice_size": 4.0,
+    "uv_size": [ 16, 16 ],
+    "texture": "textures/gui/greyBorder",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [ -4, 4 ],
+    "size": [ "100%c + 12px", "100%c + 8px" ],
+    "controls": [
+      {
+        "with_icon": {
+          "type": "panel",
+          "size": [ "100%c + 20px", "100%c" ],
+          "bindings": [
+            {
+              "binding_name": "#local_toast_has_icon",
+              "binding_name_override": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "text@toast_screen.local_toast_text": {
+                "anchor_from": "right_middle",
+                "anchor_to": "right_middle",
+                "controls": [
+                  {
+                    "icon_item": {
+                      "type": "custom",
+                      "renderer": "inventory_item_renderer",
+                      "size": [ 16, 16 ],
+                      "offset": [ -4, 0 ],
+                      "layer": 2,
+                      "anchor_from": "left_middle",
+                      "anchor_to": "right_middle",
+                      "bindings": [
+                        {
+                          "binding_name": "#local_toast_item_id_aux",
+                          "binding_name_override": "#item_id_aux"
+                        },
+                        {
+                          "binding_name": "#is_achievement",
+                          "binding_name_override": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "icon_resource_pack@toast_screen.resource_pack_icon": {
+                      "offset": [ -5, 0 ],
+                      "layer": 1,
+                      "anchor_from": "left_middle",
+                      "anchor_to": "right_middle"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "plain": {
+          "type": "panel",
+          "size": [ "100%c", "100%c" ],
+          "bindings": [
+            {
+              "binding_name": "#local_toast_no_icon",
+              "binding_name_override": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "text@toast_screen.local_toast_text": { }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "popup": {
+    "size": [ "100%c + 4px", 56 ],
+    "controls": [
+      {
+        "local_toast@toast_screen.local_toast": { }
+      }
+    ]
+  },
+
+  "popup_anim_start": {
+    "to": [ 0, 56 ]
+  },
+
+  "popup_anim_end": {
+    "from": [ 0, 56 ]
+  }
+}

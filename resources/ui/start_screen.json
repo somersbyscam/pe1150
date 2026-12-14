@@ -1,0 +1,25 @@
+{
+  "text_panel": {
+    "offset": [ 0, -2 ]
+  },
+
+  "main_buttons_panel/stacked_rows/stacked_row_2/stacked_columns/stacked_col_1": {
+    "ignored": true
+  },
+
+  "main_buttons_panel/stacked_rows/stacked_row_3": {
+    "ignored": true
+  },
+
+  "online_buttons_panel/stacked_column/xbl_btn": {
+    "ignored": true
+  },
+
+  "online_buttons_panel/stacked_column/signingin": {
+    "ignored": true
+  },
+
+  "start_screen_content/realms_pending_invite_panel": {
+    "ignored": true
+  }
+}

@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=打开物品栏	#
+options.achievementsDisabled=本世界中无法获得成就。	#
+options.achievementsDisabled.onLoad=如果您以此设置开始游戏，那么您将无法再从此世界中获得成就。	#
+options.turnOffAchievements.message=成就仅对设置为关闭作弊的生存模式的世界可用。如果继续，那么即使您在游戏前切换回来，也没有人再会在此世界游戏时获得成就。	#

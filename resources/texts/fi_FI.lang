@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Avaa tavaraluettelosi	#
+options.achievementsDisabled=Tässä maailmassa ei voi ansaita saavutuksia.	#
+options.achievementsDisabled.onLoad=Jos aloitat pelaamisen näillä asetuksilla, tässä maailmassa ei enää voi ansaita saavutuksia.	#
+options.turnOffAchievements.message=Saavutukset ovat käytettävissä vain selviytyjätilassa, ja kun huijauskoodit ovat pois käytöstä. Jos jatkat, kukaan ei voi ansaita saavutuksia tässä maailmassa, vaikka muuttaisit asetusta ennen pelaamista.	#

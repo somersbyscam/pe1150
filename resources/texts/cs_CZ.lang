@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Otevřete inventář	#
+options.achievementsDisabled=V tomto světě nelze získávat herní úspěchy.	#
+options.achievementsDisabled.onLoad=Pokud začnete hrát s těmito nastaveními, herní úspěchy již nebude možné v tomto světě získávat.	#
+options.turnOffAchievements.message=Herní úspěchy jsou dostupné pouze ve světech Hry o přežití s vypnutými cheaty. Budete-li pokračovat, nikdo již nikdy nezíská při hraní v tomto světě žádné herní úspěchy, i když tuto možnost před hrou vrátíte zpět.	#

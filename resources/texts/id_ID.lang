@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Buka persediaan kamu	#
+options.achievementsDisabled=Prestasi tidak bisa didapatkan di dunia ini.	#
+options.achievementsDisabled.onLoad=Jika mulai bermain dengan pengaturan ini, prestasi tidak akan bisa diperoleh lagi di dunia ini.	#
+options.turnOffAchievements.message=Prestasi hanya tersedia di dunia yang diatur ke mode bertahan hidup dengan cheat dinonaktifkan. Jika tetap melanjutkan, tidak ada yang akan memperoleh prestasi lagi saat bermain di dunia ini meskipun kamu beralih kembali sebelum bermain.	#

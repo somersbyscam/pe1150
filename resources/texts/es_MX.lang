@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Abre tu inventario	#
+options.achievementsDisabled=No se pueden conseguir logros en este mundo.	#
+options.achievementsDisabled.onLoad=Si comienzas a jugar con estos ajustes, ya no se podrán conseguir logros en este mundo.	#
+options.turnOffAchievements.message=Los logros solo están disponibles en mundos configurados en el modo supervivencia con los trucos desactivados. Si continúas, nadie volverá a obtener logros al jugar en este mundo, aunque vuelvas a la configuración anterior antes de jugar.	#

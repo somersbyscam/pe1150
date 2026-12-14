@@ -1,0 +1,8 @@
+{
+  "skin_picker_screen_content/bg": {
+    "max_size": [ "100% - 4px", "100% - 4px" ]
+  },
+  "skin_picker_screen_content/container": {
+    "max_size": [ "100% - 4px", "100% - 4px" ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "settings_content/common_panel": {
+    "max_size": [ "100% - 4px", "100% - 4px" ]
+  },
+  "settings_content/container": {
+    "max_size": [ "100% - 4px", "100% - 4px" ]
+  }
+}

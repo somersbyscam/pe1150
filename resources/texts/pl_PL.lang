@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Otwórz ekwipunek	#
+options.achievementsDisabled=W tym świecie nie można zdobywać osiągnięć.	#
+options.achievementsDisabled.onLoad=Jeśli rozpoczniesz grę przy tych ustawieniach, w tym świecie nie będzie można zdobyć osiągnięć.	#
+options.turnOffAchievements.message=Osiągnięcia są dostępne tylko w światach ustawionych na tryb przetrwania z wyłączonymi kodami. Jeśli będziesz kontynuować, nikt nie zdobędzie osiągnięć, grając w tym świecie, nawet jeśli przed grą dokonasz zmian.	#

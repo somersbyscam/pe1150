@@ -1,0 +1,35 @@
+{
+  "name_controls/sign_in": {
+    "ignored": true
+  },
+  "profile_section/option_custom_control_1": {
+    "ignored": true
+  },
+  "profile_section/feedback_button": {
+    "ignored": true
+  },
+  "profile_section/link_button": {
+    "ignored": true
+  },
+  "profile_section/spacer_0": {
+    "ignored": true
+  },
+  "profile_section/action_button": {
+    "ignored": true
+  },
+  "profile_section/action_button_spacer": {
+    "ignored": true
+  },
+  "profile_section/attribution_link_button": {
+    "ignored": true
+  },
+  "profile_section/attribution_popup_button": {
+    "ignored": true
+  },
+  "profile_section/spacer_1": {
+    "ignored": true
+  },
+  "profile_section/build_info_label_panel": {
+    "ignored": true
+  }
+}

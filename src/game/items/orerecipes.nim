@@ -1,0 +1,23 @@
+import api, recipedefs
+
+proc addRecipes(T: typedesc[OreRecipes], recipes: Recipes) {.impl: "orerecipes_addRecipes".} =
+  recipes.addShapedRecipe(initItemInstance(Block.mGoldBlock), "###", "###", "###", definition('#', initItemInstance(Item.mGoldIngot, 9)))
+  recipes.addShapedRecipe(initItemInstance(Item.mGoldIngot, 9), "#", definition('#', Block.mGoldBlock))
+  recipes.addShapedRecipe(initItemInstance(Block.mIronBlock), "###", "###", "###", definition('#', initItemInstance(Item.mIronIngot, 9)))
+  recipes.addShapedRecipe(initItemInstance(Item.mIronIngot, 9), "#", definition('#', Block.mIronBlock))
+  recipes.addShapedRecipe(initItemInstance(Block.mDiamondBlock), "###", "###", "###", definition('#', initItemInstance(Item.mDiamond, 9)))
+  recipes.addShapedRecipe(initItemInstance(Item.mDiamond, 9), "#", definition('#', Block.mDiamondBlock))
+  recipes.addShapedRecipe(initItemInstance(Block.mEmeraldBlock), "###", "###", "###", definition('#', initItemInstance(Item.mEmerald, 9)))
+  recipes.addShapedRecipe(initItemInstance(Item.mEmerald, 9), "#", definition('#', Block.mEmeraldBlock))
+  recipes.addShapedRecipe(initItemInstance(Block.mRedstoneBlock), "###", "###", "###", definition('#', initItemInstance(Item.mRedStone, 9)))
+  recipes.addShapedRecipe(initItemInstance(Item.mRedStone, 9), "#", definition('#', Block.mRedstoneBlock))
+  recipes.addShapedRecipe(initItemInstance(Block.mLapisBlock), "###", "###", "###", definition('#', initItemInstance(Item.mDye_powder, 9, 4)))
+  recipes.addShapedRecipe(initItemInstance(Item.mDye_powder, 9, 4), "#", definition('#', Block.mLapisBlock))
+  recipes.addShapedRecipe(initItemInstance(Block.mHayBlock), "###", "###", "###", definition('#', initItemInstance(Item.mWheat, 9)))
+  recipes.addShapedRecipe(initItemInstance(Item.mWheat, 9), "#", definition('#', Block.mHayBlock))
+  recipes.addShapedRecipe(initItemInstance(Block.mCoalBlock), "###", "###", "###", definition('#', initItemInstance(Item.mCoal, 9, 0)))
+  recipes.addShapedRecipe(initItemInstance(Item.mCoal, 9, 0), "#", definition('#', Block.mCoalBlock))
+  recipes.addShapedRecipe(initItemInstance(Item.mGoldIngot), "###", "###", "###", definition('#', Item.mGold_nugget))
+  recipes.addShapedRecipe(initItemInstance(Item.mGold_nugget, 9), "#", definition('#', Item.mGoldIngot))
+  recipes.addShapedRecipe(initItemInstance(Item.mIronIngot), "###", "###", "###", definition('#', Item.mIron_nugget))
+  recipes.addShapedRecipe(initItemInstance(Item.mIron_nugget, 9), "#", definition('#', Item.mIronIngot))

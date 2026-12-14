@@ -1,0 +1,4 @@
+﻿achievement.openInventory.desc=Åpne inventaret ditt	#
+options.achievementsDisabled=Prestasjoner kan ikke oppnås i denne verdenen.	#
+options.achievementsDisabled.onLoad=Hvis du begynner å spille med disse innstillingene, er det ikke lenger mulig å oppnå prestasjoner i denne verdenen.	#
+options.turnOffAchievements.message=Prestasjoner er bare tilgjengelige i verdener som er satt til overlevelsesmodus med juksing slått av. Hvis du fortsetter, vil ingen oppnå prestasjoner når de spiller i denne verdenen, selv ikke hvis du bytter tilbake.	#
