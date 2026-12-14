@@ -32,7 +32,14 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     static final Charset UTF8 = Charset.forName("UTF-8");
     static { System.loadLibrary("synonim"); }
 
-    private native void start(String root, String external, String assets, String locale, String id, int w, int h, int dpi);
+    private static String deviceModel() {
+        String manufacturer = Build.MANUFACTURER;
+        String model = Build.MODEL;
+        if (model.startsWith(manufacturer)) return model.toUpperCase();
+        return manufacturer.toUpperCase() + " " + model;
+    }
+
+    private native void start(String root, String external, String assets, String locale, String id, String model, int w, int h, int dpi);
     private native void resize(int w, int h, int dpi);
     private native void storageResult(boolean granted);
     private static final int STORAGE = 41;
@@ -208,7 +215,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             if (!started) {
                 Log.i("synonim", "starting " + getPackageName() + " " + w + "x" + h + " dpi " + dpi);
                 start(profile, Environment.getExternalStorageDirectory().getAbsolutePath(), data,
-                    Locale.getDefault().toString(), getPackageName(), w, h, dpi);
+                    Locale.getDefault().toString(), getPackageName(), deviceModel(), w, h, dpi);
                 Log.i("synonim", "game initialized");
                 started = true;
                 focus(focused);

@@ -137,13 +137,13 @@ proc clientResize*(width, height, dpi: int32) =
   client.game.setUISizeAndScale(width, height, 0'f32)
   client.game.setRenderingSize(width, height)
 
-proc clientStart*(region, packageName: string, width, height, dpi: int32, platform: AppPlatformPosix = nil) =
+proc clientStart*(region, packageName: string, width, height, dpi: int32, platform: AppPlatformPosix = nil, deviceModel = "Linux") =
   if client != nil:
     clientResize(width, height, dpi)
     return
   client = platform
   if client == nil: new(client)
-  client.initPlatform(region, packageName, width, height, dpi)
+  client.initPlatform(region, packageName, deviceModel, width, height, dpi)
   nbStaticInit()
   installGlHooks()
   GameControllerManager.sGamePadManager.setMaxGameControllerButtons(0x1f'u32)

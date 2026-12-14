@@ -64,8 +64,9 @@ proc get(self: var LeveldbMemTable, key: LeveldbLookupKey, value: ptr string, s:
       let tag = ldbDecodeFixed64(ldbAt(keyPtr, keyLength - 8))
       case uint8(tag and 0xff)
       of 1:
-        let v = lengthPrefixedSlice(ldbAt(keyPtr, keyLength))
-        value[].assign(v.data, v.size)
+        if value != nil:
+          let v = lengthPrefixedSlice(ldbAt(keyPtr, keyLength))
+          value[].assign(v.data, v.size)
         return true
       of 0:
         s[] = statusNotFound(LeveldbSlice())

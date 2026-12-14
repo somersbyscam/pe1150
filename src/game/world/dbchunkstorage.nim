@@ -124,17 +124,17 @@ proc loadChunk(self: DBChunkStorage, chunk: LevelChunk, forceImmediateReplacemen
 proc loadChunkFromDB(self: DBChunkStorage, chunk: LevelChunk): bool {.impl: "dbchunkstorage_loadChunkFromDB".} =
   var input: KeyValueInput
   let key = chunkKey(chunk)
-  let fresh = newLevelChunk(chunk.getDimension(), chunk.getPosition(), chunk.isReadOnly())
   let state = chunk.getState()
   if self.storage.read(chunkKeyPrefix(key), input):
+    let fresh = newLevelChunk(chunk.getDimension(), chunk.getPosition(), chunk.isReadOnly())
     discard chunk.assign(fresh)
+    fresh.destruct()
     chunk.setGenerator(self)
     if chunk.deserialize(input):
       chunk.unk3a = 1
       discard chunk.changeState(ChunkState(0), state)
       chunk.changeTerrainDataState(ChunkTerrainDataState(0), ChunkTerrainDataState(4))
       result = true
-  fresh.destruct()
 
 proc postProcess(self: DBChunkStorage, view: ChunkViewSource): bool {.impl: "dbchunkstorage_postProcess".} =
   let area = view.getArea()
@@ -277,12 +277,10 @@ proc getBuffer(self: DBChunkStorage): ref LeveldbWriteBatch {.impl: "dbchunkstor
 
 proc saveLiveChunk(self: DBChunkStorage, chunk: LevelChunk): bool {.impl: "dbchunkstorage_saveLiveChunk".} =
   let self {.cursor.} = self
-  let batch = self.getBuffer()
   let pos = chunk.getPosition()
   if pos in self.liveChunksBeingSaved:
-
-    freeBatch(batch)
     return false
+  let batch = self.getBuffer()
   self.liveChunksBeingSaved.incl(pos)
   self.serializeChunk(chunk, batch[])
   chunk.unk3a = 1
@@ -291,7 +289,10 @@ proc saveLiveChunk(self: DBChunkStorage, chunk: LevelChunk): bool {.impl: "dbchu
     self.storage.write(batch[])
     true
   let done = proc () {.closure, raises: [].} =
-    self.bufferPool.add batch
+    if self.bufferPool.len < 32 and batch[].capacity() <= 256 * 1024:
+      self.bufferPool.add batch
+    else:
+      freeBatch(batch)
     self.liveChunksBeingSaved.excl(pos)
     if pos in self.discardedWhileSaving:
       let waiting = self.discardedWhileSaving.getOrDefault(pos)

@@ -2765,7 +2765,6 @@ method read*(self: BossEventPacket, stream: BinaryStream) = BossEventPacket_read
 method handle*(self: BossEventPacket, source: NetworkIdentifier, callback: NetEventCallback) = BossEventPacket_handle(self, source, callback)
 method destruct*(self: BottleItem) = BottleItem_destruct(self)
 method isLiquidClipItem*(self: BottleItem, aux: int32): bool = BottleItem_isLiquidClipItem(self, aux)
-method use*(self: BottleItem, inst: var ItemInstance, player: Player): ptr ItemInstance = BottleItem_use(self, inst, player)
 method useOn*(self: BottleItem, inst: var ItemInstance, entity: Entity, pos: BlockPos, face: int8, clickX: float32, clickY: float32, clickZ: float32): bool = BottleItem_useOn(self, inst, entity, pos, face, clickX, clickY, clickZ)
 method destruct*(self: BowEnchant) = BowEnchant_destruct(self)
 method getMinCost*(self: BowEnchant, level: int32): int32 = BowEnchant_getMinCost(self, level)

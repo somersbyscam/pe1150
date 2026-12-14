@@ -227,25 +227,28 @@ proc createTrackingEmitter(self: var ParticleEngine, entity: Entity, kind: Parti
 proc tick(self: var ParticleEngine) {.impl: "particleengine_tick".} =
   for layer in 0 .. 2:
     for tex, list in self.layers[layer].mpairs:
-      var n = uint32(list.len)
-      if n != 0:
-        var i = 0'u32
-        while true:
-          let p = list[int(i)]
-          p.normalTick()
-          p.vertexAge = p.vertexAge + 1
-          let age = p.age
-          p.age = age + 1
-          if p.lifetime <= age:
-            let k = ord(p.kind)
-            self.counts[k] = self.counts[k] - 1
-            list.delete(int(i))
-            self.pools[ord(p.kind)].add p
-            i = i - 1
-            n = n - 1
-          i = i + 1
-          if n <= i:
-            break
+      let initial = list.len
+      var kept = 0
+      for i in 0 ..< initial:
+        let p = list[i]
+        p.normalTick()
+        inc p.vertexAge
+        let age = p.age
+        inc p.age
+        if p.lifetime <= age:
+          let k = ord(p.kind)
+          dec self.counts[k]
+          self.pools[k].add move(list[i])
+        else:
+          if kept != i:
+            list[kept] = move(list[i])
+          inc kept
+      if kept != initial:
+        # keep particles spawned during this tick for the next one
+        for i in initial ..< list.len:
+          list[kept] = move(list[i])
+          inc kept
+        list.setLen(kept)
   if self.customParticles.len != 0:
     var i = 0'u32
     while true:

@@ -1,4 +1,5 @@
 import std/[tables, sets]
+from std/deques import Deque
 import bindings, primitives
 from core/libm import sinf
 export tables, sets, bindings, primitives

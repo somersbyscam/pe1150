@@ -3,10 +3,10 @@ import ../shell/posix/[hooks, client, files]
 
 {.compile: "../shell/android/bridge.c".}
 
-proc start(root, external, data, region, packageName: cstring, width, height, dpi: int32) {.exportc: "synStart", cdecl.} =
+proc start(root, external, data, region, packageName, model: cstring, width, height, dpi: int32) {.exportc: "synStart", cdecl.} =
   externalRoot = $external
   installHooks($root, $data)
-  clientStart($region, $packageName, width, height, dpi)
+  clientStart($region, $packageName, width, height, dpi, deviceModel = $model)
 
 proc frame(): cint {.exportc: "synFrame", cdecl.} =
   if not clientFrame(): return 0

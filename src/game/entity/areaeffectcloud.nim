@@ -189,6 +189,11 @@ proc normalTick(self: AreaEffectCloud) {.impl: "areaeffectcloud_normalTick".} =
     radius = grown
 
 proc spawnParticles(self: AreaEffectCloud, random: var Random, count: uint32, radius: float32) {.impl: "areaeffectcloud_spawnParticles".} =
+  let kind = self.getParticle()
+  var color = cast[uint32](self.entityData.getInt(8))
+  # render dragon breath without changing synced effect data
+  if kind == 0x29 and color == 0xff430a09'u32 and self.getPotion() == 23:
+    color = 0xffdc00ef'u32
   var left = count
   while left != 0:
     let angle = unitFloat(random.genrand_int32()) * Math.TAU
@@ -197,12 +202,10 @@ proc spawnParticles(self: AreaEffectCloud, random: var Random, count: uint32, ra
     let cosine = Math.mSin[truncToInt(scaled + 16384.0'f32) and 0xffff]
     let sine = Math.mSin[truncToInt(scaled) and 0xffff]
     let level = self.getLevel()
-    let kind = self.entityData.getInt(0x3f)
     let pos = self.getPos()
     let at = Vec3(x: cosine * dist + pos.x, y: pos.y, z: dist * sine + pos.z)
     let particle = level.addParticle(ParticleType(kind), at, Vec3.ZERO, 0)
     if particle != nil:
-      let color = cast[uint32](self.entityData.getInt(8))
       if color == 0:
         self.applyParticleColor(particle)
       else:

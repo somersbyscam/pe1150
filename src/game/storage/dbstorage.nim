@@ -153,14 +153,12 @@ proc read(self: DBStorage, key: string, output: var KeyValueInput): bool {.impl:
     if itemKey.size < prefix.size or ldbMemcmp(itemKey.data, prefix.data, prefix.size) != 0:
       break
 
-    let fullKey = cursor.key()
-    let rest = LeveldbSlice(data: ldbAt(fullKey.data, prefix.size), size: fullKey.size - prefix.size)
-    let valueSize = cursor.value().size
-    let valueData = cursor.value().data
+    let rest = LeveldbSlice(data: ldbAt(itemKey.data, prefix.size), size: itemKey.size - prefix.size)
+    let value = cursor.value()
     let start = int32(output.buffer.len)
     output.entries.add(KeyValueEntry(key: ldbToString(rest), start: start,
-      stop: start +% cast[int32](valueSize)))
-    ldbAppend(addr output.buffer, valueData, valueSize)
+      stop: start +% cast[int32](value.size)))
+    ldbAppend(addr output.buffer, value.data, value.size)
     cursor.next()
     valid = cursor.valid()
   cursor.destruct()
@@ -184,13 +182,8 @@ proc isCorrupted(self: DBStorage): bool {.impl: "dbstorage_isCorrupted".} =
   self.state.code == 1
 
 proc hasKey(self: DBStorage, key: string): bool {.impl: "dbstorage_hasKey".} =
-  let cursor = self.db.newIterator(self.options.read)
-  let wanted = ldbSlice(key)
-  cursor.seek(wanted)
-  if cursor.valid():
-    let found = cursor.key()
-    result = found.size == wanted.size and ldbMemcmp(found.data, wanted.data, found.size) == 0
-  cursor.destruct()
+  let status = self.db.get(self.options.read, ldbSlice(key), nil)
+  not status.failed
 
 proc checkStatusValid(self: DBStorage, status: LevelDbStatus): bool {.impl: "dbstorage_checkStatusValid".} =
   if not status.failed:

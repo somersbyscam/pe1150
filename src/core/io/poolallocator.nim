@@ -20,8 +20,7 @@ proc get(self: PoolAllocator): pointer {.impl: "poolallocator_get".} =
     result = alloc(int(self.blockSize))
     inc self.blockCount
   else:
-    result = self.freeBlocks[0]
-    self.freeBlocks.delete(0)
+    result = self.freeBlocks.pop()
   threadMutexUnlock(addr self.mutex)
 
 proc release(self: PoolAllocator, p: pointer) {.impl: "poolallocator_release".} =
@@ -32,9 +31,9 @@ proc release(self: PoolAllocator, p: pointer) {.impl: "poolallocator_release".} 
 proc trim(self: PoolAllocator): bool {.impl: "poolallocator_trim".} =
   threadMutexLock(addr self.mutex)
   while self.freeBlocks.len != 0:
-    if self.freeBlocks[0] != nil:
-      dealloc(self.freeBlocks[0])
-    self.freeBlocks.delete(0)
+    let item = self.freeBlocks.pop()
+    if item != nil:
+      dealloc(item)
     dec self.blockCount
     result = true
   threadMutexUnlock(addr self.mutex)

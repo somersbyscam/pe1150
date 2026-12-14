@@ -87,7 +87,7 @@ proc saveValue(T: typedesc[Leveldb], arg: pointer, ikey: LeveldbSlice, v: Leveld
   else:
     if cast[int32](s.ucmp.compare(parsedKey.userKey, s.userKey)) == 0:
       s.state = if parsedKey.kind == ldbTypeValue: 1 else: 2
-      if s.state == 1:
+      if s.state == 1 and s.value != nil:
         s.value[].assign(v.data, v.size)
 
 proc construct(self: var LeveldbVersionSet, dbname: string, options: ptr LeveldbOptions, tableCache: ptr LeveldbTableCache, cmp: LeveldbInternalKeyComparator) {.impl: "leveldbversionset_construct".} =

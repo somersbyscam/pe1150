@@ -6,7 +6,7 @@
 #define ACTION(name, call) JNIEXPORT void JNICALL GAME(name)(JNIEnv *env, jobject self) { call(); }
 
 void NimMain(void);
-void synStart(const char *, const char *, const char *, const char *, const char *, int, int, int);
+void synStart(const char *, const char *, const char *, const char *, const char *, const char *, int, int, int);
 void synResize(int, int, int);
 void synLost(void);
 int synFrame(void);
@@ -53,7 +53,7 @@ void synKeyboard(int mode, const char *text, int limit, int flags) {
 }
 
 JNIEXPORT void JNICALL GAME(start)(JNIEnv *env, jobject self, jstring root, jstring external, jstring data,
-                                    jstring region, jstring package, jint w, jint h, jint dpi) {
+                                    jstring region, jstring package, jstring model, jint w, jint h, jint dpi) {
     if (!vm) {
         (*env)->GetJavaVM(env, &vm);
         NimMain();
@@ -70,7 +70,10 @@ JNIEXPORT void JNICALL GAME(start)(JNIEnv *env, jobject self, jstring root, jstr
     const char *assets = (*env)->GetStringUTFChars(env, data, NULL);
     const char *locale = (*env)->GetStringUTFChars(env, region, NULL);
     const char *id = (*env)->GetStringUTFChars(env, package, NULL);
-    if (profile && storage && assets && locale && id && keyboard) synStart(profile, storage, assets, locale, id, w, h, dpi);
+    const char *device = (*env)->GetStringUTFChars(env, model, NULL);
+    if (profile && storage && assets && locale && id && device && keyboard)
+        synStart(profile, storage, assets, locale, id, device, w, h, dpi);
+    if (device) (*env)->ReleaseStringUTFChars(env, model, device);
     if (id) (*env)->ReleaseStringUTFChars(env, package, id);
     if (locale) (*env)->ReleaseStringUTFChars(env, region, locale);
     if (assets) (*env)->ReleaseStringUTFChars(env, data, assets);

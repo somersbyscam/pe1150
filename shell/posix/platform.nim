@@ -226,7 +226,7 @@ method readAssetFile*(self: AppPlatformPosix, path: string): string =
   if result.len == 0:
     result = AppPlatform_readAssetFile(self, path)
 
-proc initPlatform*(result: AppPlatformPosix, region, packageName: string, width, height, dpi: int32) =
+proc initPlatform*(result: AppPlatformPosix, region, packageName, deviceModel: string, width, height, dpi: int32) =
   construct(AppPlatform(result))
   result.systemRegion = region
   result.applicationId = packageName
@@ -236,7 +236,7 @@ proc initPlatform*(result: AppPlatformPosix, region, packageName: string, width,
   constructQueue(result.mainQueue)
   AppPlatform_android23.assetManager = cast[pointer](result)
   result.packageFileInterface = AndroidPackageFileInterface(platform: result)
-  result.hardwareInformation.unk0 = when defined(android): "Android" else: "Linux"
+  result.hardwareInformation.unk0 = deviceModel
   result.hardwareInformation.unk14 = max(1'i32, processorCount())
   let memory = result.getAvailableMemory()
   result.hardwareInformation.unk18 = cast[int32](uint32(memory and 0xffffffff'i64))

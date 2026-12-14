@@ -24408,7 +24408,6 @@ proc BoatItem_dispense*(self: BoatItem, region: BlockSource, container: Containe
 proc BoatItem_destruct*(self: BoatItem) {.importc: "nb_boatitem_destruct", nimcall.}
 proc BoatItem_isLiquidClipItem*(self: BoatItem, aux: int32): bool {.importc: "nb_boatitem_isLiquidClipItem", nimcall.}
 proc construct*(self: BottleItem, name: string, id: int32) {.importc: "nb_bottleitem_construct", nimcall.}
-proc BottleItem_use*(self: BottleItem, inst: var ItemInstance, player: Player): ptr ItemInstance {.importc: "nb_bottleitem_use", nimcall.}
 proc BottleItem_useOn*(self: BottleItem, inst: var ItemInstance, entity: Entity, pos: BlockPos, face: int8, clickX: float32, clickY: float32, clickZ: float32): bool {.importc: "nb_bottleitem_useOn", nimcall.}
 proc createBottledItem*(self: BottleItem, entity: Entity, inst: var ItemInstance, item: Item) {.importc: "nb_bottleitem_createBottledItem", nimcall.}
 proc BottleItem_isLiquidClipItem*(self: BottleItem, aux: int32): bool {.importc: "nb_bottleitem_isLiquidClipItem", nimcall.}

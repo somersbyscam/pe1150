@@ -11,6 +11,8 @@ proc destruct(self: TaskGroup) {.impl: "taskgroup_destruct".} =
   self.flush()
 
 proc flush(self: TaskGroup) {.impl: "taskgroup_flush".} =
+  if self.isEmpty():
+    return
   let saved = self.state[]
   var locks = self.pool[].suspendPool()
   self.state[] = tgsFlushing
@@ -36,6 +38,8 @@ proc queue(self: TaskGroup, task: proc (): bool {.closure, raises: [].}, callbac
   self.pool[].queue(t)
 
 proc sync_DEPRECATED_ASK_TOMMO(self: TaskGroup) {.impl: "taskgroup_syncDEPRECATEDASKTOMMO".} =
+  if self.state[] == tgsRunning and self.isEmpty():
+    return
   self.state[] = tgsSync
   for worker in self.pool.workers:
     worker.resortPriorityQueue()

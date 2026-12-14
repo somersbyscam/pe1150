@@ -143,7 +143,7 @@ proc getChunk(self: BlockSource, x: int32, z: int32): LevelChunk {.impl: "blocks
 
 proc getChunk(self: BlockSource, pos: ChunkPos): LevelChunk {.impl: "blocksource_getChunkV2".} =
   if self.lastChunk != nil:
-    let p = self.lastChunk.getPosition()
+    let p = self.lastChunk.position
     if p.x == pos.x and p.z == pos.z:
       return self.lastChunk
   var chunk: LevelChunk
@@ -331,59 +331,31 @@ proc areChunksFullyLoaded(self: BlockSource, pos: BlockPos, r: int32): bool {.im
         cz = z0
       cx = x0
 
+proc readBlock(self: BlockSource, pos: BlockPos, readId, readData: static bool): FullBlock {.inline.} =
+  if pos.y < 0 or pos.y >= int32(self.maxHeight):
+    return FullBlock.AIR
+  let chunk = self.getChunk(ChunkPos(x: pos.x shr 4, z: pos.z shr 4))
+  let section = pos.y shr 4
+  if chunk == nil or uint32(section) >= chunk.subChunkCount:
+    return FullBlock.AIR
+  let sub = chunk.subChunks[section]
+  if sub == nil:
+    return FullBlock.AIR
+  let i = ((pos.x and 15) shl 8) or ((pos.z and 15) shl 4) or (pos.y and 15)
+  when readId:
+    result.id = BlockID(value: sub.blocks[i])
+  when readData:
+    let packed = sub.data[i shr 1]
+    result.data = if (i and 1) == 0: packed and 0xf else: packed shr 4
+
 proc getBlockID(self: BlockSource, pos: BlockPos): BlockID {.impl: "blocksource_getBlockID".} =
-  if pos.y < 0 or int32(self.maxHeight) <= pos.y:
-    return BlockID.AIR
-  let chunk = self.getChunk(initChunkPos(pos))
-  if chunk != nil:
-    let c = initChunkBlockPos(pos)
-    let y = int32(c.y)
-    if uint32(y shr 4) < chunk.subChunkCount:
-      let sub = chunk.subChunks[y shr 4]
-      if sub != nil:
-        return BlockID(value: sub.blocks[subIndex(c)])
-  BlockID.AIR
+  self.readBlock(pos, true, false).id
 
 proc getData(self: BlockSource, pos: BlockPos): uint8 {.impl: "blocksource_getData".} =
-  if pos.y < 0:
-    return 0
-  if int32(self.maxHeight) <= pos.y:
-    return 0
-  let chunk = self.getChunk(initChunkPos(pos))
-  if chunk == nil:
-    return 0
-  let c = initChunkBlockPos(pos)
-  let y = int32(c.y)
-  if uint32(y shr 4) < chunk.subChunkCount:
-    let sub = chunk.subChunks[y shr 4]
-    if sub == nil:
-      return 0
-    let i = subIndex(c)
-    let b = sub.data[i shr 1]
-    if (i and 1) == 0:
-      b and 0xf
-    else:
-      b shr 4
-  else:
-    0
+  self.readBlock(pos, false, true).data
 
 proc getBlockAndData(self: BlockSource, pos: BlockPos): FullBlock {.impl: "blocksource_getBlockAndData".} =
-  if pos.y < 0 or int32(self.maxHeight) <= pos.y:
-    return FullBlock(id: BlockID(value: 0), data: 0)
-  let chunk = self.getChunk(initChunkPos(pos))
-  if chunk == nil:
-    return FullBlock(id: BlockID(value: 0), data: 0)
-  let c = initChunkBlockPos(pos)
-  let y = int32(c.y)
-  if uint32(y shr 4) < chunk.subChunkCount:
-    let sub = chunk.subChunks[y shr 4]
-    if sub == nil:
-      return FullBlock(id: BlockID.AIR, data: 0)
-    let i = subIndex(c)
-    let b = sub.data[i shr 1]
-    FullBlock(id: BlockID(value: sub.blocks[i]), data: (if (i and 1) == 0: b and 0xf else: b shr 4))
-  else:
-    FullBlock.AIR
+  self.readBlock(pos, true, true)
 
 proc setExtraData(self: BlockSource, pos: BlockPos, data: uint16): bool {.impl: "blocksource_setExtraData".} =
   if pos.y < 0:

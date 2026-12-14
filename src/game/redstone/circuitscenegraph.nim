@@ -207,10 +207,12 @@ proc removeComponent(self: var CircuitSceneGraph, pos: BlockPos) {.impl: "circui
   self.pendingUpdates.del(pos)
 
 proc processPendingRemoves(self: var CircuitSceneGraph) {.impl: "circuitscenegraph_processPendingRemoves".} =
-  while self.pendingRemoves.len > 0:
-    let pos = self.pendingRemoves[0].pos
+  var i = 0
+  while i < self.pendingRemoves.len:
+    let pos = self.pendingRemoves[i].pos
     self.removeComponent(pos)
-    self.pendingRemoves.delete(0)
+    inc i
+  self.pendingRemoves.setLen(0)
 
 proc update(self: var CircuitSceneGraph, region: BlockSource) {.impl: "circuitscenegraph_update".} =
   self.processPendingRemoves()

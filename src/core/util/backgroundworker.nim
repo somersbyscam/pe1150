@@ -26,12 +26,13 @@ proc runLastCallback(self: BackgroundWorker): bool =
 proc resumeDeferred(self: BackgroundWorker) =
   threadSpinLock(addr self.queueLock)
   var kept = 0
-  if self.deferred.len != 0:
-    kept = stdRemoveIf(self.deferred.toOpenArray(0, self.deferred.high),
-      proc (t: BackgroundTask): bool = t.groupState[] == tgsRunning)
-
-  for i in kept ..< self.deferred.len:
-    self.localQueue.pushTask(move(self.deferred[i]))
+  for i in 0 ..< self.deferred.len:
+    if self.deferred[i].groupState[] == tgsRunning:
+      self.localQueue.pushTask(move(self.deferred[i]))
+    else:
+      if kept != i:
+        self.deferred[kept] = move(self.deferred[i])
+      inc kept
   self.deferred.setLen(kept)
   threadSpinUnlock(addr self.queueLock)
 

@@ -1,4 +1,5 @@
 import api
+import std/deques
 
 proc destruct(self: LocalNetworkPeer) {.impl: "localnetworkpeer_destruct".} =
   if self.otherPeer != nil:
@@ -10,16 +11,15 @@ proc setOtherPeer(self: LocalNetworkPeer, other: LocalNetworkPeer) {.impl: "loca
 
 proc sendPacket(self: LocalNetworkPeer, data: string, reliability: NetworkPeerReliability, a2: int32) {.impl: "localnetworkpeer_sendPacket".} =
   if self.otherPeer != nil:
-    self.otherPeer.incoming.add data
+    self.otherPeer.incoming.addLast data
 
 proc addIncomingData(self: LocalNetworkPeer, data: string) {.impl: "localnetworkpeer_addIncomingData".} =
-  self.incoming.add data
+  self.incoming.addLast data
 
 proc receivePacket(self: LocalNetworkPeer, data: var string): int32 {.impl: "localnetworkpeer_receivePacket".} =
   if self.incoming.len == 0:
     return 1
-  data = self.incoming[0]
-  self.incoming.delete(0)
+  data = self.incoming.popFirst()
   return 0
 
 proc getNetworkStatus(self: LocalNetworkPeer): NetworkPeerNetworkStatus {.impl: "localnetworkpeer_getNetworkStatus".} =

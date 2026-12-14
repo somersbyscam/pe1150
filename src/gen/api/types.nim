@@ -12972,7 +12972,7 @@ type
     peer*: LocalNetworkPeer
   LocalNetworkPeer* = ref object of NetworkPeer
     otherPeer* {.cursor.}: LocalNetworkPeer
-    incoming*: seq[string]
+    incoming*: Deque[string]
   CloseStatusCode* = distinct int32
   ConnectorConnectionStateListener* = ref object of RootObj
   DebugUdpProxyDelayedPacket* = object
@@ -13083,7 +13083,7 @@ type
     rakPeer* {.cursor.}: RakNetRakPeerInterface
     id*: NetworkIdentifier
     sendBuffer*: string
-    incoming*: seq[string]
+    incoming*: Deque[string]
     unka8*: int32
     unkac*: int32
     unkb0*: int32

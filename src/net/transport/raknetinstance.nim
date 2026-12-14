@@ -1,4 +1,5 @@
 import api
+import std/deques
 
 proc timeMS32(): uint32 =
   uint32(RakNet.getTimeMS() and 0xffffffff'u64)
@@ -346,7 +347,7 @@ proc runEvents(self: RakNetInstance) {.impl: "raknetinstance_runEvents".} =
         var data = newString(int(length))
         if length != 0:
           copyMem(addr data[0], addr packet.data[1], int(length))
-        peer.incoming.add data
+        peer.incoming.addLast move(data)
     else:
       discard
     self.rakPeer.deallocatePacket(packet)
@@ -499,13 +500,13 @@ proc construct(self: RakNetInstanceRakNetNetworkPeer, rakPeer: RakNetRakPeerInte
   self.rakPeer = rakPeer
   self.id = id
   self.sendBuffer = "\xfe"
-  self.incoming.setLen(0)
+  self.incoming.clear()
   self.unka8 = 0
   self.unkac = 0
   self.unkb0 = 0
 
 proc destruct(self: RakNetInstanceRakNetNetworkPeer) {.impl: "raknetinstance_destructV2".} =
-  self.incoming.setLen(0)
+  self.incoming.clear()
   self.sendBuffer = ""
 
 proc sendPacket(self: RakNetInstanceRakNetNetworkPeer, data: string, reliability: NetworkPeerReliability, a2: int32) {.impl: "raknetinstance_sendPacket".} =
@@ -522,8 +523,7 @@ proc sendPacket(self: RakNetInstanceRakNetNetworkPeer, data: string, reliability
 proc receivePacket(self: RakNetInstanceRakNetNetworkPeer, data: var string): int32 {.impl: "raknetinstance_receivePacket".} =
   if self.incoming.len == 0:
     return 1
-  data = self.incoming[0]
-  self.incoming.delete(0)
+  data = self.incoming.popFirst()
   0
 
 proc getNetworkStatus(self: RakNetInstanceRakNetNetworkPeer): NetworkPeerNetworkStatus {.impl: "raknetinstance_getNetworkStatus".} =
