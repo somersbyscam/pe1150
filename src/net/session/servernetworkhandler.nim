@@ -281,6 +281,8 @@ proc handle(self: ServerNetworkHandler, source: NetworkIdentifier, packet: Block
   if blk.getMaterial().isLiquid():
     return
   item = blk.asItemInstance(region, packet.pos, int32(full.data))
+  if item.isNull():
+    return
   let blockEntity = region.getBlockEntity(packet.pos)
   if blockEntity != nil:
     item.addCustomUserData(blockEntity, region)

@@ -8,7 +8,7 @@ template circuitCreate(system: ptr CircuitSystem, pos: BlockPos, region: BlockSo
     var r: BaseCircuitComponent
     if not system.lockGraph:
       r = system[].createComponent(pos, dir, make)
-      if not region.isNil:
+      if r != nil and region != nil:
         r.chunkPos = region.placeChunkPos
     else:
       r = system.sceneGraph.getComponent(pos, typeId)
@@ -24,7 +24,12 @@ proc installSkullCircuit(region: BlockSource, pos: BlockPos) =
       c.acceptHalfPulse = true
 
 proc skullDrop(be: BlockEntity): ItemInstance =
-  initItemInstance(int32(Item.mSkull.id), 1, SkullBlockEntity(be).getSkullType())
+  if be == nil or not be.isType(betSkull):
+    return initItemInstance()
+  let kind = SkullBlockEntity(be).getSkullType()
+  if kind < 0 or kind >= 6:
+    return initItemInstance()
+  initItemInstance(int32(Item.mSkull.id), 1, kind)
 
 proc construct(self: SkullBlock, name: string, id: int32) {.impl: "skullblock_construct".} =
   construct(EntityBlock(self), name, id, Material.getMaterial(MaterialType(0xf)))
@@ -99,8 +104,9 @@ proc onRemove(self: SkullBlock, a0: BlockSource, a1: BlockPos) {.impl: "skullblo
     let fb = a0.getBlockAndData(a1)
     if not self.getBlockState(BlockStateBlockStates(0x17)).getBool(fb.data):
       let be = a0.getBlockEntity(a1)
-      if not be.isNil:
-        discard self.popResource(a0, a1, skullDrop(be))
+      let drop = skullDrop(be)
+      if not drop.isNull():
+        discard self.popResource(a0, a1, drop)
     a0.getDimension2().getCircuitSystem()[].removeComponents(a1)
     Block_onRemove(self, a0, a1)
 

@@ -7,7 +7,7 @@ proc inventoryItem(supplies: PlayerInventoryProxy, slot: int32): ptr ItemInstanc
   addr supplies.getInventoryContainer().getItem(slot)
 
 func present(item: ptr ItemInstance): bool =
-  item.valid and item.item != nil and not item[].isNull()
+  item != nil and item.valid and item.item != nil and not item[].isNull()
 
 proc fillPaneMargins(self: InventoryScreen, pane: TouchInventoryPane) =
   let dark = Color(r: cast[float32](0x3e4cccce'u32), g: cast[float32](0x3e4cccce'u32), b: cast[float32](0x3e4cccce'u32), a: 1.0)
@@ -853,7 +853,11 @@ proc addItemForInventoryPane(self: InventoryScreen, item: var int32): bool {.imp
   true
 
 proc addItemArmorScreen(self: InventoryScreen, item: int32): bool {.impl: "inventoryscreen_addItemArmorScreen".} =
+  if item < 0 or item >= self.armorItems.len:
+    return false
   let picked = self.armorItems[item]
+  if not picked.present():
+    return false
   if picked[].isWearableItem():
     let player = self.client.getLocalPlayer()
     let supplies = player.getSupplies()
@@ -894,7 +898,7 @@ proc addItemCraftingScreen(self: InventoryScreen, item: int32): bool {.impl: "in
   true
 
 proc addItemCreativeScreen(self: InventoryScreen, item: int32, a1: int32, a2: bool, a3: bool): bool {.impl: "inventoryscreen_addItemCreativeScreen".} =
-  if a1 < int32(InventoryScreen.mFilteredItems[item].len):
+  if a1 >= 0 and a1 < int32(InventoryScreen.mFilteredItems[item].len):
     self.heldItem = InventoryScreen.mFilteredItems[item][a1].getItemType()
     let slot = self.addItemCreativeScreen(self.heldItem, a2, a3)
     self.lastAddResult = slot

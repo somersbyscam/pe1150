@@ -268,6 +268,8 @@ proc setUserData(self: var ItemInstance, tag: CompoundTag) {.impl: "iteminstance
   self.userData = tag
 
 proc addCustomUserData(self: var ItemInstance, blockEntity: BlockEntity, region: BlockSource) {.impl: "iteminstance_addCustomUserData".} =
+  if blockEntity == nil or self.isNull():
+    return
   let tag = newCompoundTag()
   discard blockEntity.saveItemInstanceData(tag)
   blockEntity.saveBlockData(tag, region)

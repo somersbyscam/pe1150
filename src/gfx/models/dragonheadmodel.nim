@@ -38,9 +38,7 @@ proc render(self: DragonHeadModel) {.impl: "dragonheadmodel_render".} =
 
 proc render(self: DragonHeadModel, scale: float32) {.impl: "dragonheadmodel_renderV2".} =
   if self.activeMaterial != nil:
-    self.unk40.material = self.activeMaterial
     self.unk40.render(self, scale, false)
-    self.unk11c.material = self.activeMaterial
     self.unk11c.render(self, scale, false)
 
 proc destruct(self: DragonHeadModel) {.impl: "dragonheadmodel_destruct".} =

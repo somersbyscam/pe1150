@@ -325,7 +325,10 @@ proc handleBuildAction(T: typedesc[ClientInputCallbacks], client: ClientInstance
           let gui = client.getGuiData()
           gui.displayLocalizableMessage("build.tooHigh", @[$player.getRegion().maxHeight], false)
           return true
+      let usingBottle = player.getSelectedItem()[].item == Item.mGlass_bottle
       gameMode.startBuildBlock(player, pos, level.getHitResult().face)
+      if usingBottle:
+        return true
       if blk.isContainerBlock() or blk.isCraftingBlock() or blk.isInteractiveBlock():
         return true
   if (intention.kind and 0x10) == 0 or not ready:

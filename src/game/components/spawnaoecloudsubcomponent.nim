@@ -19,6 +19,8 @@ proc readfromJSON(self: SpawnAoECloudSubcomponent, json: var JsonValue) {.impl: 
   self.radiusOnUse = json["radius_on_use"].asFloat(self.radiusOnUse)
   self.duration = json["duration"].asInt(self.duration)
   self.particle = GlobalScope.particleTypeFromString(json["particle"].asString("mobspellambient"))
+  if self.particle == ParticleType(0x29):
+    discard jsonParseColor(json["color"], self.color)
   self.affectOwner = json["affect_owner"].asBool(self.affectOwner)
   self.reapplicationDelay = json["reapplication_delay"].asInt(self.reapplicationDelay)
 
@@ -31,10 +33,12 @@ proc doOnHitEffect(self: SpawnAoECloudSubcomponent, projectile: ProjectileCompon
   if self.potion == -1:
     return
   let potion = Potion.getPotion(self.potion)
-  self.color = MobEffect.DEFAULT_COLOR
+  var color = MobEffect.DEFAULT_COLOR
   let effectId = potion[].getMobEffect()[].getId()
   if MobEffect.mMobEffects[effectId] != nil:
-    self.color = MobEffect.mMobEffects[effectId].getColor()
+    color = MobEffect.mMobEffects[effectId].getColor()
+    if self.particle == ParticleType(0x29) and self.color.a > 0:
+      color = self.color
     let level = entity.getLevel()
     let region = entity.getRegion()
     let name = GlobalScope.entityTypeToString(EntityType(0x5f), EntityTypeNamespaceRules(1))
@@ -52,7 +56,7 @@ proc doOnHitEffect(self: SpawnAoECloudSubcomponent, projectile: ProjectileCompon
       cloud.setRadiusPerTick(-radius / float32(cloud.getDuration()))
       cloud.addEffect(potion[].getMobEffect()[])
       cloud.setParticle(self.particle)
-      cloud.setParticleColor(self.color)
+      cloud.setParticleColor(color)
       cloud.setAffectOwner(self.affectOwner)
       cloud.setReapplicationDelay(if MobEffect.mMobEffects[effectId].isInstantaneous(): 0'i32 else: self.reapplicationDelay)
-  entity.getLevel().potionSplash(entity.getPos(), self.color, false)
+  entity.getLevel().potionSplash(entity.getPos(), color, false)

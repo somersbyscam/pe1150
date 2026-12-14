@@ -269,9 +269,8 @@ proc tick(self: LevelRendererCamera) {.impl: "levelrenderercamera_tick".} =
   var value = 1.0'f32
   if self.dimension != nil and int32(self.dimension.getId()) != 2:
     let light = self.region.getBrightness(initBlockPos(self.cameraPos))
-    let base = float32(self.viewRadius) * 0.0052083335'f32
-    value = ((base - self.brightness) + (1.0'f32 - float32(self.viewRadius) * 0.0052083335'f32) * light) * 0.1'f32 +
-      self.brightness
+    let base = clamp(float32(self.viewRadius) / 192.0'f32, 0.0'f32, 1.0'f32)
+    value = ((base - self.brightness) + (1.0'f32 - base) * light) * 0.1'f32 + self.brightness
   self.brightness = value
   if self.weatherRenderer != nil:
     self.tickRain()
