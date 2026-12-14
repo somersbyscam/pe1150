@@ -19,7 +19,7 @@ guide() {
     --minsdk    > minimum android api
                   default > 23 (9 for armv5/v6)
     --targetsdk > target android api
-                  default > 35 (armv5/v6: 24 for min API 9-13, 27 for 14+)
+                  default > 35 (24 for min 9-13, 27 for 14+)
 -?, -h, --help  > get help
 missing tools are downloaded to /var/tmp/synonim/
 EOF
