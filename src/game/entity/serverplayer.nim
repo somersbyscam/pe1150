@@ -1,5 +1,6 @@
 import gamemath
 import api
+import nearby
 
 proc construct(self: ServerPlayer, level: Level, packetSender: PacketSender, networkHandler: NetworkHandler, gameType: GameType, clientId: NetworkIdentifier, onPlayerLoaded: proc (a0: ServerPlayer) {.closure, raises: [].}, skin: SkinInfoData, uuid: MceUUID, certificate: Certificate, a9: int32, api: MinecraftApiApi) {.impl: "serverplayer_construct".} =
   construct(Player(self), level, packetSender, gameType, clientId, skin, uuid, certificate, api)
@@ -100,11 +101,12 @@ proc sendQueuedChunks(self: ServerPlayer) {.impl: "serverplayer_sendQueuedChunks
       if sent == self.unk1228:
         break
     inc i
-  var kept = newSeqOfCap[ServerPlayerQueuedChunk](self.queuedChunks.len)
-  for chunk in self.queuedChunks:
-    if not chunk.sent:
-      kept.add(chunk)
-  self.queuedChunks = kept
+  var kept = 0
+  for index in 0 ..< self.queuedChunks.len:
+    if not self.queuedChunks[index].sent:
+      if index != kept: swap(self.queuedChunks[index], self.queuedChunks[kept])
+      inc kept
+  self.queuedChunks.setLen(kept)
 
 proc updateNearbyEntities(self: ServerPlayer) {.impl: "serverplayer_updateNearbyEntities".} =
   self.trackedEntities.clear()
@@ -531,25 +533,28 @@ proc sendQueuedChunk(self: ServerPlayer, chunk: ServerPlayerQueuedChunk): bool {
   true
 
 proc scanForNewEntities(self: ServerPlayer) {.impl: "serverplayer_scanForNewEntities".} =
-  let self {.cursor.} = self
-  var i = 0
+  let center = initChunkPos(self.getPos())
+  let dimension = self.getDimensionId()
+  let level = self.getLevel()
+  let source = self.getRegion().getChunkSource()
+  var nearby: NearbyPlayers
+  nearby.prepare(level.activePlayers.len)
+  for i in countdown(level.activePlayers.high, 0):
+    let player {.cursor.} = level.activePlayers[i].get()
+    if player != self and player.getDimensionId() == dimension:
+      let pos = initChunkPos(player.getPos())
+      nearby.prepend(i, pos.x -% center.x, pos.z -% center.z)
 
-  while i < Level.tickingChunksOffset.len:
-    let center = initChunkPos(self.getPos())
-    let pos = ChunkPos(x: Level.tickingChunksOffset[i].x +% center.x, z: Level.tickingChunksOffset[i].z +% center.z)
-    let chunk = self.getRegion().getChunkSource().getAvailableChunk(pos)
+  for offset in Level.tickingChunksOffset:
+    let pos = ChunkPos(x: offset.x +% center.x, z: offset.z +% center.z)
+    let chunk = source.getAvailableChunk(pos)
     if chunk != nil:
       let entities = addr chunk.getEntities()
       for entity in entities[]:
         self.trackedEntities[entity.getUniqueID()] = unowned(entity)
-    self.getLevel().forEachPlayer(proc (player: Player): bool {.closure, raises: [].} =
-      if cast[pointer](player) != cast[pointer](self) and
-          int32(player.getDimensionId()) == int32(self.getDimensionId()):
-        let playerChunk = initChunkPos(player.getPos())
-        if playerChunk.x == pos.x and playerChunk.z == pos.z:
-          self.trackedEntities[player.getUniqueID()] = unowned(Entity(player))
-      true)
-    inc i
+    for i in nearby.indices(offset.x, offset.z):
+      let player {.cursor.} = level.activePlayers[i].get()
+      self.trackedEntities[player.getUniqueID()] = unowned(Entity(player))
 
 proc removeNearbyEntities(self: ServerPlayer) {.impl: "serverplayer_removeNearbyEntities".} =
   self.sendRemoveKnownEntities()

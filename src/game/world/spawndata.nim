@@ -27,7 +27,10 @@ proc construct(self: SpawnData, other: SpawnData) {.impl: "spawndata_constructV4
 
 proc save(self: SpawnData): CompoundTag {.impl: "spawndata_save".} =
   result = newCompoundTag()
-  result.put("Properties", self.tag.copy())
+  if self.tag == nil:
+    result.put("Properties", newCompoundTag())
+  else:
+    result.put("Properties", self.tag.copy())
   result.putInt("Type", self.entityType)
   result.putInt("Weight", self.weight)
 

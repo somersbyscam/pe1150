@@ -1152,15 +1152,13 @@ proc addPlayer(self: Level, player: Player) {.impl: "level_addPlayer".} =
     player.reload()
 
 proc getNewPlayerId(self: Level): int32 {.impl: "level_getNewPlayerId".} =
-  var taken: SortedSet[int32]
+  var taken = newSeq[bool](self.users.len)
   for player in self.users:
-    taken.incl player.getPlayerIndex()
-  if taken.len == 0:
-    return 0
-  var candidate = 0'i32
-  while candidate in taken:
-    inc candidate
-  candidate
+    let index = player.getPlayerIndex()
+    if index >= 0 and index < taken.len: taken[index] = true
+  for index, used in taken:
+    if not used: return int32(index)
+  int32(taken.len)
 
 proc suspendPlayer(self: Level, player: Player) {.impl: "level_suspendPlayerV2".} =
   self.playerSuspensions.add PlayerSuspension(uuid: player.uuid, state: 0)

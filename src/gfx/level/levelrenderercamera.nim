@@ -1220,10 +1220,18 @@ proc queueBlockEntity(self: LevelRendererCamera, blockEntity: BlockEntity, alpha
     return
   if self.isPositionTooCloseToCamera(initVec3(blockEntity.getPosition())):
     return
-  if not self.isAABBVisible(blockEntity.getAABB(), true):
-    return
-  if not self.levelBuilder.cullerIsVisible(blockEntity.getAABB()):
-    return
+  let bounds = blockEntity.getAABB()
+  if not self.isAABBVisible(bounds, true) or not self.levelBuilder.cullerIsVisible(bounds):
+    if blockEntity.getType() != betBed:
+      return
+    let data = self.region.getData(blockEntity.getPosition())
+    if not BedBlock.isHeadPiece(int32(data)):
+      return
+    # the head renders both halves even across chunk boundaries
+    let offset = BedBlock.HEAD_DIRECTION_OFFSETS[data and 3'u8]
+    let foot = bounds.translated(Vec3(x: -float32(offset[0]), z: -float32(offset[1])))
+    if not self.isAABBVisible(foot, true) or not self.levelBuilder.cullerIsVisible(foot):
+      return
   if zfNe(blockEntity.getShadowRadius(self.region), 0.0'f32):
     self.shadowBlockEntities.add(unowned(blockEntity))
   if alpha:

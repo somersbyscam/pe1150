@@ -2,6 +2,8 @@ import api
 import game/components/componentstypes
 import game/commands/commandstypes
 import core/resource/skinrepositorydata
+from std/strutils import splitLines
+from std/sets import initHashSet, incl, contains
 
 proc construct(self: SkinRepository, options: Options, geometryGroup: SkinGeometryGroup, textureGroup: MceTextureGroup, customSkinLocation: ResourceLocation, factory: var PackManifestFactory, entitlements: var EntitlementManager, storeCatalog: var StoreCatalogRepository, a7: uint64) {.impl: "skinrepository_construct".} =
   self.unk4 = nil
@@ -41,12 +43,25 @@ proc construct(self: SkinRepository, options: Options, geometryGroup: SkinGeomet
     "skins.skinpackHeader.standard", standard, false)
   self.ownedSkinPacks.add standardPack
   self.skinPacksByType.mgetOrPut(0, @[]).add unowned(standardPack)
+  var textures = initHashSet[string]()
+  var index = ""
+  if Resource.load(ResourceLocation(path: "skintextures.txt", fileSystem: ResourceFileSystem(1)), index):
+    for path in index.splitLines():
+      textures.incl path
   for entry in builtinPremiumSkinPacks:
     let id = MceUUID.fromString(entry.uuid)
-    var skins: seq[Skin]
+    var skins, remoteOnly: seq[Skin]
     for s in entry.skins:
-      skins.add initSkin(s.serializable, s.name, s.geometry, s.path, SkinSkinType(s.skinType),
+      let skin = initSkin(s.serializable, s.name, s.geometry, s.path, SkinSkinType(s.skinType),
         s.guiScale, s.cape)
+      if s.path in textures: skins.add skin
+      else: remoteOnly.add skin
+    # peers supply their own pixels for these ids
+    if remoteOnly.len > 0:
+      self.ownedSkinPacks.add newSkinPack(SkinPackSkinPackType(1),
+        entry.serializableName, entry.name, id, remoteOnly, entry.hiddenIfUnowned)
+    if skins.len == 0:
+      continue
     let premiumPack = newSkinPack(SkinPackSkinPackType(1),
       entry.serializableName, entry.name, id, skins, entry.hiddenIfUnowned)
     self.ownedSkinPacks.add premiumPack
@@ -141,6 +156,14 @@ proc setDefaultSkin(self: SkinRepository) {.impl: "skinrepository_setDefaultSkin
 proc getSkin(self: SkinRepository, id: string): ptr Skin {.impl: "skinrepository_getSkin".} =
   result = self.getSkinConst(id)
   if result == nil:
+    let separator = id.find('_')
+    if separator > 0:
+      let packId = id[0 ..< separator]
+      for pack in self.ownedSkinPacks:
+        if pack.getSerializableName() == packId:
+          for i in 0 ..< pack.skins.len:
+            if pack.skins[i].getSerializable() == id:
+              return addr pack.skins[i]
     result = self.getDefaultSkin(SkinRepositoryDefaultSkin.Alex)
 
 proc setSkin(self: SkinRepository, skin: ptr Skin, save: bool) {.impl: "skinrepository_setSkin".} =
@@ -307,11 +330,15 @@ proc loadPremiumSkinPack(self: SkinRepository, manifest: PackManifest): bool {.i
     let packLocation = manifest.getLocation()
     let location = ResourceLocation(path: texture, fileSystem: packLocation.fileSystem,
       unk8: packLocation.unk8)
+    var data = ""
+    if not access.getAsset(texture, data) or data.len == 0:
+      continue
+    if self.textureGroup.loadTexture(location, data, false) == nil:
+      continue
     skins.add initSkin(serializeName & skinName, "skin." & serializeName & "." & skinName,
       geometry, location, SkinSkinType(if free: 1 else: 2), 1'f32, "")
-    var data = ""
-    if access.getAsset(texture, data):
-      discard self.textureGroup.loadTexture(location, data, false)
+  if skins.len == 0:
+    return false
   let pack = newSkinPack(SkinPackSkinPackType(1), serializeName, "skinpack." & localizationName,
     manifest.getIdentity().id, skins, false)
   self.ownedSkinPacks.add pack

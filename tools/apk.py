@@ -130,6 +130,7 @@ def extract_assets(archive, data, update):
     data.mkdir(parents=True, exist_ok=True)
     root = data.resolve()
     created = {data}
+    skin_textures = set()
     entries = archive.infolist()
     for index, entry in enumerate(entries):
         update(index, len(entries))
@@ -155,7 +156,15 @@ def extract_assets(archive, data, update):
             created.add(target.parent)
         if target.is_symlink():
             raise ValueError(f"Unexpected symbolic link {target}")
-        target.write_bytes(archive.read(entry))
+        content = archive.read(entry)
+        target.write_bytes(content)
+        if parts[:3] == ["resource_packs", "skins", "skinpacks"] and parts[-1].endswith(".png"):
+            if content.startswith(b"\x89PNG\r\n\x1a\n") and len(content) >= 33:
+                skin_textures.add("/".join(parts))
+    index_path = data / "skintextures.txt"
+    if index_path.is_symlink():
+        raise ValueError(f"Unexpected symbolic link {index_path}")
+    index_path.write_bytes("\n".join(sorted(skin_textures)).encode("utf-8"))
     install_hud(data / "resource_packs/vanilla")
     if not (data / "Empty.txt").exists():
         (data / "Empty.txt").touch()

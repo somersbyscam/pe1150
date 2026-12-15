@@ -208,7 +208,7 @@ proc update(self: Minecraft): bool {.impl: "minecraft_update".} =
   if self.gameSession != nil and self.gameSession.serverNetworkHandler != nil and self.maxPlayerIdleTime > 0:
     let now = steadyClockNowNs()
     var idle: seq[NetworkIdentifier]
-    for connection in self.networkHandler.getConnections():
+    for connection in self.networkHandler.connections:
       if self.maxPlayerIdleTime *% 1000000000'i64 < now -% connection.unka8:
         idle.add connection.id
     for id in idle:
