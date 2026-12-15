@@ -123,12 +123,9 @@ proc handleUnconnectedPong(self: RakNetServerLocator, data: string, packet: ptr 
     let protocol = bionicAtoi(parts[2])
     var i = 0
     while i < self.serverList.len:
-      var matched = false
-      if count <= 6:
-        matched = self.serverList[i].address == packet.systemAddress
-      else:
-        matched = guid == RakNetGuid(g: self.serverList[i].guid, systemIndex: self.serverList[i].systemIndex)
-      if matched:
+      # each reachable address needs its own reply and expiry time
+      if self.serverList[i].address == packet.systemAddress and
+          (count <= 6 or guid.g == self.serverList[i].guid):
         var versionOk = true
         for c in parts[3]:
           if c != '.' and (c < '0' or c > '9'):

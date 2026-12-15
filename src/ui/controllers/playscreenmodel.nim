@@ -101,6 +101,7 @@ proc populateNetworkWorlds(self: PlayScreenModel) {.impl: "playscreenmodel_popul
   for id, server in self.game.getExternalServer()[].getExternalServers()[].pairs:
     external.add initNetworkWorldInfo(server[])
   var lan: seq[NetworkWorldInfo]
+  var listed: HashSet[uint64]
   var servers = self.game.getPrimaryClientInstance().getServerData().getServerLocator().getServerList()
   stdSort(servers, proc (a, b: PingedCompatibleServer): bool = a.unk0 < b.unk0)
   for server in servers.mitems:
@@ -121,6 +122,8 @@ proc populateNetworkWorlds(self: PlayScreenModel) {.impl: "playscreenmodel_popul
         known = true
         world.updateExternalServer()
     if not known and server.unk0.len != 0:
+      if server.guid != rakUnassignedGuid().g and listed.containsOrIncl(server.guid):
+        continue
       lan.add initNetworkWorldInfo(server)
   self.friendsWorlds.setLen(0)
   self.serverWorlds.setLen(0)
