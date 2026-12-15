@@ -229,9 +229,9 @@ proc mergeFiles(self: UIResourcePackMergeStrategy, files: seq[LoadedResourceData
   if not reader.parse(files[0].content, self.json[], true):
 
     return
-  var known = invalidControlNames(self.json[])
   if files.len < 2:
     return
+  var known = invalidControlNames(self.json[])
   var names = initHashMap[string, string](10)
   for name, value in jsonMembers(self.json[]):
     if not value.isNull and value.isObject:

@@ -522,20 +522,16 @@ proc getNearestAttackablePlayer(self: Dimension, source: Entity, maxDist: float3
   self.getNearestAttackablePlayer(initBlockPos(source.getPos()), maxDist, source)
 
 proc fetchEntity(self: Dimension, id: EntityUniqueID, getRemoved: bool): Entity {.impl: "dimension_fetchEntity".} =
-  if id in self.entityIdMap:
-    let e = self.entityIdMap.getOrDefault(id)
-    if not e.isRemoved() or getRemoved:
-      return e
+  let entry = self.entityIdMap.getPtr(id)
+  if entry != nil:
+    let entity {.cursor.} = entry[].get()
+    if not entity.isRemoved() or getRemoved: return entity
     return nil
-  var found: Entity = nil
-  self.forEachPlayer(proc (player: Player): bool {.closure, raises: [].} =
-    if player.isRemoved() and not getRemoved:
-      return true
-    if player.getUniqueID().id == id.id:
-      found = player
-      return false
-    true)
-  found
+  for handle in self.level.activePlayers:
+    let player {.cursor.} = handle.get()
+    if player.getDimensionId() != self.id: continue
+    if player.isRemoved() and not getRemoved: continue
+    if player.getUniqueID().id == id.id: return player
 
 proc translatePosAcrossDimension(self: Dimension, pos: Vec3, fromId: DimensionId): Vec3 {.impl: "dimension_translatePosAcrossDimension".} =
   pos

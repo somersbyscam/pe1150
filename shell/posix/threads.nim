@@ -1,4 +1,5 @@
 import api
+from workbuffers import releaseWorkBuffers
 import ./sync
 export sync, api.threadStart
 
@@ -62,6 +63,7 @@ proc threadMain(param: pointer): pointer {.cdecl.} =
   elif slot.rawEntry != nil:
     discard slot.rawEntry(slot.rawArg)
   keysThreadExit()
+  releaseWorkBuffers()
 
   if slot.detached:
     freeSlot(id)

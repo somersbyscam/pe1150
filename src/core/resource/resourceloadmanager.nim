@@ -85,6 +85,10 @@ proc update(self: var ResourceLoadManager): uint32 {.impl: "resourceloadmanager_
   var mask = 0'u32
   var i = 0
   while i < self.tasks.len:
+    if self.tasks[i].running and not self.tasks[i].finished:
+      mask = mask or cast[uint32](int32(self.tasks[i].loadType))
+      inc i
+      continue
     let task = self.tasks[i]
     if not task.running and (cast[uint32](int32(task.dependentResource)) and mask) == 0:
       task.start()

@@ -50,7 +50,8 @@ proc getResource(self: ResourcePackManager, path: string, output: var string): b
   false
 
 proc load(self: ResourcePackManager, location: ResourceLocation, output: var string, packs: seq[string]): bool {.impl: "resourcepackmanager_loadV2".} =
-  for pack in self.fullStack.getStack():
+  for pair in self.fullStack.stack:
+    let pack {.cursor.} = pair.pack
     for sub in packs:
       let path = location.path & sub
       if pack.hasResource(path):
@@ -92,7 +93,8 @@ proc getPackForResource(self: ResourcePackManager, path: string): ResourcePack {
   nil
 
 proc isInStreamableLocation(self: ResourcePackManager, location: ResourceLocation, packs: seq[string]): bool {.impl: "resourcepackmanager_isInStreamableLocationV2".} =
-  for pack in self.fullStack.getStack():
+  for pair in self.fullStack.stack:
+    let pack {.cursor.} = pair.pack
     for sub in packs:
       if pack.hasResource(location.path & sub):
         return not pack.isZipped()
@@ -107,7 +109,8 @@ proc getPath(self: ResourcePackManager, location: ResourceLocation): string {.im
   ""
 
 proc getPath(self: ResourcePackManager, location: ResourceLocation, packs: seq[string]): string {.impl: "resourcepackmanager_getPathV2".} =
-  for pack in self.fullStack.getStack():
+  for pair in self.fullStack.stack:
+    let pack {.cursor.} = pair.pack
     for sub in packs:
       let path = location.path & sub
       if pack.hasResource(path):
@@ -123,14 +126,15 @@ proc getPathContainingResource(self: ResourcePackManager, location: ResourceLoca
   ""
 
 proc getPathContainingResource(self: ResourcePackManager, location: ResourceLocation, packs: seq[string]): string {.impl: "resourcepackmanager_getPathContainingResourceV2".} =
-  for pack in self.fullStack.getStack():
+  for pair in self.fullStack.stack:
+    let pack {.cursor.} = pair.pack
     for sub in packs:
       if pack.hasResource(location.path & sub):
         return pack.getResourceLocation().getFullPath()
   ""
 
 proc getStackSize(self: ResourcePackManager): int32 {.impl: "resourcepackmanager_getStackSize".} =
-  int32(self.fullStack.getStack().len)
+  int32(self.fullStack.stack.len)
 
 proc isTextureFile(path: string): int =
   let dot = path.find('.')

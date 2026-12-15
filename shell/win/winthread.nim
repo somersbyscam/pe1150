@@ -1,4 +1,5 @@
 import api
+from workbuffers import releaseWorkBuffers
 import winbase, winsync
 
 export winsync
@@ -79,6 +80,7 @@ proc threadMain(param: pointer): uint32 {.stdcall.} =
   elif slot.rawEntry != nil:
     discard slot.rawEntry(slot.rawArg)
   keysThreadExit()
+  releaseWorkBuffers()
   turnDrop()
   when compileOption("threads"):
     tearDownForeignThreadGc()

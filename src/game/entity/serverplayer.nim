@@ -1,6 +1,7 @@
 import gamemath
 import api
-import nearby
+import nearby, chunkorder
+from workbuffers import chunkOrderBuffer, nearbyBuffer
 
 proc construct(self: ServerPlayer, level: Level, packetSender: PacketSender, networkHandler: NetworkHandler, gameType: GameType, clientId: NetworkIdentifier, onPlayerLoaded: proc (a0: ServerPlayer) {.closure, raises: [].}, skin: SkinInfoData, uuid: MceUUID, certificate: Certificate, a9: int32, api: MinecraftApiApi) {.impl: "serverplayer_construct".} =
   construct(Player(self), level, packetSender, gameType, clientId, skin, uuid, certificate, api)
@@ -85,9 +86,7 @@ proc tickWorld(self: ServerPlayer, tick: Tick): int32 {.impl: "serverplayer_tick
 
 proc sendQueuedChunks(self: ServerPlayer) {.impl: "serverplayer_sendQueuedChunks".} =
   let self {.cursor.} = self
-  if self.queuedChunks.len != 0:
-    stdSort(self.queuedChunks, proc (a, b: ServerPlayerQueuedChunk): bool =
-      not (a.pos.distanceToSqr(self) >= b.pos.distanceToSqr(self)))
+  orderChunks(self.queuedChunks, chunkOrderBuffer, self.pos.x, self.pos.z)
   let peer = self.networkHandler.getPeerForUser(self.clientId)
   if peer != nil:
     discard peer.getNetworkStatus()
@@ -143,13 +142,24 @@ proc updateNearbyEntities(self: ServerPlayer) {.impl: "serverplayer_updateNearby
       let link = EntityLink(kind: 1, a: rideId, b: entity.getUniqueID(), immediate: false)
       self.sendTo(SetEntityLinkPacket(unk4: 2, unk8: 1, link: link))
   node = self.knownEntities.firstNode()
+  # lookup may assign missing player ids
+  var idsReady = false
   while node != 0:
     let id = self.knownEntities.nodeKey(node)
-    let entity = self.level.fetchEntity(id, false)
     let next = self.knownEntities.nextNode(node)
-    if id notin self.trackedEntities and (entity == nil or not entity.isAutonomous()):
-      self.knownEntities.delNode(node)
-      self.sendTo(RemoveEntityPacket(unk4: 2, unk8: 1, entityId: id))
+    let tracked = id in self.trackedEntities
+    if tracked and not idsReady:
+      idsReady = true
+      for player in self.level.activePlayers:
+        if player.get().uniqueID.id == -1:
+          idsReady = false
+          break
+    if not tracked or not idsReady:
+      let entity = self.level.fetchEntity(id, false)
+      if not tracked and (entity == nil or not entity.isAutonomous()):
+        self.knownEntities.delNode(node)
+        self.sendTo(RemoveEntityPacket(unk4: 2, unk8: 1, entityId: id))
+        idsReady = false
     node = next
   self.trackedEntities.clear()
 
@@ -537,7 +547,8 @@ proc scanForNewEntities(self: ServerPlayer) {.impl: "serverplayer_scanForNewEnti
   let dimension = self.getDimensionId()
   let level = self.getLevel()
   let source = self.getRegion().getChunkSource()
-  var nearby: NearbyPlayers
+  var nearby = move(nearbyBuffer)
+  defer: nearbyBuffer = move(nearby)
   nearby.prepare(level.activePlayers.len)
   for i in countdown(level.activePlayers.high, 0):
     let player {.cursor.} = level.activePlayers[i].get()

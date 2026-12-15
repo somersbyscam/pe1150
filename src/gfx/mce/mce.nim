@@ -340,7 +340,22 @@ proc getParent(T: typedesc[Mce], a0: string, a1: string): tuple[name: string, pa
 proc isMaterialGroup(T: typedesc[Mce], json: JsonValue): bool {.impl: "mce_isMaterialGroup".} =
   not json.get("vertexShader", jsonNull()).isString()
 
+var shaderPaths {.threadvar.}: ptr Table[string, string]
+
+proc shaderPath(name: string): string =
+  if shaderPaths == nil:
+    return Resource.getPath(ResourceLocation(path: name))
+  if name in shaderPaths[]:
+    return shaderPaths[].getOrDefault(name)
+  result = Resource.getPath(ResourceLocation(path: name))
+  shaderPaths[][name] = result
+
 proc loadList(self: MceRenderMaterialGroup, resourcePackManager: var ResourcePackManager) {.impl: "mce_loadList".} =
+  # paths are valid only while loading this material list
+  var paths: Table[string, string]
+  let previous = shaderPaths
+  shaderPaths = addr paths
+  defer: shaderPaths = previous
   var root = jsonNull()
   var lists = versionContents(resourcePackManager, self.listLocation)
   while lists.len != 0:
@@ -555,9 +570,9 @@ proc destroyInstance(T: typedesc[MceShaderGroup]) {.impl: "mce_destroyInstance".
     old.destruct()
 
 proc loadShader(self: MceShaderGroup, a0: string, a1: string, a2: string, a3: string): MceShader {.impl: "mce_loadShader".} =
-  let vertexPath = Resource.getPath(ResourceLocation(path: a1))
-  let fragmentPath = Resource.getPath(ResourceLocation(path: a2))
-  let geometryPath = Resource.getPath(ResourceLocation(path: a3))
+  let vertexPath = shaderPath(a1)
+  let fragmentPath = shaderPath(a2)
+  let geometryPath = shaderPath(a3)
   for shader in self.shaders:
     if shader.isBuiltFrom(a0, vertexPath, fragmentPath, geometryPath):
       return shader
@@ -4029,12 +4044,24 @@ proc loadTextures(self: MceTextureGroup, locations: seq[ResourceLocationPair]): 
   stdSort(wanted, resourcePairLess)
   stdSort(self.loadedResources, resourcePairLess)
   var difference = resourcePairDifference(self.loadedResources, wanted, resourcePairLess)
-  for removed in difference:
-    self.unloadTexture(removed.location)
+  if difference.len != 0:
+    var removed = newSeq[bool](self.loadedResources.len)
+    var first, kept = 0
+    for resource in difference:
+      self.unloadTexture(resource.location)
+      while first < self.loadedResources.len and resourcePairLess(self.loadedResources[first], resource):
+        inc first
+      var i = first
+      while i < self.loadedResources.len and self.loadedResources[i].location.path == resource.location.path:
+        if not removed[i] and resourcePairSame(self.loadedResources[i], resource):
+          removed[i] = true
+          break
+        inc i
     for i in 0 ..< self.loadedResources.len:
-      if resourcePairSame(self.loadedResources[i], removed):
-        self.loadedResources.delete(i)
-        break
+      if removed[i]: continue
+      if kept != i: self.loadedResources[kept] = move(self.loadedResources[i])
+      inc kept
+    self.loadedResources.setLen(kept)
   for p in self.texturePtrs:
     cast[MceTexturePtr](p).onGroupReloaded(false, false)
   difference.setLen(0)
@@ -4060,23 +4087,32 @@ proc newSharedTexturePair(): ref TexturePair =
   result = (ref TexturePair)()
   constructEmpty(result[])
 
-proc queuePairLoad(self: MceTextureGroup, loadType: ResourceLoadType, captured: ResourceLocationPair, a2: bool) =
+type TextureSlots = ref object
+  positions: HashMap[ResourceLocation, int]
+
+proc queuePairLoad(self: MceTextureGroup, loadType: ResourceLoadType, captured: ResourceLocationPair,
+    a2: bool, slots: TextureSlots) =
   let self {.cursor.} = self
   let pair = newSharedTexturePair()
   let load = proc () {.closure, raises: [].} =
     pair.textureData = Resource.loadRawTexture(captured.location)
   let complete = proc () {.closure, raises: [].} =
     discard self.uploadTexture(captured.location, pair[], a2, true)
-    for i in 0 ..< self.loadedResources.len:
-      if resourcePairEqual(self.loadedResources[i], captured):
-        self.loadedResources[i] = captured
-        return
-    self.loadedResources.add captured
+    let index = slots.positions.getOrDefault(captured.location, -1)
+    if index >= 0 and index < self.loadedResources.len and resourcePairEqual(self.loadedResources[index], captured):
+      self.loadedResources[index] = captured
+    else:
+      slots.positions[captured.location] = self.loadedResources.len
+      self.loadedResources.add captured
   self.resourceLoadManager[].loadResource(loadType, ResourceLoadType(0), load, complete)
 
 proc loadListAsync(self: MceTextureGroup, loadType: ResourceLoadType, locations: seq[ResourceLocationPair], a2: bool) {.impl: "mce_loadListAsync".} =
+  if locations.len == 0: return
+  let slots = TextureSlots()
+  for i, resource in self.loadedResources:
+    discard slots.positions.mgetOrPut(resource.location, i)
   for entry in locations:
-    self.queuePairLoad(loadType, entry, a2)
+    self.queuePairLoad(loadType, entry, a2, slots)
 
 proc getTexture(self: MceTextureGroup, location: ResourceLocation, a1: bool): MceTexturePtr {.impl: "mce_getTextureV2".} =
   newMceTexturePtr(self, location, a1)

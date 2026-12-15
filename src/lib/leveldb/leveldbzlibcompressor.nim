@@ -1,8 +1,10 @@
 import api
+from workbuffers import takeZlibBuffer, returnZlibBuffer
 
 proc compressImpl(self: LeveldbZlibCompressor, input: cstring, length: uint32, output: var string) {.impl: "leveldbzlibcompressor_compressImpl".} =
   const bufSize = 0x20000'u32
-  var temp = newSeq[uint8](int(bufSize))
+  var temp = takeZlibBuffer(int(bufSize))
+  defer: returnZlibBuffer(move(temp))
 
   discard zlibCompressBound(length)
   var strm: ZStream
@@ -39,7 +41,8 @@ proc compressImpl(self: LeveldbZlibCompressor, input: cstring, length: uint32, o
 
 proc inflate(T: typedesc[LeveldbZlibCompressor], input: cstring, length: uint32, output: var string): int32 {.impl: "leveldbzlibcompressor_inflate".} =
   const chunk = 0x10000'u32
-  var outBuf = newSeq[uint8](int(chunk))
+  var outBuf = takeZlibBuffer(int(chunk))
+  defer: returnZlibBuffer(move(outBuf))
   var strm: ZStream
   strm.zalloc = nil
   strm.zfree = nil

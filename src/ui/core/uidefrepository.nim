@@ -11,14 +11,50 @@ proc resetReports(packStack: ResourcePackStack, reports: var seq[PackReport]) =
   for i in 0 ..< packStack.stack.len:
     reports.add newPackReport()
 
+type DefinitionIndex = object
+  first: Table[(string, string), int]
+  next: seq[int]
+
+proc indexDefinitions(entries: seq[UIDefRepositoryDefEntry]): DefinitionIndex =
+  result.next.setLen(entries.len)
+  # preserve the first unvisited definition for duplicate names
+  for i in countdown(entries.high, 0):
+    let key = (entries[i].namespace, entries[i].name)
+    result.next[i] = result.first.getOrDefault(key, -1)
+    result.first[key] = i
+
+proc resolveEntry(entry: var UIDefRepositoryDefEntry, entries: var seq[UIDefRepositoryDefEntry], lookup: DefinitionIndex) =
+  var chain = @[entry.index]
+  var curNs = entry.baseNamespace
+  var curName = entry.baseName
+  while true:
+    var found = lookup.first.getOrDefault((curNs, curName), -1)
+    while found >= 0 and int32(found) in chain:
+      found = lookup.next[found]
+    if found < 0: break
+    chain.add int32(found)
+    curNs = entries[found].baseNamespace
+    curName = entries[found].baseName
+  var merged = entries[chain[^1]].json
+  chain.setLen(chain.len - 1)
+  while chain.len != 0:
+    let src = unsafeAddr entries[chain[^1]].json
+    chain.setLen(chain.len - 1)
+    for (member, value) in jsonMembers(src[]):
+      if not isNull(value):
+        assign(jsonMut(merged, member)[], value)
+  merged.comments = entry.json.comments
+  entry.json = move(merged)
+
 proc loadDefsList(self: var UIDefRepository, location: ResourceLocation, packStack: ResourcePackStack, reports: var seq[PackReport]) {.impl: "uidefrepository_loadDefsList".} =
   self.namespaces.clear()
   resetReports(packStack, reports)
   var entries: seq[UIDefRepositoryDefEntry]
   UIDefRepository.collectAllDefEntries(location, packStack, entries, reports)
+  let lookup = indexDefinitions(entries)
   for i in 0 ..< entries.len:
     if entries[i].baseName.len != 0:
-      self.resolveReferences(entries[i], entries)
+      resolveEntry(entries[i], entries, lookup)
   for i in 0 ..< entries.len:
     let ns = self.addNamespace(entries[i].namespace)
     if entries[i].name notin ns.defs:
@@ -66,31 +102,8 @@ proc collectAllDefEntries(T: typedesc[UIDefRepository], location: ResourceLocati
           inc index
 
 proc resolveReferences(self: var UIDefRepository, entry: var UIDefRepositoryDefEntry, entries: var seq[UIDefRepositoryDefEntry]) {.impl: "uidefrepository_resolveReferences".} =
-  var chain = @[entry.index]
-  var visited = @[entry.index]
-  var curNs = entry.baseNamespace
-  var curName = entry.baseName
-  while true:
-    var found = -1
-    for i in 0 ..< entries.len:
-      if entries[i].name == curName and entries[i].namespace == curNs and int32(i) notin visited:
-        found = i
-        break
-    if found < 0:
-      break
-    visited.add int32(found)
-    chain.add int32(found)
-    curNs = entries[found].baseNamespace
-    curName = entries[found].baseName
-  var merged = entries[chain[^1]].json
-  chain.setLen(chain.len - 1)
-  while chain.len != 0:
-    let src = unsafeAddr entries[chain[^1]].json
-    chain.setLen(chain.len - 1)
-    for (member, value) in jsonMembers(src[]):
-      if not isNull(value):
-        assign(jsonMut(merged, member)[], value)
-  assign(entry.json, merged)
+  let lookup = indexDefinitions(entries)
+  resolveEntry(entry, entries, lookup)
 
 proc addNamespace(self: var UIDefRepository, name: string): ptr UIDefNamespace {.impl: "uidefrepository_addNamespace".} =
   if name notin self.namespaces:

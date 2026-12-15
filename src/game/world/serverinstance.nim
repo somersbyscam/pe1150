@@ -60,7 +60,9 @@ proc construct(self: var ServerInstance, app: IMinecraftApp, whitelist: var Whit
   var maxConnections = SharedConstants.NetworkDefaultMaxConnections -% a16
   if maxConnections <= 0:
     maxConnections = 1
-  self.minecraft.hostMultiplayer(a9, level, gameMode, nil, uuid, nil, a12, true, a13, a17, a18, a19, a14, a15, a16, maxConnections, packKeys)
+  # the client has no level when it starts the embedded server
+  let advertise = if a20: a13 else: level.isMultiplayerGame() and level.hasLANBroadcast()
+  self.minecraft.hostMultiplayer(a9, level, gameMode, nil, uuid, nil, a12, true, advertise, a17, a18, a19, a14, a15, a16, maxConnections, packKeys)
 
 proc stop(self: var ServerInstance) {.impl: "serverinstance_stop".} =
   discard self.api.restart(false, "")

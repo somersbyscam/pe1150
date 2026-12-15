@@ -4,7 +4,7 @@ type NearbyPlayers* = object
 
 proc prepare*(players: var NearbyPlayers, count: int) =
   players.first = default(typeof(players.first))
-  players.next = newSeqUninit[int32](count)
+  players.next.setLen(count)
 
 func bucket(x, z: int32): int32 {.inline.} =
   if x in -4..4 and z in -4..4: (z + 4) * 9 + x + 4
