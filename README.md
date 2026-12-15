@@ -109,20 +109,10 @@ Everything is extracted locally from your own original 1.1.5.0 APK
 **Desktop release:**
 ```
 build/<platform>/
-- Minecraft.exe > Windows
-- Minecraft     > Linux
-- assets/       > launcher icons and application labels (from the APK)
-- data/         > selected game files (from the APK)
-  - behavior_packs/
-  - commands/
-  - resource_packs/
-  - sounds/
-  - store/
-  - structures/
-  - background.images
-  - Empty.txt
-  - startup.images
-  - uniforms.json
+- Minecraft.exe > Windows binary
+- Minecraft     > Linux binary
+- assets/       > icons and labels (from the APK)
+- data/         > game files (from the APK)
 ```
 **Android release:**
 ```
@@ -213,12 +203,13 @@ Repeat `-i` or `--import` for multiple inputs
 - Storage selection 
 - Android background multiplayer support
 - Sound layer
+- Optimizations
 
 ### Achievements
 The **Achievements** screen uses the 34-goal local achievement tree from the Java Edition 1.8 era, adapted to Pocket Edition items, events and menus
 
 ### Input
-- Desktop text editing handles UTF-8 caret movement, deletion, clipboard input and numeric fields. The Windows and Linux clients share [the editing code](shell/desktop/textinput.nim)
+- Desktop text editing handles UTF-8 caret movement, deletion, clipboard input and numeric fields
 - The desktop clients add native windows, fullscreen switching, file dialogs, file drops, command-line imports and file associations
 - Toasts that adapt to text
 
