@@ -50,6 +50,7 @@ proc spawnItem(self: var Spawner, region: BlockSource, item: ItemInstance, spawn
     ItemEntity(e).throwTime = throwTime
     if self.level.addEntity(region, e).isNil:
       e.destruct()
+      return nil
     return e
   e.destruct()
   nil

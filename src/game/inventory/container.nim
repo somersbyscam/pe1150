@@ -96,14 +96,15 @@ proc addItemToFirstEmptySlot(self: Container, item: var ItemInstance): bool {.im
         break
   false
 
-proc dropContents(self: Container, region: BlockSource, pos: Vec3, randomizeDrop: bool) {.impl: "container_dropContents".} =
+proc tryDropContents*(self: Container, region: BlockSource, pos: Vec3, randomizeDrop: bool): bool =
   let random = addr region.getLevel2().getRandom()
   if self.getContainerSize() <= 0:
-    return
+    return true
   var i = 0'i32
   while true:
     var item = initItemInstance(self.getItem(i))
     if present(item):
+      let originalCount = item.count
       let rx = random[].nextFloat()
       let ry = random[].nextFloat()
       let rz = random[].nextFloat()
@@ -122,6 +123,9 @@ proc dropContents(self: Container, region: BlockSource, pos: Vec3, randomizeDrop
         drop.storeCount(int32(n and 0xff))
         let at = Vec3(x: pos.x + fx, y: pos.y + fy, z: pos.z + fz)
         let ent = region.getLevel2().getSpawner()[].spawnItem(region, drop, nil, at, 10)
+        if ent == nil:
+          if item.count != originalCount: self.setContainerChanged(i)
+          return false
         item.remove(int32(n))
         self.setItem(i, item)
         let gx = random[].nextGaussian()
@@ -134,6 +138,10 @@ proc dropContents(self: Container, region: BlockSource, pos: Vec3, randomizeDrop
     inc i
     if i >= self.getContainerSize():
       break
+  result = true
+
+proc dropContents(self: Container, region: BlockSource, pos: Vec3, randomizeDrop: bool) {.impl: "container_dropContents".} =
+  discard self.tryDropContents(region, pos, randomizeDrop)
 
 proc getSlotCopies(self: Container): seq[ItemInstance] {.impl: "container_getSlotCopies".} =
   var i = 0'i32

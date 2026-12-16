@@ -2595,6 +2595,7 @@ proc spawnAtLocation(self: Entity, fullBlock: FullBlock, count: int32, yOffset: 
 proc spawnAtLocation(self: Entity, item: ItemInstance, yOffset: float32): ItemEntity {.impl: "entity_spawnAtLocationV5".} =
   let e = self.level.getSpawner()[].spawnItem(self.region, item, self,
     Vec3(x: self.pos.x, y: self.pos.y + yOffset, z: self.pos.z), 10)
+  if e == nil: return nil
   result = ItemEntity(e)
   result.unkd14 = 10
 
@@ -3323,7 +3324,7 @@ proc add(self: Entity, item: var ItemInstance): bool {.impl: "entity_add".} =
   if self.containerComponent == nil: false
   else: self.containerComponent.addItem(self.region, item, 0, 1)
 
-proc drop(self: Entity, item: ItemInstance, randomly: bool) {.impl: "entity_drop".} =
+proc tryDrop*(self: Entity, item: ItemInstance, randomly: bool): bool =
   if not item.isNull():
     let y = self.getHeadHeight() + -0.2'f32
     let a = self.rot.y * mthDegRad
@@ -3333,6 +3334,7 @@ proc drop(self: Entity, item: ItemInstance, randomly: bool) {.impl: "entity_drop
     let at = Vec3(x: (p.x - s) + self.velocity.x, y: y + p.y + self.velocity.y,
                   z: c + p.z + self.velocity.z)
     let e = ItemEntity(self.level.getSpawner()[].spawnItem(self.region, item, self, at, 0x28))
+    if e == nil: return false
     e.setSourceEntity(self)
     e.rot = self.rot
     e.unkd14 = 10
@@ -3356,8 +3358,12 @@ proc drop(self: Entity, item: ItemInstance, randomly: bool) {.impl: "entity_drop
       let ang = (f + f) * mthPi * mthSinScale
       e.velocity.x = mthSinIdx(ftoi(16384.0'f32 + ang)) * g + e.velocity.x
       e.velocity.z = g * mthSinIdx(ftoi(ang)) + e.velocity.z
+    result = true
 
-proc dropTowards(self: Entity, item: ItemInstance, target: Vec3) {.impl: "entity_dropTowards".} =
+proc drop(self: Entity, item: ItemInstance, randomly: bool) {.impl: "entity_drop".} =
+  discard self.tryDrop(item, randomly)
+
+proc tryDropTowards*(self: Entity, item: ItemInstance, target: Vec3): bool =
   let y = self.getHeadHeight() + -0.2'f32
   let a = self.rot.y * mthDegRad
   let c = 0.15'f32 * cos(a)
@@ -3368,12 +3374,17 @@ proc dropTowards(self: Entity, item: ItemInstance, target: Vec3) {.impl: "entity
   let bz = c + p.z
   let e = ItemEntity(self.level.getSpawner()[].spawnItem(self.region, item, nil,
     Vec3(x: self.velocity.x + bx, y: self.velocity.y + by, z: self.velocity.z + bz), 0x28))
+  if e == nil: return false
   e.unkd14 = 10
   let vy = (target.y - by) * 0.1'f32
   let vz = (target.z - bz) * 0.1'f32
   e.velocity.x = (target.x - bx) * 0.1'f32
   e.velocity.z = vz
   e.velocity.y = vy + 0.2'f32
+  result = true
+
+proc dropTowards(self: Entity, item: ItemInstance, target: Vec3) {.impl: "entity_dropTowards".} =
+  discard self.tryDropTowards(item, target)
 
 proc lovePartnerId(self: Entity): EntityUniqueID {.impl: "entity_lovePartnerId".} =
   self.lovePartnerID

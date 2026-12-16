@@ -1,5 +1,6 @@
 import api
 import game/blocks/blockstypes
+from game/blocks/dispenserblock import tryEjectFromSlot
 
 proc construct(self: DropperBlock, name: string, id: int32) {.impl: "dropperblock_construct".} =
   construct(DispenserBlock(self), name, id)
@@ -31,7 +32,7 @@ proc dispenseFrom(self: DropperBlock, region: BlockSource, pos: BlockPos) {.impl
         if item.valid and item.item != nil and not item.isNull():
           let at = self.getDispensePosition(region, initVec3(pos))
           let dir = int32(self.getFacing(int32(region.getData(pos))))
-          self.ejectItem(region, at, int8(dir), item, dbe.container, slot)
+          if not tryEjectFromSlot(region, at, int8(dir), item, dbe.container, slot): return
           region.getLevel2().broadcastLevelEvent(LevelEvent(2000), at, Facing.STEP_X[dir] + 4 + Facing.STEP_Z[dir] * 3, nil)
           region.getLevel2().broadcastLevelEvent(LevelEvent(1000), initVec3(pos), 1000, nil)
           dbe.setChanged()

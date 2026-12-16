@@ -159,17 +159,17 @@ proc retrieve(self: FishingHook): int32 {.impl: "fishinghook_retrieve".} =
     result = 0
     if 0 < self.unkd14:
       let owner = self.getLevel().fetchEntity(self.getSourceUniqueID(), false)
-      if owner != nil:
+      if owner of Player:
         let spawner = self.getLevel().getSpawner()
         let region = owner.getRegion()
         let reward = self.createReward()
 
         let item = reward.getItem(self.getLevel().getRandom())
         let drop = spawner[].spawnItem(region, item, self, pos, 0)
-        self.pullCloser(drop, 0.10000000149011612'f32)
-
-        cast[Player](owner).addExperience(cast[int32](self.getLevel().getRandom().genrand_int32() mod 5 + 1))
-        result = 1
+        if drop != nil:
+          self.pullCloser(drop, 0.10000000149011612'f32)
+          Player(owner).addExperience(cast[int32](self.getLevel().getRandom().genrand_int32() mod 5 + 1))
+          result = 1
       self.unkd14 = 0
   if self.unkcf0:
     result = 2
@@ -196,14 +196,14 @@ proc pickReward(list: ptr seq[FishReward], random: ptr Random): FishReward =
 proc createReward(self: FishingHook): FishReward {.impl: "fishinghook_createReward".} =
   let roll = self.getLevel().getRandom().nextFloat()
 
-  let owner = cast[Player](self.getLevel().fetchEntity(self.getSourceUniqueID(), false))
+  let owner = self.getLevel().fetchEntity(self.getSourceUniqueID(), false)
   var luck = 0'i32
   var lure = 0'i32
-  if owner != nil:
-    let held = owner.getSelectedItem()
+  if owner of Player:
+    let held = Player(owner).getSelectedItem()
     if held.valid and held.item != nil and not held[].isNull():
-      lure = EnchantUtils.getEnchantLevel(0x18, owner.getSelectedItem()[])
-      luck = EnchantUtils.getEnchantLevel(0x17, owner.getSelectedItem()[])
+      lure = EnchantUtils.getEnchantLevel(0x18, held[])
+      luck = EnchantUtils.getEnchantLevel(0x17, held[])
   let trashChance = float32(luck) * -0.02500000037252903'f32 + 0.10000000149011612'f32
   if not (roll >= trashChance):
     let random = addr self.getLevel().getRandom()
@@ -358,11 +358,12 @@ proc serverLured(self: FishingHook): bool {.impl: "fishinghook_serverLured".} =
   var ticks = self.unkd10
   if ticks <= 0:
 
-    let owner = cast[Player](self.getLevel().fetchEntity(self.getSourceUniqueID(), false))
-    let held = owner.getSelectedItem()
+    let owner = self.getLevel().fetchEntity(self.getSourceUniqueID(), false)
+    if not (owner of Player): return false
+    let held = Player(owner).getSelectedItem()
     var lure = 0'i32
     if held.valid and held.item != nil and not held[].isNull():
-      lure = EnchantUtils.getEnchantLevel(0x18, owner.getSelectedItem()[]) *% 5
+      lure = EnchantUtils.getEnchantLevel(0x18, held[]) *% 5
     let roll = self.getLevel().getRandom().genrand_int32()
     let wait = (cast[int32](roll mod 25) -% lure) +% 5
     self.unkd10 = (if wait > 0: wait else: 1) *% 20
@@ -547,8 +548,8 @@ proc normalTick(self: FishingHook) {.impl: "fishinghook_normalTick".} =
   if owner == nil:
     self.remove()
     return
-  if owner.hasCategory(EntityCategory(1)):
-    let held = cast[Player](owner).getSelectedItem()
+  if owner.hasCategory(EntityCategory(1)) and owner of Player:
+    let held = Player(owner).getSelectedItem()
     if not owner.isAlive() or not held.valid or held.item == nil or held[].isNull() or
         held.item != Item.mFishingRod or
         self.distanceToSqr(Vec3(x: owner.pos.x, y: owner.aabb.min.y, z: owner.pos.z)) > 1024.0'f32:

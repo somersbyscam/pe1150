@@ -129,7 +129,10 @@ proc saveLevelData(self: DBStorage, data: LevelData) {.impl: "dbstorage_saveLeve
   ExternalFileLevelStorage.saveLevelData(self.fullPath, data)
 
 proc savePlayerDataSync(self: DBStorage, key: string, data: string) {.impl: "dbstorage_savePlayerDataSync".} =
-  self.write(self.playerKey(key), data)
+  let storageKey = self.playerKey(key)
+  if storageKey in self.pendingPlayerWrites:
+    TaskGroup.DISK.sync_DEPRECATED_ASK_TOMMO()
+  self.write(storageKey, data)
 
 proc write(self: DBStorage, key: string, value: string) {.impl: "dbstorage_write".} =
   let status = self.db.put(self.options.write, ldbSlice(key), ldbSlice(value))
@@ -204,7 +207,29 @@ proc hasAnyKeyWithPrefix(self: DBStorage, prefix: LeveldbSlice): bool {.impl: "d
     result = found.size >= prefix.size and ldbMemcmp(found.data, prefix.data, prefix.size) == 0
   cursor.destruct()
 
+proc queuePlayerWrite(self: DBStorage, key: string, snapshot: ref string) {.raises: [].} =
+  # only the game thread owns the pending snapshots
+  let task = proc (): bool {.closure, raises: [].} =
+    if self.unk40: return true
+    if self.db == nil: return false
+    self.write(key, snapshot[])
+    true
+  let done = proc () {.closure, raises: [].} =
+    let latest = self.pendingPlayerWrites.getOrDefault(key)
+    if latest == snapshot:
+      self.pendingPlayerWrites.del(key)
+    elif latest != nil:
+      self.queuePlayerWrite(key, latest)
+  TaskGroup.DISK.queue(task, done, 1, -1)
+
 proc writeAsync(self: DBStorage, key: string, value: string) {.impl: "dbstorage_writeAsync".} =
+  if key.startsWith("player_"):
+    let snapshot = new(string)
+    snapshot[] = value
+    let pending = key in self.pendingPlayerWrites
+    self.pendingPlayerWrites[key] = snapshot
+    if not pending: self.queuePlayerWrite(key, snapshot)
+    return
   let self {.cursor.} = self
   let storedKey = key
   let storedValue = value
@@ -229,7 +254,10 @@ proc writeTag(self: DBStorage, key: string, tag: CompoundTag) {.impl: "dbstorage
 
 proc readTag(self: DBStorage, key: string): CompoundTag {.impl: "dbstorage_readTag".} =
   self.readBuffer.setLen(0)
-  if not self.read(key, self.readBuffer):
+  let pending = if key.startsWith("player_"): self.pendingPlayerWrites.getOrDefault(key) else: nil
+  if pending != nil:
+    self.readBuffer = pending[]
+  elif not self.read(key, self.readBuffer):
     return nil
   if self.readBuffer.len == 0:
     return nil

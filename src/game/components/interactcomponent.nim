@@ -82,14 +82,15 @@ proc interact(component: ptr InteractComponent, player: Player, def: Interaction
       let items = table.getRandomItems(component.entity.random, context)
       for it in items:
         let dropped = component.entity.spawnAtLocation(it, 1'f32)
-        var r = rand01(component.entity.random)
-        dropped.velocity.y = r * 0.05'f32 + dropped.velocity.y
-        r = rand01(component.entity.random)
-        var n = randNeg01(component.entity.random)
-        dropped.velocity.x = (n + r) * 0.1'f32 + dropped.velocity.x
-        r = rand01(component.entity.random)
-        n = randNeg01(component.entity.random)
-        dropped.velocity.z = (n + r) * 0.1'f32 + dropped.velocity.z
+        if dropped != nil:
+          var r = rand01(component.entity.random)
+          dropped.velocity.y = r * 0.05'f32 + dropped.velocity.y
+          r = rand01(component.entity.random)
+          var n = randNeg01(component.entity.random)
+          dropped.velocity.x = (n + r) * 0.1'f32 + dropped.velocity.x
+          r = rand01(component.entity.random)
+          n = randNeg01(component.entity.random)
+          dropped.velocity.z = (n + r) * 0.1'f32 + dropped.velocity.z
   for sound in def.playSounds:
     let level = component.entity.getLevel()
     let region = component.entity.getRegion()

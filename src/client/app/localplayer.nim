@@ -2,6 +2,7 @@ import gamemath
 import api
 import game/achievements/progress
 import game/entity/entitytypes
+from game/entity/entity import tryDrop
 import game/inventory/containertrace
 
 proc signOf(v: float32): float32 =
@@ -1277,14 +1278,18 @@ proc openStructureEditor(self: LocalPlayer, blockPos: BlockPos) {.impl: "localpl
   if self.canOpenContainerScreen():
     self.clientInstance.getScreenChooser().pushStructureEditor(blockPos)
 
-proc drop(self: LocalPlayer, itemInstance: ItemInstance, a1: bool) {.impl: "localplayer_drop".} =
+proc tryLocalDrop*(self: LocalPlayer, itemInstance: ItemInstance, randomly: bool): bool =
   if itemInstance.valid and (itemInstance.item != nil or itemInstance.blockObj != nil):
     self.swing()
     if not self.getLevel().isClientSide():
-      Entity_drop(self, itemInstance, a1)
+      if not self.tryDrop(itemInstance, randomly): return false
     else:
       self.packetSender.send(DropItemPacket(unk4: 2, unk8: 1, dropType: 0, item: initItemInstance(itemInstance)))
     MinecraftEventing.fireEventItemDropped(self, itemInstance)
+    result = true
+
+proc drop(self: LocalPlayer, itemInstance: ItemInstance, a1: bool) {.impl: "localplayer_drop".} =
+  discard self.tryLocalDrop(itemInstance, a1)
 
 proc startPaddling(self: LocalPlayer, side: Side) {.impl: "localplayer_startPaddling".} =
   let bit = 1'i32 shl (int32(side) and 0x1f)

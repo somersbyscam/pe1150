@@ -66,6 +66,7 @@ proc onRemove(self: DispenserBlock, region: BlockSource, pos: BlockPos) {.impl: 
                   y: base.y + (float32(float64(u2) * 2.3283064365386963e-10) * 0.8'f32 + 0.1'f32),
                   z: base.z + (float32(float64(u3) * 2.3283064365386963e-10) * 0.8'f32 + 0.1'f32))
                 let ent = region.getLevel2().getSpawner()[].spawnItem(region, drop, nil, at, 10)
+                if ent == nil: break
                 let g = random[].nextGaussianVec3()
                 ent.velocity.x = g.x * 0.05'f32
                 ent.velocity.y = g.y * 0.05'f32 + 0.2'f32
@@ -134,6 +135,9 @@ proc tick(self: DispenserBlock, region: BlockSource, pos: BlockPos, random: var 
 proc getTickDelay(self: DispenserBlock): int32 {.impl: "dispenserblock_getTickDelay".} =
   4
 
+proc tryEjectFromSlot*(region: BlockSource, pos: Vec3, face: int8, item: ItemInstance,
+    container: Container, slot: int32): bool {.raises: [].}
+
 proc dispenseFrom(self: DispenserBlock, region: BlockSource, pos: BlockPos) {.impl: "dispenserblock_dispenseFrom".} =
   let be = region.getBlockEntity(pos)
   if be != nil:
@@ -151,10 +155,8 @@ proc dispenseFrom(self: DispenserBlock, region: BlockSource, pos: BlockPos) {.im
           handled = item.item.dispense(region, dbe.container, slot, at, int8(dir))
         else:
           handled = item.blockObj.dispense(region, dbe.container, slot, at, int8(dir))
-        if not handled:
-          DispenserBlock.ejectItem(region, at, int8(dir), item)
-          dbe.container.removeItem(slot, 1)
-          region.getLevel2().broadcastLevelEvent(LevelEvent(1000), at, 1000, nil)
+        if not handled and not tryEjectFromSlot(region, at, int8(dir), item, dbe.container, slot):
+          return
         region.getLevel2().broadcastLevelEvent(LevelEvent(2000), at, Facing.STEP_X[dir] + 4 + Facing.STEP_Z[dir] * 3, nil)
         dbe.setChanged()
         dbe.container.setContainerChanged(slot)
@@ -172,12 +174,7 @@ proc getDispensePosition(self: DispenserBlock, region: BlockSource, pos: Vec3): 
 proc getFacing(self: DispenserBlock, aux: int32): int32 {.impl: "dispenserblock_getFacing".} =
   int32(Facing.DIRECTIONS[int(stateValue(self, 0xf, uint8(aux and 0xff)) mod 6)])
 
-proc ejectItem(self: DispenserBlock, region: BlockSource, pos: Vec3, face: int8, item: ItemInstance, container: Container, slot: int32) {.impl: "dispenserblock_ejectItem".} =
-  DispenserBlock.ejectItem(region, pos, face, item)
-  container.removeItem(slot, 1)
-  region.getLevel2().broadcastLevelEvent(LevelEvent(1000), pos, 1000, nil)
-
-proc ejectItem(T: typedesc[DispenserBlock], region: BlockSource, pos: Vec3, face: int8, item: ItemInstance) {.impl: "dispenserblock_ejectItemV2".} =
+proc tryEjectItem(region: BlockSource, pos: Vec3, face: int8, item: ItemInstance): bool =
   let f = int(cast[uint8](face))
   let offY = if uint32(int32(face)) < 2: -0.125'f32 else: -0.15625'f32
   var copy = initItemInstance(item)
@@ -185,6 +182,7 @@ proc ejectItem(T: typedesc[DispenserBlock], region: BlockSource, pos: Vec3, face
   let level = region.getLevel2()
   let at = Vec3(x: 0'f32 + pos.x, y: (offY + 0'f32) + pos.y, z: 0'f32 + pos.z)
   let ent = level.getSpawner()[].spawnItem(region, copy, nil, at, 0)
+  if ent == nil: return false
   let r = randUnit(level.getRandom())
   let speed = r * 0.1'f32 + 0.2'f32
   let vx = float32(Facing.STEP_X[f]) * speed
@@ -193,6 +191,20 @@ proc ejectItem(T: typedesc[DispenserBlock], region: BlockSource, pos: Vec3, face
   ent.velocity.x = g.x * 0.044999998'f32 + vx
   ent.velocity.y = g.y * 0.044999998'f32 + 0.2'f32
   ent.velocity.z = g.z * 0.044999998'f32 + vz
+  result = true
+
+proc tryEjectFromSlot*(region: BlockSource, pos: Vec3, face: int8, item: ItemInstance,
+    container: Container, slot: int32): bool =
+  if not tryEjectItem(region, pos, face, item): return false
+  container.removeItem(slot, 1)
+  region.getLevel2().broadcastLevelEvent(LevelEvent(1000), pos, 1000, nil)
+  result = true
+
+proc ejectItem(self: DispenserBlock, region: BlockSource, pos: Vec3, face: int8, item: ItemInstance, container: Container, slot: int32) {.impl: "dispenserblock_ejectItem".} =
+  discard tryEjectFromSlot(region, pos, face, item, container, slot)
+
+proc ejectItem(T: typedesc[DispenserBlock], region: BlockSource, pos: Vec3, face: int8, item: ItemInstance) {.impl: "dispenserblock_ejectItemV2".} =
+  discard tryEjectItem(region, pos, face, item)
 
 proc recalcLockDir(self: DispenserBlock, region: BlockSource, pos: BlockPos) {.impl: "dispenserblock_recalcLockDir".} =
   if not region.getLevel2().isClientSide():

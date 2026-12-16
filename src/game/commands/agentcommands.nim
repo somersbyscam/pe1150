@@ -1,5 +1,7 @@
 import gamemath
 import api
+from game/entity/entity import tryDropTowards
+from game/inventory/container import tryDropContents
 
 proc isAgent(entity: Entity): bool =
   entity.getEntityTypeId() == 0x138
@@ -391,7 +393,9 @@ proc execute(self: AgentCommandsDropCommand) {.impl: "agentcommands_executeV9".}
     count = wanted
   dropped.count = count
   let entity = self.entity
-  entity.dropTowards(dropped, self.getNextPosFromDirection(self.direction))
+  if not entity.tryDropTowards(dropped, self.getNextPosFromDirection(self.direction)):
+    self.unk10 = false
+    return
   item.remove(self.quantity)
   component.container.setItem(self.slot, item)
   self.unk10 = self.quantity > 0
@@ -410,8 +414,7 @@ proc execute(self: AgentCommandsDropAllCommand) {.impl: "agentcommands_executeV1
   if component != nil:
     let container = component.container
     let region = self.entity.getRegion()
-    container.dropContents(region, self.getNextPosFromDirection(self.direction), true)
-    self.unk10 = true
+    self.unk10 = container.tryDropContents(region, self.getNextPosFromDirection(self.direction), true)
 
 proc isDone(self: AgentCommandsDropAllCommand): bool {.impl: "agentcommands_isDoneV10".} =
   true

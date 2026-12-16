@@ -1109,9 +1109,11 @@ proc addEntity(self: Level, region: BlockSource, entity: Entity): Entity {.impl:
   entity.unk1da = false
   if not entity.hasRuntimeID():
     entity.setRuntimeID(self.getNextRuntimeID())
-  self.runtimeIdMap.emplace(entity.getRuntimeID(), entity.getUniqueID())
+  let registered = self.runtimeIdMap.emplace(entity.getRuntimeID(), entity.getUniqueID())
   let chunk = region.getChunk(initChunkPos(entity.pos))
   if chunk.isNil:
+    if registered:
+      self.runtimeIdMap.del(entity.getRuntimeID())
     return nil
   entity.added = true
   chunk.addEntity(entity)

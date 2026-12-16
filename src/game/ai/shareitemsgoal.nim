@@ -1,5 +1,8 @@
 import api
 import game/ai/aitypes
+from game/entity/entity import tryDropTowards
+
+const shareTimeout = -0x14
 
 proc construct(self: ShareItemsGoal, mob: Mob, types: seq[MobDescriptor], speed: float32, a3: int32, goalDist: float32) {.impl: "shareitemsgoal_construct".} =
   construct(Goal(self))
@@ -105,7 +108,7 @@ proc canUse(self: ShareItemsGoal): bool {.impl: "shareitemsgoal_canUse".} =
 proc canContinueToUse(self: ShareItemsGoal): bool {.impl: "shareitemsgoal_canContinueToUse".} =
   if self.mob.getShareableComponent() == nil:
     return false
-  if self.throwCountdown < -0x14:
+  if self.throwCountdown < shareTimeout:
     return false
   let target = self.mob.getTarget()
   if target == nil:
@@ -158,8 +161,11 @@ proc tick(self: ShareItemsGoal) {.impl: "shareitemsgoal_tick".} =
   elif self.throwCountdown == 0:
     drop = true
   if drop:
-    self.mob.dropTowards(self.item, target.getPos())
-    self.item = initItemInstance()
+    if self.mob.tryDropTowards(self.item, target.getPos()):
+      self.item = initItemInstance()
+    else:
+      # let the next stop restore the reserved item
+      self.throwCountdown = shareTimeout - 1
 
 proc appendDebugInfo(self: ShareItemsGoal, info: var string) {.impl: "shareitemsgoal_appendDebugInfo".} =
   info.add "ShareItems"

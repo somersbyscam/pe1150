@@ -1,4 +1,6 @@
 import api
+from client/app/localplayer import tryLocalDrop
+from game/entity/entity import tryDrop
 
 template storeCount(it: var ItemInstance, n: int32) =
   it.count = min(uint8(n and 0xff), it.getMaxStackSize())
@@ -464,7 +466,7 @@ proc getMaxStackSize(self: FillingContainer): int32 {.impl: "fillingcontainer_ge
 proc getContainerSize(self: FillingContainer): int32 {.impl: "fillingcontainer_getContainerSize".} =
   self.items.len.int32
 
-proc dropSlot(self: FillingContainer, slot: int32, onlyClearContainer: bool, dropAll: bool, randomly: bool) {.impl: "fillingcontainer_dropSlot".} =
+proc tryDropSlot*(self: FillingContainer, slot: int32, onlyClearContainer, dropAll, randomly: bool): bool =
   var s = slot
   var linkIdx = -1'i32
   if slot >= 0 and slot < self.linkedSlots.len.int32:
@@ -475,16 +477,21 @@ proc dropSlot(self: FillingContainer, slot: int32, onlyClearContainer: bool, dro
       if self.linkedSlots[j] == slot:
         linkIdx = j
   if s < 0 or s >= self.items.len.int32:
-    return
+    return true
   if self.items[s].isNull() or self.items[s].count == 0:
-    return
+    return true
   var n = 1'i32
   if dropAll:
     n = int32(self.items[s].count)
   if not onlyClearContainer:
     var drop = initItemInstance(self.items[s])
     drop.storeCount(n)
-    self.doDrop(drop, randomly)
+    if self of Inventory and self.player of ServerPlayer:
+      if not self.player.tryDrop(drop, randomly): return false
+    elif self of Inventory and self.player of LocalPlayer:
+      if not LocalPlayer(self.player).tryLocalDrop(drop, randomly): return false
+    else:
+      self.doDrop(drop, randomly)
   self.items[s].remove(n)
   if self.items[s].count == 0:
     var idx = s
@@ -495,6 +502,10 @@ proc dropSlot(self: FillingContainer, slot: int32, onlyClearContainer: bool, dro
     if linkIdx >= 0 and linkIdx < self.linkedSlots.len.int32:
       self.linkedSlots[linkIdx] = -1
   self.setContainerChanged(s)
+  result = true
+
+proc dropSlot(self: FillingContainer, slot: int32, onlyClearContainer: bool, dropAll: bool, randomly: bool) {.impl: "fillingcontainer_dropSlot".} =
+  discard self.tryDropSlot(slot, onlyClearContainer, dropAll, randomly)
 
 proc unlinkSlot(self: FillingContainer, slot: int32) {.impl: "fillingcontainer_unlinkSlot".} =
   if slot >= 0 and slot < self.linkedSlots.len.int32:
@@ -516,7 +527,8 @@ proc dropAll(self: FillingContainer, onlyClearContainer: bool) {.impl: "fillingc
     self.setContainerChanged(i)
     inc i
 
-proc dropAll(self: FillingContainer, first: int32, last: int32, onlyClearContainer: bool) {.impl: "fillingcontainer_dropAllV2".} =
+proc tryDropRange(self: FillingContainer, first, last: int32, onlyClearContainer: bool): bool =
+  result = true
   var size = self.getContainerSize()
   var lo = 0'i32
   if first > -1:
@@ -530,9 +542,17 @@ proc dropAll(self: FillingContainer, first: int32, last: int32, onlyClearContain
   if size < last:
     hi = size
   while lo < hi:
-    self.dropSlot(lo, onlyClearContainer, true, true)
+    if not self.tryDropSlot(lo, onlyClearContainer, true, true):
+      result = false
     self.setContainerChanged(lo)
     inc lo
+
+proc dropAll(self: FillingContainer, first: int32, last: int32, onlyClearContainer: bool) {.impl: "fillingcontainer_dropAllV2".} =
+  discard self.tryDropRange(first, last, onlyClearContainer)
+
+proc tryDropDeathInventory*(proxy: PlayerInventoryProxy): bool =
+  let inv = proxy.inventory
+  result = inv.tryDropRange(inv.getLinkedSlotsCount(), inv.getContainerSize(), false)
 
 proc startOpen(self: FillingContainer, player: Player) {.impl: "fillingcontainer_startOpen".} =
   discard

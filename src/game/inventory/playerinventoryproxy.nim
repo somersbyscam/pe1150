@@ -1,4 +1,5 @@
 import api
+from game/inventory/fillingcontainer import tryDropSlot
 
 proc construct(self: PlayerInventoryProxy, inventory: Inventory) {.impl: "playerinventoryproxy_construct".} =
   let self {.cursor.} = self
@@ -178,8 +179,7 @@ proc dropSlot(self: PlayerInventoryProxy, slot: int32, onlyClearContainer: bool,
   let it = self.inventory.getItem(slot)
   if not it.valid or it.item == nil or it.isNull():
     return false
-  self.inventory.dropSlot(slot, onlyClearContainer, dropAll, randomly)
-  true
+  self.inventory.tryDropSlot(slot, onlyClearContainer, dropAll, randomly)
 
 proc dropAll(self: PlayerInventoryProxy, onlyClearContainer: bool) {.impl: "playerinventoryproxy_dropAll".} =
   self.inventory.dropAll(onlyClearContainer)

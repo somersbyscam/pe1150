@@ -2289,6 +2289,7 @@ proc dropEquipment(self: Mob, source: EntityDamageSource, looting: int32) {.impl
           if EnchantUtils.hasEnchant(0xe, Mob(killer).getCarriedItem()[]):
             chance = chance + float32(EnchantUtils.getEnchantLevel(0xe, Mob(killer).getCarriedItem()[])) *
               0.009999999776482582'f32
+      var clearSlot = true
       if (1.0'f32 < chance or byPlayer) and not (nextFloat(self.random) - bonus >= chance):
         if not (chance > 1.0'f32) and item.isDamageableItem():
           var m = item.getMaxDamage() - 25
@@ -2306,9 +2307,10 @@ proc dropEquipment(self: Mob, source: EntityDamageSource, looting: int32) {.impl
           if m < d:
             v = m
           item.setAuxValue(cast[int16](uint16(v and 0xffff)))
-        discard self.spawnAtLocation(item, 0'f32)
-      var empty = initItemInstance(ItemInstance.EMPTY_ITEM)
-      discard self.setItemSlot(EquipmentSlot(slot), empty)
+        clearSlot = self.spawnAtLocation(item, 0'f32) != nil
+      if clearSlot:
+        var empty = initItemInstance(ItemInstance.EMPTY_ITEM)
+        discard self.setItemSlot(EquipmentSlot(slot), empty)
 
 proc getItemInHandIcon(self: Mob, item: ptr ItemInstance, layer: int32): TextureUVCoordinateSet {.impl: "mob_getItemInHandIcon".} =
   let frame = item.item.getAnimationFrameFor(self)
@@ -2721,8 +2723,7 @@ proc dropContainer(self: Mob) {.impl: "mob_dropContainer".} =
       for i in 0'i32 ..< n:
         let it = self.containerComponent.container.getItem(i)
         if it.valid and it.item != nil:
-          if not it.isNull():
-            discard self.spawnAtLocation(it, 0'f32)
+          if not it.isNull() and self.spawnAtLocation(it, 0'f32) != nil:
             self.containerComponent.container.setItem(i, ItemInstance.EMPTY_ITEM)
 
 proc dropBags(self: Mob) {.impl: "mob_dropBags".} =

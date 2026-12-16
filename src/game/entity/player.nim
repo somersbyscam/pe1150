@@ -2,6 +2,7 @@ import gamemath
 import api
 import game/achievements/progress
 import game/inventory/containertrace
+from game/inventory/fillingcontainer import tryDropDeathInventory
 
 staticinit 981:
   template reg(a: var Attribute) =
@@ -1022,8 +1023,13 @@ proc die(self: Player, a0: EntityDamageSource) {.impl: "player_die".} =
   self.setPos(self.pos)
   self.velocity.y = 0.1'f32
   if not self.getLevel().getGameRules().getBool(gameRuleKeepInventory):
-    self.inventory.dropAll(self.getLevel().isClientSide())
-    discard self.inventory.clearInventory(-1)
+    let client = self.getLevel().isClientSide()
+    var complete = true
+    if not client and (self of ServerPlayer or self of LocalPlayer):
+      complete = self.inventory.tryDropDeathInventory()
+    else:
+      self.inventory.dropAll(client)
+    if complete: discard self.inventory.clearInventory(-1)
     self.sendInventory()
   self.getMutableAttribute(SharedAttributes.HEALTH).removeBuffs()
   if a0.isEntitySource():

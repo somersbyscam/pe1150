@@ -92,9 +92,7 @@ proc zip(T: typedesc[ZipUtils], source: string, dest: string, progress: ZipUtils
     if prefix.len == 0 or prefix[^1] != '/':
       prefix.add '/'
   let archive = zipOpen64(dest, 0)
-  result = -1
-  if archive == nil or files.len == 0:
-    return
+  if archive == nil: return -1
   discard threadAtomicXchg32(addr progress.current, uint32(files.len))
   for index in 0 ..< files.len:
     if settings.restrictions.allowFile(files[index]):
@@ -118,28 +116,27 @@ proc zip(T: typedesc[ZipUtils], source: string, dest: string, progress: ZipUtils
       doAssert pos >= 0
       let erased = min(prefix.len, name.len - pos)
       name = name[0 ..< pos] & name[pos + erased .. ^1]
-      let opened = zipOpenNewFileInZip364(archive, name, info, 8, int32(settings.compressionLevel), 0, -15, 8, 0, settings.password, 0, 1)
-      if opened != 0:
-        return opened
+      result = zipOpenNewFileInZip364(archive, name, info, 8, int32(settings.compressionLevel), 0, -15, 8, 0, settings.password, 0, 1)
+      if result != 0: break
       let input = stdioFopen(files[index], "rb")
       if input == nil:
-        return zipClose(archive)
-      var buffer: array[1024, uint8]
-      while true:
-        let got = stdioFread(addr buffer[0], 1, 0x400, input)
-        if got < 0x400:
-          if stdioFeof(input) == 0:
-            return zipClose(archive)
-          if got == 0:
+        result = -1
+      else:
+        var buffer: array[1024, uint8]
+        while result == 0:
+          let got = stdioFread(addr buffer[0], 1, 0x400, input)
+          if got < 0x400 and stdioFeof(input) == 0:
+            result = -1
             break
-        if zipWriteInFileInZip(archive, addr buffer[0], got) != 0:
-          break
+          if got == 0: break
+          result = zipWriteInFileInZip(archive, addr buffer[0], got)
       let closed = zipCloseFileInZip(archive)
-      if closed != 0:
-        return closed
-      discard stdioFclose(input)
+      if result == 0: result = closed
+      if input != nil and stdioFclose(input) != 0 and result == 0: result = -1
+      if result != 0: break
     discard threadAtomicAdd(addr progress.total, 1)
-  result = zipClose(archive)
+  let closed = zipClose(archive)
+  if result == 0: result = closed
 
 proc unzip(T: typedesc[ZipUtils], source: string, dest: string, progress: ZipUtilsZipProgress, settings: ZipUtilsUnzipSettings): int32 {.impl: "ziputils_unzip".} =
   discard threadAtomicXchg32(addr progress.total, 0)

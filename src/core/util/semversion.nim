@@ -45,11 +45,9 @@ func scanIdentifier(s: string, start: int): int =
   if start >= s.len or s[start] notin {'0' .. '9', 'A' .. 'Z', 'a' .. 'z', '-'}:
     return -1
   result = start + 1
-  while result < s.len and s[result] in {'0' .. '9', 'A' .. 'Z', 'a' .. 'z', '-'}:
+  while result < s.len and s[result] in {'.', '0' .. '9', 'A' .. 'Z', 'a' .. 'z', '-'}:
     inc result
 
-  while result < s.len and s[result] in {'.', '0', '9', 'A' .. 'Z', 'a' .. 'z', '-'}:
-    inc result
 func allDigits(s: string): bool =
   for c in s:
     if c notin {'0' .. '9'}:

@@ -7069,6 +7069,7 @@ type
     readBuffer*: string
     dbPath*: string
     unk40*: bool
+    pendingPlayerWrites*: Table[string, ref string]
   EntityLegacySaveConverter* = object
   ExternalFileLevelStorage* = object
   LevelStorageSource* = ref object of RootObj
