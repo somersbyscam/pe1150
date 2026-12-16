@@ -21,11 +21,28 @@ void synKey(int, int);
 int synImport(const char *, const char *);
 void synEdit(const char *, int);
 void synStorageResult(int);
+void synImageResult(const char *);
 
 static JavaVM *vm;
 static jobject activity;
-static jmethodID keyboard;
+static jmethodID keyboard, pickImage;
 static jmethodID hasStorageAccess, requestStorage, checkStorage;
+
+int synPickImage(void) {
+    JNIEnv *env;
+    if (!activity || !pickImage || (*vm)->GetEnv(vm, (void **)&env, JNI_VERSION_1_6) != JNI_OK) return 0;
+    (*env)->CallVoidMethod(env, activity, pickImage);
+    if (!(*env)->ExceptionCheck(env)) return 1;
+    (*env)->ExceptionClear(env);
+    return 0;
+}
+
+JNIEXPORT void JNICALL GAME(imageResult)(JNIEnv *env, jobject self, jstring path) {
+    const char *file = path ? (*env)->GetStringUTFChars(env, path, NULL) : NULL;
+    if (path && !file) return;
+    synImageResult(file);
+    if (file) (*env)->ReleaseStringUTFChars(env, path, file);
+}
 
 int synStorageAccess(int request) {
     JNIEnv *env;
@@ -61,6 +78,7 @@ JNIEXPORT void JNICALL GAME(start)(JNIEnv *env, jobject self, jstring root, jstr
     activity = (*env)->NewGlobalRef(env, self);
     jclass cls = (*env)->GetObjectClass(env, self);
     keyboard = (*env)->GetMethodID(env, cls, "keyboard", "(I[BII)V");
+    pickImage = (*env)->GetMethodID(env, cls, "pickImage", "()V");
     hasStorageAccess = (*env)->GetMethodID(env, cls, "hasStorageAccess", "()Z");
     requestStorage = (*env)->GetMethodID(env, cls, "requestStorage", "()V");
     checkStorage = (*env)->GetMethodID(env, cls, "checkStorage", "()Z");

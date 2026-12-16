@@ -3,12 +3,14 @@ import network, files
 when defined(android):
   import ./clock
   proc storageAccess(request: cint): cint {.importc: "synStorageAccess", cdecl.}
+  proc requestImage(): cint {.importc: "synPickImage", cdecl.}
 
 type AppPlatformPosix* = ref object of AppPlatform
   systemRegion, applicationId: string
   when defined(android):
     external: bool
     pendingStorage: bool
+    imageCallback: ImagePickingCallback
     storageChanged: proc (path: string) {.closure, raises: [].}
     storageDenied: proc (directory: FileStorageDirectory) {.closure, raises: [].}
   mainQueue: MPMCQueue[proc () {.closure, raises: [].}]
@@ -93,6 +95,23 @@ method getPackagePath*(self: AppPlatformPosix): string = ""
 method getSystemRegion*(self: AppPlatformPosix): string = self.systemRegion
 method getGraphicsTearingSupport*(self: AppPlatformPosix): bool = false
 when defined(android):
+  method pickImage*(self: AppPlatformPosix, callback: ImagePickingCallback) =
+    if callback == nil: return
+    if self.imageCallback != nil:
+      if self.imageCallback != callback: callback.onImagePickingCanceled()
+      return
+    self.imageCallback = callback
+    if requestImage() == 0:
+      self.imageCallback = nil
+      callback.onImagePickingCanceled()
+
+  proc imageResult(path: cstring) {.exportc: "synImageResult", cdecl.} =
+    let self = AppPlatformPosix(AppPlatform.singleton())
+    if self == nil or self.imageCallback == nil: return
+    let callback = move(self.imageCallback)
+    if path == nil: callback.onImagePickingCanceled()
+    else: callback.onImagePickingSuccess($path)
+
   method getCurrentStoragePath*(self: AppPlatformPosix): string =
     if self.external: externalMount else: ""
 

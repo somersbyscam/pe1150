@@ -30,6 +30,8 @@ import java.util.zip.*;
 @SuppressWarnings("deprecation")
 public final class GameActivity extends Activity implements SurfaceHolder.Callback {
     static final Charset UTF8 = Charset.forName("UTF-8");
+    private static final int STORAGE = 41;
+    private static final int IMAGE = 42;
     static { System.loadLibrary("synonim"); }
 
     private static String deviceModel() {
@@ -42,7 +44,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private native void start(String root, String external, String assets, String locale, String id, String model, int w, int h, int dpi);
     private native void resize(int w, int h, int dpi);
     private native void storageResult(boolean granted);
-    private static final int STORAGE = 41;
+    private native void imageResult(String path);
     private native int frame();
     private native boolean networkTick();
     private native boolean importFile(String path, byte[] name);
@@ -61,7 +63,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private final DisplaySurface display = DisplaySurface.create();
     private SurfaceView screen;
     private EditText editor;
-    private boolean changing;
+    private boolean changing, pickingImage;
     private volatile int keyboardHeight;
     private boolean running = true, resumed, started, focused;
     private volatile boolean loading = true, destroyed;
@@ -279,6 +281,22 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         return checkCallingOrSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
 
+    private void pickImage() {
+        runOnUiThread(() -> {
+            if (destroyed) return;
+            Intent picker = new Intent(Intent.ACTION_GET_CONTENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("image/png");
+            pickingImage = true;
+            try {
+                startActivityForResult(picker, IMAGE);
+            } catch (RuntimeException e) {
+                pickingImage = false;
+                Log.w("synonim", "cannot open image picker", e);
+                imports.receiveImage(null);
+            }
+        });
+    }
+
     private void requestStorage() {
         runOnUiThread(() -> {
             if (destroyed) return;
@@ -316,6 +334,10 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     @Override protected void onActivityResult(int code, int result, Intent intent) {
         super.onActivityResult(code, result, intent);
         if (code == STORAGE) finishStorageRequest();
+        if (code == IMAGE && pickingImage) {
+            pickingImage = false;
+            imports.receiveImage(result == RESULT_OK && intent != null ? intent.getData() : null);
+        }
     }
 
     private boolean checkStorage() {
@@ -357,6 +379,14 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
                 int state = frame();
                 if (state == 0) break;
                 multiplayer = state == 2;
+                ContentImports.Image image = imports.images.poll();
+                if (image != null) {
+                    try {
+                        imageResult(image.path);
+                    } finally {
+                        image.delete();
+                    }
+                }
                 ContentImports.Entry item = imports.ready.peek();
                 if (item != null && importFile(item.path, item.name)) imports.ready.poll();
                 if (++frames == 120) display.reportFrame();
