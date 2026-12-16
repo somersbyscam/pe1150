@@ -1,10 +1,14 @@
 import os
-import shutil
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
+from .archives import unpack_tar
+from .bootstrap import install_folder, installed, jobs
+from .downloads import cache_root, download, lock
 from .progress import MIB, run
-from .bootstrap import download, host_packages, installed, install_folder, jobs, temporary
+from .sdk import HOST, requirements, toolchain, verify_pe
 
 
 MINGW = {
@@ -15,74 +19,85 @@ OPENSSL = {
     "i686": "55ad858c1409ae964a03c0f2aacb3326fde8c257b00579fd860e7ad030f2a7bf",
     "x86_64": "389d1af21e99223d9e2cd32d4c073131b276da85be7636bd8d23571f6938864f",
 }
-
-
 COMPILER_FILES = ("bin/gcc.exe", "bin/windres.exe")
-CRYPTO_FILES = ("include/openssl/crypto.h", "lib/libcrypto.a")
+CRYPTO_FILES = ("include/openssl/crypto.h", "lib/libcrypto.a", "share/licenses/openssl/LICENSE")
 
 
-def install(folder: str, url: str, checksum: str, required, *members: str) -> Path:
-    cache = temporary() / "tools"
-    destination = cache / checksum[:16] / folder
-    if installed(destination, required):
-        return destination
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=cache) as temp:
-        archive = Path(temp) / url.split("/")[-1]
-        download(archive, url, checksum)
-        run(["tar" if os.name == "nt" else "bsdtar", "-xf", archive, "-C", temp, *members], check=True)
-        install_folder(Path(temp) / folder, destination, required)
-    return destination
+def windows_target(target):
+    return {"win-x64": ("mingw64", "x86_64"), "win-x86": ("mingw32", "i686")}[target]
+
+
+def groups(arch):
+    return [HOST + "/runtime", HOST + "/win-" + arch.replace("_", "-")]
 
 
 def required_space(target):
-    folder, arch = ("mingw32", "i686") if target == "win-x86" else ("mingw64", "x86_64")
-    root = temporary() / "tools"
-    size = 0 if installed(root / OPENSSL[arch][:16] / folder, CRYPTO_FILES) else 80
+    folder, arch = windows_target(target)
+    root = cache_root() / "native"
+    size = 0 if installed(root / OPENSSL[arch][:16] / folder, CRYPTO_FILES) else 96 * MIB
     if os.name == "nt":
         if not installed(root / MINGW[folder][:16] / folder, COMPILER_FILES):
-            size += 650
-    elif not shutil.which(f"{arch}-w64-mingw32-gcc"):
-        size += 850
-    return size * MIB
-
-
-def resolve(target: str, update) -> dict[str, Path]:
-    if target == "win-x86":
-        folder, arch = "mingw32", "i686"
-    elif target == "win-x64":
-        folder, arch = "mingw64", "x86_64"
+            size += 700 * MIB
     else:
-        raise ValueError(f"Unsupported platform {target}")
+        return [(root, size), *requirements(groups(arch))]
+    return [(root, size)]
 
+
+def install(folder, url, checksum, required, compiler=None):
+    cache = cache_root() / "native"
+    destination = cache / checksum[:16] / folder
+    with lock(destination.parent.with_suffix(".lock")):
+        if installed(destination, required):
+            return destination
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=cache) as tmp:
+            root = Path(tmp)
+            archive = download(root / url.split("/")[-1], url, checksum)
+            if archive.suffix == ".7z":
+                seven = download(root / "7zr.exe", "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe",
+                                 "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc")
+                run([seven, "x", "-y", archive], cwd=root)
+            else:
+                if os.name == "nt":
+                    url = "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-v1.5.7-win64.zip"
+                    zstd = download(root / "zstd.zip", url, "acb4e8111511749dc7a3ebedca9b04190e37a17afeb73f55d4425dbf0b90fad9")
+                    with ZipFile(zstd) as bundle:
+                        decoder = bundle.extract("zstd-v1.5.7-win64/zstd.exe", root)
+                else:
+                    decoder = compiler / "zstd"
+                tar = root / "openssl.tar"
+                run([decoder, "-qd", archive, "-o", tar])
+                with tar.open("rb") as stream:
+                    unpack_tar(stream, root, (folder + "/include", folder + "/lib/libcrypto.a",
+                                              folder + "/share/licenses/openssl/LICENSE"))
+            install_folder(root / folder, destination, required)
+    return destination
+
+
+def resolve(target, update):
+    folder, arch = windows_target(target)
     if os.name == "nt":
         compiler = install(folder, f"https://nim-lang.org/download/{folder}.7z", MINGW[folder], COMPILER_FILES) / "bin"
+        cc, windres = compiler / "gcc.exe", compiler / "windres.exe"
     else:
-        if not shutil.which("bsdtar"):
-            host_packages("libarchive-tools" if shutil.which("apt-get") else "bsdtar")
-        if not all(shutil.which(f"{arch}-w64-mingw32-{tool}") for tool in ("gcc", "windres")):
-            if shutil.which("apt-get"):
-                host_packages("gcc-mingw-w64-" + arch.replace("_", "-") + "-posix")
-            elif shutil.which("dnf"):
-                host_packages("mingw64-gcc" if arch == "x86_64" else "mingw32-gcc")
-            else:
-                host_packages("mingw-w64-gcc")
+        triple = arch + "-w64-mingw32"
+        cc = toolchain(groups(arch), triple, target)
+        windres = cc.with_name(triple + "-windres")
     update(1, 2)
     package = f"mingw-w64-{arch}-openssl-3.6.5-1-any.pkg.tar.zst"
-    openssl = install(
-        folder, f"https://repo.msys2.org/mingw/{folder}/{package}", OPENSSL[arch], CRYPTO_FILES,
-        f"{folder}/include", f"{folder}/lib/libcrypto.a",
-    )
-    if os.name == "nt":
-        cc = compiler / "gcc.exe"
-        windres = compiler / "windres.exe"
-    else:
-        cc = Path(shutil.which(f"{arch}-w64-mingw32-gcc") or shutil.which(f"{arch}-w64-mingw32-gcc-posix") or "")
-        windres = Path(shutil.which(f"{arch}-w64-mingw32-windres") or "")
-    for path in (cc, windres, openssl / "include/openssl/crypto.h", openssl / "lib/libcrypto.a"):
-        if not path.is_file():
-            raise RuntimeError(f"Missing cached file {path}")
-    return {"cc": cc, "windres": windres, "openssl": openssl}
+    ssl = install(folder, f"https://repo.msys2.org/mingw/{folder}/{package}", OPENSSL[arch], CRYPTO_FILES, cc.parent)
+    with TemporaryDirectory() as tmp:
+        exe = Path(tmp) / "probe.exe"
+        source = "#include <openssl/crypto.h>\nint main(void){return OPENSSL_init_crypto(0,0)!=1;}"
+        args = [cc, "-I" + str(ssl / "include"), "-x", "c", "-", "-x", "none", ssl / "lib/libcrypto.a",
+                "-static", "-lssp", "-lws2_32", "-lcrypt32", "-lbcrypt", "-ladvapi32", "-lgdi32", "-luser32", "-o", exe]
+        env = dict(os.environ, PATH=str(cc.parent) + os.pathsep + os.environ["PATH"])
+        result = subprocess.run(args, input=source, capture_output=True, text=True, env=env)
+        if result.returncode:
+            raise RuntimeError(f"{target} compiler check failed: {result.stderr[:1200]}")
+        verify_pe(exe, arch)
+    update(2, 2)
+    return {"cc": cc, "windres": windres, "openssl": ssl}
 
 
 TARGETS = {"win-x64": "amd64", "win-x86": "i386"}
@@ -116,4 +131,5 @@ def compile_game(ROOT, platform, work, info, tools):
         # keep frame pointers for native stack traces
         flags.append("--passC:-fno-omit-frame-pointer")
     run(["nim", "c", *flags, "src/main.nim"], cwd=ROOT, env=env, compiler=platform)
+    verify_pe(exe, "i686" if platform == "win-x86" else "x86_64")
     return exe

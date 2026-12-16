@@ -17,7 +17,7 @@ if (!$args.Count -or ($args | Where-Object { $_ -in '-h','--help','-?','/?','/h'
     --targetsdk > target android api
                   default > 35 (24 for min 9-13, 27 for 14+)
 -?, -h, --help  > get help
-missing tools are downloaded to %TEMP%\synonim\
+shared build cache > %LOCALAPPDATA%\mcpe
 '@
     exit 0
 }

@@ -36,7 +36,6 @@ A reconstruction of **Minecraft - Pocket Edition 1.1.5.0** in Nim
 ### Needed (in `PATH`)  
 - Python 3.10+
 - Nim 2.4+
-- tar (with `7z` and `--zstd`)
 - JDK 17+ (for Android build support)  
 
 ### Usage
@@ -93,11 +92,17 @@ A reconstruction of **Minecraft - Pocket Edition 1.1.5.0** in Nim
 | `android-armv5` | `lib/armeabi` | NDK r14b / r16b, GCC 4.9, ARMv5TE | 9 / 24 |
 
 ### Directories
+The first build downloads pinned archives over HTTPS and verifies SHA256
+
 | Purpose | Windows | Linux |
 |---|---|---|
-| Downloaded build tools and SDKs | `%TEMP%\synonim\` | `/var/tmp/synonim/` |
+| Shared downloads and toolchains | `%LOCALAPPDATA%\mcpe\` | `$XDG_CACHE_HOME/mcpe/` or `~/.cache/mcpe/` |
+| Project tools and staging | `%TEMP%\synonim\` | `/var/tmp/synonim/` |
 | Compiler output and signing key | `%LOCALAPPDATA%\synonim\cache\` | `$XDG_CACHE_HOME/synonim/` or `~/.cache/synonim/` |
 | Finished builds | `build\<platform>\` | `build/<platform>/` |
+
+For offline builds keep both caches and the project tools  
+Maintainers can refresh the Debian and Alpine package pins with `tools/update.py`
 
 ## Playing
 ### Artifacts

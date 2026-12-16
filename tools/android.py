@@ -1,14 +1,14 @@
 import os
 import re
-import shutil
 import struct
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from xml.sax.saxutils import quoteattr
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from .bootstrap import download, host_packages, jobs, find_tool, installed, install_folder, temporary
+from .bootstrap import download, jobs, find_tool, installed, install_folder, temporary
 from . import legacy
+from .archives import unpack_zip
 from .progress import MIB, run, task
 from .apk import VERSION, branding, extract, icons, strings
 
@@ -46,12 +46,7 @@ def unpack(cache, archive, folder, required):
     if not installed(dest, required):
         with TemporaryDirectory(dir=cache) as temp:
             zipfile = download(Path(temp) / archive, REPOSITORY + archive, HASHES[archive])
-            if os.name != "nt" and not shutil.which("bsdtar"):
-                if not shutil.which("unzip"):
-                    host_packages("unzip")
-                run(["unzip", "-q", zipfile, "-d", temp])
-            else:
-                run(["tar" if os.name == "nt" else "bsdtar", "-xf", zipfile, "-C", temp])
+            unpack_zip(zipfile, Path(temp))
             install_folder(Path(temp) / folder, dest, required)
     return dest
 
@@ -219,6 +214,11 @@ def compile_game(root, platform, work, minimum, toolchain):
     if minimum < 18:
         command.insert(-1, "-d:legacyGles")
     run(command, cwd=root, compiler=platform)
+    bits, machine = {"arm": (1, 40), "arm64": (2, 183), "i386": (1, 3), "amd64": (2, 62)}[cpu]
+    with library.open("rb") as stream:
+        header = stream.read(20)
+    if header[:6] != b"\x7fELF" + bytes((bits, 1)) or header[16:20] != struct.pack("<HH", 3, machine):
+        raise RuntimeError(f"Unexpected Android library architecture for {abi}")
     if abi == "armeabi":
         legacy.verify(compiler, library, triple)
     return library

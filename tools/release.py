@@ -105,13 +105,13 @@ def build(args):
     work = CACHE / target
     temp_root = temporary()
     if mobile:
-        tools_size = android.required_space(args)
+        tool_space = [(temp_root, android.required_space(args))]
     elif is_linux:
-        tools_size = linux.required_space(target)
+        tool_space = linux.required_space(target)
     else:
-        tools_size = toolchain.required_space(target)
+        tool_space = toolchain.required_space(target)
     stage_size = assets * (4 if mobile else 1) + (192 if mobile else 80) * MIB
-    require_space((output.parent, stage_size), (work, 512 * MIB), (temp_root, tools_size + 96 * MIB))
+    require_space((output.parent, stage_size), (work, 512 * MIB), (temp_root, 96 * MIB), *tool_space)
     tempfile.tempdir = str(temp_root)
     os.environ.update(TMPDIR=str(temp_root), TMP=str(temp_root), TEMP=str(temp_root))
     output.parent.mkdir(parents=True, exist_ok=True)

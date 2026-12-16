@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .progress import run, task
+from .archives import unpack_tar
 from .bootstrap import download, jobs
 
 NODE = "node-v22.24.0"
@@ -54,7 +55,8 @@ def openssl(cache, ndk, arch, api):
         tmp = Path(temp)
         source = tmp / NODE / "deps/openssl"
         archive = download(cache / (NODE + ".tar.xz"), f"https://nodejs.org/dist/v22.24.0/{NODE}.tar.xz", SHA)
-        run(["tar", "-xf", archive, "-C", tmp, NODE + "/deps/openssl"], check=True)
+        with archive.open("rb") as stream:
+            unpack_tar(stream, tmp, (NODE + "/deps/openssl",))
         config = "config/archs/linux-armv4/no-asm"
         data = ast.literal_eval((source / config / "openssl.gypi").read_text(encoding="utf8"))
         values = data["variables"]

@@ -21,7 +21,7 @@ guide() {
     --targetsdk > target android api
                   default > 35 (24 for min 9-13, 27 for 14+)
 -?, -h, --help  > get help
-missing tools are downloaded to /var/tmp/synonim/
+shared build cache > $XDG_CACHE_HOME/mcpe or ~/.cache/mcpe
 EOF
 }
 

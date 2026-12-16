@@ -1,0 +1,1861 @@
+{
+  "groups": {
+    "amd64/cc-amd64": [
+      "amd64/gcc-12",
+      "amd64/cpp-12",
+      "amd64/binutils-x86-64-linux-gnu"
+    ],
+    "amd64/cc-arm64": [
+      "amd64/gcc-12-aarch64-linux-gnu",
+      "amd64/cpp-12-aarch64-linux-gnu",
+      "amd64/binutils-aarch64-linux-gnu"
+    ],
+    "amd64/cc-armel": [
+      "amd64/gcc-12-arm-linux-gnueabi",
+      "amd64/cpp-12-arm-linux-gnueabi",
+      "amd64/binutils-arm-linux-gnueabi"
+    ],
+    "amd64/cc-armhf": [
+      "amd64/gcc-12-arm-linux-gnueabihf",
+      "amd64/cpp-12-arm-linux-gnueabihf",
+      "amd64/binutils-arm-linux-gnueabihf"
+    ],
+    "amd64/cc-i386": [
+      "amd64/gcc-12-i686-linux-gnu",
+      "amd64/cpp-12-i686-linux-gnu",
+      "amd64/binutils-i686-linux-gnu"
+    ],
+    "amd64/gcc": [
+      "amd64/libgcc-12-dev"
+    ],
+    "amd64/glibc": [
+      "amd64/libc6",
+      "amd64/libc6-dev",
+      "amd64/linux-libc-dev",
+      "amd64/libgcc-s1",
+      "amd64/libatomic1",
+      "amd64/libssl-dev",
+      "amd64/libssl3",
+      "amd64/zlib1g-dev",
+      "amd64/zlib1g",
+      "amd64/libzstd1",
+      "amd64/libsdl2-dev",
+      "amd64/libsdl2-2.0-0",
+      "amd64/libegl-dev",
+      "amd64/libegl1",
+      "amd64/libgles-dev",
+      "amd64/libgles2",
+      "amd64/libgl-dev",
+      "amd64/libglvnd-dev"
+    ],
+    "amd64/runtime": [
+      "amd64/libc6",
+      "amd64/libgcc-s1",
+      "amd64/libstdc++6",
+      "amd64/libgmp10",
+      "amd64/libisl23",
+      "amd64/libmpc3",
+      "amd64/libmpfr6",
+      "amd64/libjansson4",
+      "amd64/libzstd1",
+      "amd64/zlib1g",
+      "amd64/libbinutils",
+      "amd64/libctf0",
+      "amd64/libctf-nobfd0"
+    ],
+    "amd64/win-i686": [
+      "amd64/gcc-mingw-w64-i686-posix",
+      "amd64/gcc-mingw-w64-i686-posix-runtime",
+      "amd64/binutils-mingw-w64-i686",
+      "amd64/mingw-w64-common",
+      "amd64/mingw-w64-i686-dev",
+      "amd64/zstd",
+      "amd64/liblz4-1",
+      "amd64/liblzma5"
+    ],
+    "amd64/win-x86-64": [
+      "amd64/gcc-mingw-w64-x86-64-posix",
+      "amd64/gcc-mingw-w64-x86-64-posix-runtime",
+      "amd64/binutils-mingw-w64-x86-64",
+      "amd64/mingw-w64-common",
+      "amd64/mingw-w64-x86-64-dev",
+      "amd64/zstd",
+      "amd64/liblz4-1",
+      "amd64/liblzma5"
+    ],
+    "arm64/cc-amd64": [
+      "arm64/gcc-12-x86-64-linux-gnu",
+      "arm64/cpp-12-x86-64-linux-gnu",
+      "arm64/binutils-x86-64-linux-gnu"
+    ],
+    "arm64/cc-arm64": [
+      "arm64/gcc-12",
+      "arm64/cpp-12",
+      "arm64/binutils-aarch64-linux-gnu"
+    ],
+    "arm64/cc-armel": [
+      "arm64/gcc-12-arm-linux-gnueabi",
+      "arm64/cpp-12-arm-linux-gnueabi",
+      "arm64/binutils-arm-linux-gnueabi"
+    ],
+    "arm64/cc-armhf": [
+      "arm64/gcc-12-arm-linux-gnueabihf",
+      "arm64/cpp-12-arm-linux-gnueabihf",
+      "arm64/binutils-arm-linux-gnueabihf"
+    ],
+    "arm64/cc-i386": [
+      "arm64/gcc-12-i686-linux-gnu",
+      "arm64/cpp-12-i686-linux-gnu",
+      "arm64/binutils-i686-linux-gnu"
+    ],
+    "arm64/gcc": [
+      "arm64/libgcc-12-dev"
+    ],
+    "arm64/glibc": [
+      "arm64/libc6",
+      "arm64/libc6-dev",
+      "arm64/linux-libc-dev",
+      "arm64/libgcc-s1",
+      "arm64/libatomic1",
+      "arm64/libssl-dev",
+      "arm64/libssl3",
+      "arm64/zlib1g-dev",
+      "arm64/zlib1g",
+      "arm64/libzstd1",
+      "arm64/libsdl2-dev",
+      "arm64/libsdl2-2.0-0",
+      "arm64/libegl-dev",
+      "arm64/libegl1",
+      "arm64/libgles-dev",
+      "arm64/libgles2",
+      "arm64/libgl-dev",
+      "arm64/libglvnd-dev"
+    ],
+    "arm64/runtime": [
+      "arm64/libc6",
+      "arm64/libgcc-s1",
+      "arm64/libstdc++6",
+      "arm64/libgmp10",
+      "arm64/libisl23",
+      "arm64/libmpc3",
+      "arm64/libmpfr6",
+      "arm64/libjansson4",
+      "arm64/libzstd1",
+      "arm64/zlib1g",
+      "arm64/libbinutils",
+      "arm64/libctf0",
+      "arm64/libctf-nobfd0"
+    ],
+    "arm64/win-i686": [
+      "arm64/gcc-mingw-w64-i686-posix",
+      "arm64/gcc-mingw-w64-i686-posix-runtime",
+      "arm64/binutils-mingw-w64-i686",
+      "arm64/mingw-w64-common",
+      "arm64/mingw-w64-i686-dev",
+      "arm64/zstd",
+      "arm64/liblz4-1",
+      "arm64/liblzma5"
+    ],
+    "arm64/win-x86-64": [
+      "arm64/gcc-mingw-w64-x86-64-posix",
+      "arm64/gcc-mingw-w64-x86-64-posix-runtime",
+      "arm64/binutils-mingw-w64-x86-64",
+      "arm64/mingw-w64-common",
+      "arm64/mingw-w64-x86-64-dev",
+      "arm64/zstd",
+      "arm64/liblz4-1",
+      "arm64/liblzma5"
+    ],
+    "armel/gcc": [
+      "armel/libgcc-12-dev"
+    ],
+    "armel/glibc": [
+      "armel/libc6",
+      "armel/libc6-dev",
+      "armel/linux-libc-dev",
+      "armel/libgcc-s1",
+      "armel/libatomic1",
+      "armel/libssl-dev",
+      "armel/libssl3",
+      "armel/zlib1g-dev",
+      "armel/zlib1g",
+      "armel/libzstd1",
+      "armel/libsdl2-dev",
+      "armel/libsdl2-2.0-0",
+      "armel/libegl-dev",
+      "armel/libegl1",
+      "armel/libgles-dev",
+      "armel/libgles2",
+      "armel/libgl-dev",
+      "armel/libglvnd-dev"
+    ],
+    "armhf/gcc": [
+      "armhf/libgcc-12-dev"
+    ],
+    "armhf/glibc": [
+      "armhf/libc6",
+      "armhf/libc6-dev",
+      "armhf/linux-libc-dev",
+      "armhf/libgcc-s1",
+      "armhf/libatomic1",
+      "armhf/libssl-dev",
+      "armhf/libssl3",
+      "armhf/zlib1g-dev",
+      "armhf/zlib1g",
+      "armhf/libzstd1",
+      "armhf/libsdl2-dev",
+      "armhf/libsdl2-2.0-0",
+      "armhf/libegl-dev",
+      "armhf/libegl1",
+      "armhf/libgles-dev",
+      "armhf/libgles2",
+      "armhf/libgl-dev",
+      "armhf/libglvnd-dev"
+    ],
+    "i386/gcc": [
+      "i386/libgcc-12-dev"
+    ],
+    "i386/glibc": [
+      "i386/libc6",
+      "i386/libc6-dev",
+      "i386/linux-libc-dev",
+      "i386/libgcc-s1",
+      "i386/libatomic1",
+      "i386/libssl-dev",
+      "i386/libssl3",
+      "i386/zlib1g-dev",
+      "i386/zlib1g",
+      "i386/libzstd1",
+      "i386/libsdl2-dev",
+      "i386/libsdl2-2.0-0",
+      "i386/libegl-dev",
+      "i386/libegl1",
+      "i386/libgles-dev",
+      "i386/libgles2",
+      "i386/libgl-dev",
+      "i386/libglvnd-dev"
+    ],
+    "musl/aarch64": [
+      "alpine/aarch64/libcrypto3",
+      "alpine/aarch64/linux-headers",
+      "alpine/aarch64/mesa-dev",
+      "alpine/aarch64/mesa-egl",
+      "alpine/aarch64/mesa-gles",
+      "alpine/aarch64/musl",
+      "alpine/aarch64/musl-dev",
+      "alpine/aarch64/openssl-dev",
+      "alpine/aarch64/sdl2",
+      "alpine/aarch64/sdl2-dev",
+      "alpine/aarch64/zlib",
+      "alpine/aarch64/zlib-dev"
+    ],
+    "musl/armhf": [
+      "alpine/armhf/gcc",
+      "alpine/armhf/libatomic",
+      "alpine/armhf/libcrypto3",
+      "alpine/armhf/libgcc",
+      "alpine/armhf/linux-headers",
+      "alpine/armhf/mesa-dev",
+      "alpine/armhf/mesa-egl",
+      "alpine/armhf/mesa-gles",
+      "alpine/armhf/musl",
+      "alpine/armhf/musl-dev",
+      "alpine/armhf/openssl-dev",
+      "alpine/armhf/sdl2",
+      "alpine/armhf/sdl2-dev",
+      "alpine/armhf/zlib",
+      "alpine/armhf/zlib-dev"
+    ],
+    "musl/armv7": [
+      "alpine/armv7/libcrypto3",
+      "alpine/armv7/linux-headers",
+      "alpine/armv7/mesa-dev",
+      "alpine/armv7/mesa-egl",
+      "alpine/armv7/mesa-gles",
+      "alpine/armv7/musl",
+      "alpine/armv7/musl-dev",
+      "alpine/armv7/openssl-dev",
+      "alpine/armv7/sdl2",
+      "alpine/armv7/sdl2-dev",
+      "alpine/armv7/zlib",
+      "alpine/armv7/zlib-dev"
+    ],
+    "musl/x86": [
+      "alpine/x86/libcrypto3",
+      "alpine/x86/linux-headers",
+      "alpine/x86/mesa-dev",
+      "alpine/x86/mesa-egl",
+      "alpine/x86/mesa-gles",
+      "alpine/x86/musl",
+      "alpine/x86/musl-dev",
+      "alpine/x86/openssl-dev",
+      "alpine/x86/sdl2",
+      "alpine/x86/sdl2-dev",
+      "alpine/x86/zlib",
+      "alpine/x86/zlib-dev"
+    ],
+    "musl/x86_64": [
+      "alpine/x86_64/libcrypto3",
+      "alpine/x86_64/linux-headers",
+      "alpine/x86_64/mesa-dev",
+      "alpine/x86_64/mesa-egl",
+      "alpine/x86_64/mesa-gles",
+      "alpine/x86_64/musl",
+      "alpine/x86_64/musl-dev",
+      "alpine/x86_64/openssl-dev",
+      "alpine/x86_64/sdl2",
+      "alpine/x86_64/sdl2-dev",
+      "alpine/x86_64/zlib",
+      "alpine/x86_64/zlib-dev"
+    ]
+  },
+  "packages": {
+    "alpine/aarch64/libcrypto3": {
+      "sha256": "a22ab2d4e0413ea6ac2d2050b84c7ac609b581d1ecdb3abbc86a350c5fc37c64",
+      "size": 2294835,
+      "unpacked": 5027302,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/libcrypto3-3.5.10-r0.apk"
+    },
+    "alpine/aarch64/linux-headers": {
+      "sha256": "08bc7264055d4ceca249e21f47875ccd7ae2dc7eaf49e235a83b1059e06d9089",
+      "size": 1647708,
+      "unpacked": 5925294,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/linux-headers-6.14.2-r0.apk"
+    },
+    "alpine/aarch64/mesa-dev": {
+      "sha256": "7301a9ef2d3b8ea983c201c04d33c0b0617ca53655614ceeafa8faf78ee05a6d",
+      "size": 350080,
+      "unpacked": 2390733,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/mesa-dev-25.1.9-r0.apk"
+    },
+    "alpine/aarch64/mesa-egl": {
+      "sha256": "daee69c5dc89c3b96f177fbf30f0b5df6f171ef7bfb580c7711f5e4009a6e1f6",
+      "size": 126374,
+      "unpacked": 330896,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/mesa-egl-25.1.9-r0.apk"
+    },
+    "alpine/aarch64/mesa-gles": {
+      "sha256": "8d4d13d101f64362a61da583fb5cbf02a8b5cf01ac6983c9733884d455cd3ac8",
+      "size": 22236,
+      "unpacked": 134672,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/mesa-gles-25.1.9-r0.apk"
+    },
+    "alpine/aarch64/musl": {
+      "sha256": "d616c430bcbe0bf452b7f6ea2669f2cad14e85644a7599f4f495115d021742ef",
+      "size": 418149,
+      "unpacked": 723480,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/musl-1.2.5-r13.apk"
+    },
+    "alpine/aarch64/musl-dev": {
+      "sha256": "9d100736f645f15c01da723c9bafd8a843ae847ef4334aa4c0f53405dcfa4dff",
+      "size": 2557519,
+      "unpacked": 11702329,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/musl-dev-1.2.5-r13.apk"
+    },
+    "alpine/aarch64/openssl-dev": {
+      "sha256": "5deb44f9839386730f68a6aa3f9002eaca819cf7b490b2ce014c15dface8d0ba",
+      "size": 366029,
+      "unpacked": 2007924,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/openssl-dev-3.5.10-r0.apk"
+    },
+    "alpine/aarch64/sdl2": {
+      "sha256": "f5973e4752318f161b727b10c0b6b873b108121f1e72eaf14921ff4cad2d4e2e",
+      "size": 578708,
+      "unpacked": 1471080,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/aarch64/sdl2-2.32.8-r0.apk"
+    },
+    "alpine/aarch64/sdl2-dev": {
+      "sha256": "0fa78b5b5c091283d010429928da147b208c815950807f6282e49a1ff2fb6c0d",
+      "size": 18930069,
+      "unpacked": 43965869,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/aarch64/sdl2-dev-2.32.8-r0.apk"
+    },
+    "alpine/aarch64/zlib": {
+      "sha256": "279972bab4f817182d9617984880bc29471f1d3016f92265be10d71e6f95ca74",
+      "size": 55065,
+      "unpacked": 133008,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/zlib-1.4-r0.apk"
+    },
+    "alpine/aarch64/zlib-dev": {
+      "sha256": "45fe9891c03d02d8ba155d15ff6da9d92aa2bcef045fbd085ed913c334145086",
+      "size": 34769,
+      "unpacked": 122415,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/zlib-dev-1.4-r0.apk"
+    },
+    "alpine/armhf/gcc": {
+      "sha256": "3c8e10bf35195c33e3549e2ac6b278ced5e10e86ae78b63b753554e495ac996c",
+      "size": 41436152,
+      "unpacked": 100346677,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/gcc-14.2.0-r6.apk"
+    },
+    "alpine/armhf/libatomic": {
+      "sha256": "8421eb65ab214e72d09042176450d4ab4300c0ce081e542f16556ac9e8a6c3aa",
+      "size": 8191,
+      "unpacked": 17528,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/libatomic-14.2.0-r6.apk"
+    },
+    "alpine/armhf/libcrypto3": {
+      "sha256": "eebde95520f22f0042fa4c884af29696f95afd5f5b2bf6a7e5d698a487394dee",
+      "size": 1661670,
+      "unpacked": 3696006,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/libcrypto3-3.5.10-r0.apk"
+    },
+    "alpine/armhf/libgcc": {
+      "sha256": "03ba7cd3134211598564a5208c9af5c85f5c6ba802b91ed863bc5e780137c1dc",
+      "size": 20851,
+      "unpacked": 42264,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/libgcc-14.2.0-r6.apk"
+    },
+    "alpine/armhf/linux-headers": {
+      "sha256": "ed205d03c704c521ad274edebaab2d46c50cd23e6091fb758c310ce7d997f58b",
+      "size": 1629529,
+      "unpacked": 5875556,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/linux-headers-6.14.2-r0.apk"
+    },
+    "alpine/armhf/mesa-dev": {
+      "sha256": "c157dfcc6748c256c9a6a12aa941890ac4b59ce905ab7610ed53f7810c617bd6",
+      "size": 349973,
+      "unpacked": 2390733,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/mesa-dev-25.1.9-r0.apk"
+    },
+    "alpine/armhf/mesa-egl": {
+      "sha256": "6862a681bdcb750572307863deee86c29551924d28bc534b9ea9fa6a41d35a09",
+      "size": 117136,
+      "unpacked": 288660,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/mesa-egl-25.1.9-r0.apk"
+    },
+    "alpine/armhf/mesa-gles": {
+      "sha256": "4c5339c40892e581ee8e033db52c7faf71734864fb12febe712f7395db0a0bc7",
+      "size": 20638,
+      "unpacked": 72064,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/mesa-gles-25.1.9-r0.apk"
+    },
+    "alpine/armhf/musl": {
+      "sha256": "bbe752b85d7695f3c658be6cfe47d45eeda68811218fe269d388f7ae6df1b61c",
+      "size": 409216,
+      "unpacked": 644828,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/musl-1.2.5-r13.apk"
+    },
+    "alpine/armhf/musl-dev": {
+      "sha256": "f4753e9bf526612b87fb333e7aa2d7de1c8825e1c09fc56dbd55fcdf21cee091",
+      "size": 2330902,
+      "unpacked": 8563939,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/musl-dev-1.2.5-r13.apk"
+    },
+    "alpine/armhf/openssl-dev": {
+      "sha256": "588514cd688be9f2ce15ee326a99961a988a2d1778cb6870a65b2f4138d1333f",
+      "size": 366035,
+      "unpacked": 2007943,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/openssl-dev-3.5.10-r0.apk"
+    },
+    "alpine/armhf/sdl2": {
+      "sha256": "d7264df55e15a25d3e2cf0c6c6c547f18702611bfda24339fd227caadc7a4a69",
+      "size": 570774,
+      "unpacked": 1423304,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/armhf/sdl2-2.32.8-r0.apk"
+    },
+    "alpine/armhf/sdl2-dev": {
+      "sha256": "f04d6a16f21fc3e9c400dd0f552422b246ad98c2324784077418edef6d10cedf",
+      "size": 18282870,
+      "unpacked": 35199885,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/armhf/sdl2-dev-2.32.8-r0.apk"
+    },
+    "alpine/armhf/zlib": {
+      "sha256": "1c40a857ec43ab8dbe5bac273331af18900e4867d101c493f7e6f900503d645b",
+      "size": 48113,
+      "unpacked": 83276,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/zlib-1.4-r0.apk"
+    },
+    "alpine/armhf/zlib-dev": {
+      "sha256": "cdafe21fde46644334d5ec5439f72078fe8cf827ea007f2a3a60a0008448e4c2",
+      "size": 34773,
+      "unpacked": 122415,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armhf/zlib-dev-1.4-r0.apk"
+    },
+    "alpine/armv7/libcrypto3": {
+      "sha256": "c8b87c3fff460c099d3773db21c9876a581716d4ead350b9dd712b6290b6bcc0",
+      "size": 1559648,
+      "unpacked": 2921870,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/libcrypto3-3.5.10-r0.apk"
+    },
+    "alpine/armv7/linux-headers": {
+      "sha256": "4bc6864f71361fb15a1ca2d96d217343c0e84f2e5dce6518ed84b3f694c0e9df",
+      "size": 1629528,
+      "unpacked": 5875556,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/linux-headers-6.14.2-r0.apk"
+    },
+    "alpine/armv7/mesa-dev": {
+      "sha256": "6a2b5943ae6c9762e1f4d91180c876b5ab38b577141936679033f4be8d9fef10",
+      "size": 350077,
+      "unpacked": 2390733,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/mesa-dev-25.1.9-r0.apk"
+    },
+    "alpine/armv7/mesa-egl": {
+      "sha256": "d3feb6773a70203c0f2429a9fef91e56e23c44ae389b046b91b128d4d05ae550",
+      "size": 108684,
+      "unpacked": 235412,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/mesa-egl-25.1.9-r0.apk"
+    },
+    "alpine/armv7/mesa-gles": {
+      "sha256": "3b7a9467ab7242df66839c63daa6b76bab0fb5affbcc829c450c12ec5abc1bdb",
+      "size": 20201,
+      "unpacked": 59776,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/mesa-gles-25.1.9-r0.apk"
+    },
+    "alpine/armv7/musl": {
+      "sha256": "f6f874092f120ea418d72abf554ac114c4aa34618ae5be84dc7cb3e48e614422",
+      "size": 385568,
+      "unpacked": 530140,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/musl-1.2.5-r13.apk"
+    },
+    "alpine/armv7/musl-dev": {
+      "sha256": "64cb621ca0ccf1cff50689a4bdde97a28204433c0c3ae70d590a71b99cb61e60",
+      "size": 2289276,
+      "unpacked": 8442787,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/musl-dev-1.2.5-r13.apk"
+    },
+    "alpine/armv7/openssl-dev": {
+      "sha256": "0fb36bf8b038acb3b3af0e483057dd2aabc5cfc9912bf2741a9df1317a0875dd",
+      "size": 366036,
+      "unpacked": 2007943,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/openssl-dev-3.5.10-r0.apk"
+    },
+    "alpine/armv7/sdl2": {
+      "sha256": "12dc5be8310a32e085cf3ce417d2a0d75d74ec7f32c4008ce6c04af9822e4524",
+      "size": 521090,
+      "unpacked": 1079240,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/armv7/sdl2-2.32.8-r0.apk"
+    },
+    "alpine/armv7/sdl2-dev": {
+      "sha256": "00fd5f2e83bc93be91381c00158dfbe02d2aa02e76e21b65086909b6f6fe73f8",
+      "size": 18231870,
+      "unpacked": 34885725,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/armv7/sdl2-dev-2.32.8-r0.apk"
+    },
+    "alpine/armv7/zlib": {
+      "sha256": "9221831e1794df19108e0b36a6f4e5ea5683e77bb29cf127990b629c7e59c8e1",
+      "size": 44100,
+      "unpacked": 66892,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/zlib-1.4-r0.apk"
+    },
+    "alpine/armv7/zlib-dev": {
+      "sha256": "4b05e7b7d6126a00cbb335610fbc99870e0a86cd007cb031981e7b69708bcc4c",
+      "size": 34773,
+      "unpacked": 122415,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/armv7/zlib-dev-1.4-r0.apk"
+    },
+    "alpine/x86/libcrypto3": {
+      "sha256": "1ff35d7686161abc46749aba4e4f99d89c1358fc68ed9ec6cb172ee6da3084ba",
+      "size": 1793823,
+      "unpacked": 3979898,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/libcrypto3-3.5.10-r0.apk"
+    },
+    "alpine/x86/linux-headers": {
+      "sha256": "1eecc11eee0c2c73796c3acb6cd869041516d46c902b0e3a75b301ffe4be5bfb",
+      "size": 1682179,
+      "unpacked": 6041150,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/linux-headers-6.14.2-r0.apk"
+    },
+    "alpine/x86/mesa-dev": {
+      "sha256": "71372902ccb2f5d56a147b79332767d62f40657ec54f5664d47958cd4cdd03a1",
+      "size": 350088,
+      "unpacked": 2390733,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/mesa-dev-25.1.9-r0.apk"
+    },
+    "alpine/x86/mesa-egl": {
+      "sha256": "a9a0d0f46a31c41b0d637598cefbc423de09ceda8ccc40b5c2b5f762c96f94c9",
+      "size": 139775,
+      "unpacked": 350244,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/mesa-egl-25.1.9-r0.apk"
+    },
+    "alpine/x86/mesa-gles": {
+      "sha256": "1a81a55e6e248e08363e6f8ce25909b39594882602db6d6361c7717d9db46584",
+      "size": 23312,
+      "unpacked": 84560,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/mesa-gles-25.1.9-r0.apk"
+    },
+    "alpine/x86/musl": {
+      "sha256": "3e13bc32b4a00673c3f44e139a8eb24bf4abf0ebd57a97dc060216906daf9d73",
+      "size": 413687,
+      "unpacked": 669448,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/musl-1.2.5-r13.apk"
+    },
+    "alpine/x86/musl-dev": {
+      "sha256": "a9307f9b82f42a5a203f743f0f4bf0828257d7565859406160bbfa3d64832cee",
+      "size": 3257966,
+      "unpacked": 7139035,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/musl-dev-1.2.5-r13.apk"
+    },
+    "alpine/x86/openssl-dev": {
+      "sha256": "6c27fe86c3a982588ebde34cdf30b5ae29c9ce1fc92c8ee3a69444c7228dc855",
+      "size": 366042,
+      "unpacked": 2007924,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/openssl-dev-3.5.10-r0.apk"
+    },
+    "alpine/x86/sdl2": {
+      "sha256": "deaa32173f95e457364cc072f285fd55fbadb6f33afe97d978a84c6972b09765",
+      "size": 612082,
+      "unpacked": 1514372,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86/sdl2-2.32.8-r0.apk"
+    },
+    "alpine/x86/sdl2-dev": {
+      "sha256": "af66a58af11845d2aef0b0e25f3699838544c0a49acd779da3c793588a1a6109",
+      "size": 18845159,
+      "unpacked": 27095824,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86/sdl2-dev-2.32.8-r0.apk"
+    },
+    "alpine/x86/zlib": {
+      "sha256": "3187c43aff6b53707f57a3f377763ff1ab2884b8cc7c3c02f0a517b2406e39a9",
+      "size": 56060,
+      "unpacked": 103808,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/zlib-1.4-r0.apk"
+    },
+    "alpine/x86/zlib-dev": {
+      "sha256": "2facc5c6f5fdb54680e9f929fa40092d66f9b7523c5a87d726f031b0128933da",
+      "size": 34785,
+      "unpacked": 122415,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86/zlib-dev-1.4-r0.apk"
+    },
+    "alpine/x86_64/libcrypto3": {
+      "sha256": "762d658b351f5854816a2586af41b0f260797359208c29bf211aabf592829ae9",
+      "size": 1988200,
+      "unpacked": 5234262,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libcrypto3-3.5.10-r0.apk"
+    },
+    "alpine/x86_64/linux-headers": {
+      "sha256": "b0d7184f0e8d926961b82dff3d8a6a1f85db100dfc97e3fa1e6a25bbe9fd0f71",
+      "size": 1682182,
+      "unpacked": 6041150,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/linux-headers-6.14.2-r0.apk"
+    },
+    "alpine/x86_64/mesa-dev": {
+      "sha256": "f8fd6dd4c0d014dccd13c7a80a6746bd009162724d7626751f78c9f069258e81",
+      "size": 350091,
+      "unpacked": 2390733,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/mesa-dev-25.1.9-r0.apk"
+    },
+    "alpine/x86_64/mesa-egl": {
+      "sha256": "76ba18b4f3ca231c59f8afd3978caaeb0c6587b7741575bdf868271b1ce81b7b",
+      "size": 125846,
+      "unpacked": 326864,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/mesa-egl-25.1.9-r0.apk"
+    },
+    "alpine/x86_64/mesa-gles": {
+      "sha256": "44301013c0187ffdf214352d5280fad53fa6a315859df239fa5e5f1121bb4293",
+      "size": 21771,
+      "unpacked": 81456,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/mesa-gles-25.1.9-r0.apk"
+    },
+    "alpine/x86_64/musl": {
+      "sha256": "359890bc7c4dc5fee7a85192de60a471c987e4664767288578beca60a44db2c8",
+      "size": 412387,
+      "unpacked": 662120,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/musl-1.2.5-r13.apk"
+    },
+    "alpine/x86_64/musl-dev": {
+      "sha256": "2ca496dd68c0b340b50cf9940bc2f3312eac8b56ec2d3284a621be6f0c09ffb1",
+      "size": 3428787,
+      "unpacked": 9914555,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/musl-dev-1.2.5-r13.apk"
+    },
+    "alpine/x86_64/openssl-dev": {
+      "sha256": "cef8bd414bbf8921f193984493affaf18d2b5ae588382acf5c704bcd9f207494",
+      "size": 366023,
+      "unpacked": 2007834,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/openssl-dev-3.5.10-r0.apk"
+    },
+    "alpine/x86_64/sdl2": {
+      "sha256": "32048c5ba93513cf0618dc517cfbe88134ff45a007b55befe707bd4e65f95a50",
+      "size": 594264,
+      "unpacked": 1455400,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/sdl2-2.32.8-r0.apk"
+    },
+    "alpine/x86_64/sdl2-dev": {
+      "sha256": "dba69f3223d520c6dfe10b5bf7450559de180a9cfe037cdfea8c6dbca59fbf20",
+      "size": 19538048,
+      "unpacked": 35011900,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/sdl2-dev-2.32.8-r0.apk"
+    },
+    "alpine/x86_64/zlib": {
+      "sha256": "a271d6491037f7037010ac98b40f7d2b81c733f425b20294ee771b6ed7571038",
+      "size": 56274,
+      "unpacked": 108376,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/zlib-1.4-r0.apk"
+    },
+    "alpine/x86_64/zlib-dev": {
+      "sha256": "e9358e076fa00d65ca2eb94679ff21516ed86d4253d6aa7f97cd06d251b8a024",
+      "size": 34785,
+      "unpacked": 122415,
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/zlib-dev-1.4-r0.apk"
+    },
+    "amd64/binutils-aarch64-linux-gnu": {
+      "sha256": "3d6f64a7a4ed6d73719f8fa2e85fd896f58ff7f211a6683942ba93de690aaa66",
+      "size": 3352924,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 19703808,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-aarch64-linux-gnu_2.40-2_amd64.deb"
+    },
+    "amd64/binutils-arm-linux-gnueabi": {
+      "sha256": "febda98ec85a9b1b99a3521326ed8fce15a6d1848435d52d432ab43fc9dab570",
+      "size": 3232148,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 15885312,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-arm-linux-gnueabi_2.40-2_amd64.deb"
+    },
+    "amd64/binutils-arm-linux-gnueabihf": {
+      "sha256": "7ae66e614dc4ca896523641b66c643a8b157ab5ef7cddc658d5e16e76944643c",
+      "size": 3229104,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 15889408,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-arm-linux-gnueabihf_2.40-2_amd64.deb"
+    },
+    "amd64/binutils-i686-linux-gnu": {
+      "sha256": "5779bf709fb3a78ec6f0ba97e7d726f55ae73ca85c604418f096e8798ee5a1ff",
+      "size": 2629376,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 14405632,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-i686-linux-gnu_2.40-2_amd64.deb"
+    },
+    "amd64/binutils-mingw-w64-i686": {
+      "sha256": "ead7a3a735fdaa097c09e334930c730e8d6b97a7a89bfb1b2032150cde998f2d",
+      "size": 2666616,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 22828032,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils-mingw-w64/binutils-mingw-w64-i686_2.40-2+10.4_amd64.deb"
+    },
+    "amd64/binutils-mingw-w64-x86-64": {
+      "sha256": "0d26637363ec4e95200bc19fdcc517aa63f631a5922123990596bf82901da48b",
+      "size": 3198408,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 26349568,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils-mingw-w64/binutils-mingw-w64-x86-64_2.40-2+10.4_amd64.deb"
+    },
+    "amd64/binutils-x86-64-linux-gnu": {
+      "sha256": "2d7ea8a570d768224d7f2424abbe6f373d2154865a1fa7f56c80d43ecf492521",
+      "size": 2245848,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 11702272,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-x86-64-linux-gnu_2.40-2_amd64.deb"
+    },
+    "amd64/cpp-12": {
+      "sha256": "fedbb98e877adde83c983c6071537ea25ac52b277ac6e4637d85025949ca1454",
+      "size": 9767788,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 34660352,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/cpp-12_12.2.0-14+deb12u1_amd64.deb"
+    },
+    "amd64/cpp-12-aarch64-linux-gnu": {
+      "sha256": "5921df4ad56e34e6257a1caf862474845aab6548ba7ae7852e8cdd7cb622394e",
+      "size": 9149684,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 30798848,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-aarch64-linux-gnu_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/cpp-12-arm-linux-gnueabi": {
+      "sha256": "834c4b0abbcb473cc48c28a3e12f9c54a0174a606b7bbd38b61af9780dd3da10",
+      "size": 8664816,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 27451392,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-arm-linux-gnueabi_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/cpp-12-arm-linux-gnueabihf": {
+      "sha256": "41e6249f08ff9a6e0612c985b8fe5a844242e05f5865219fba83bfc747fbde59",
+      "size": 8665572,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 27451392,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-arm-linux-gnueabihf_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/cpp-12-i686-linux-gnu": {
+      "sha256": "83c4af95d521ff8734fb9392d76398da4519b7917620c3f97b60b0a78fb8337c",
+      "size": 9768112,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 34660352,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-i686-linux-gnu_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/gcc-12": {
+      "sha256": "b46f33cc2ec245e435e043807038cecf4b201ef004800e9dfc1455240360e49d",
+      "size": 19268852,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 69873664,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/gcc-12_12.2.0-14+deb12u1_amd64.deb"
+    },
+    "amd64/gcc-12-aarch64-linux-gnu": {
+      "sha256": "43747bbcd46a4062e66e855090b8ed9c2e06a93ae5a69fb304beebbc8c36d11f",
+      "size": 18035900,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 62149632,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-aarch64-linux-gnu_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/gcc-12-arm-linux-gnueabi": {
+      "sha256": "008aa0c2c881ccbb17df94f77a905bc4fbfbb2d71ddeca2069f8bd4ce9da2870",
+      "size": 17028240,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 55433216,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-arm-linux-gnueabi_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/gcc-12-arm-linux-gnueabihf": {
+      "sha256": "5232b72a43b08b67f97c23408240db5836c37d7b0d41767f2194c41bca099c7e",
+      "size": 17027128,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 55433216,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-arm-linux-gnueabihf_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/gcc-12-i686-linux-gnu": {
+      "sha256": "f5a19f9ed5192b9c456275b8da6a213485ceff9131afbba6428ec9a259c2bd56",
+      "size": 19266796,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 69851136,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-i686-linux-gnu_12.2.0-14cross1_amd64.deb"
+    },
+    "amd64/gcc-mingw-w64-i686-posix": {
+      "sha256": "8dbeb2230cc2ec1f4bfaac927cf77a22fc9a9020fab88a64916c5636a95946fe",
+      "size": 31437732,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 120373248,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-i686-posix_12.2.0-14+deb12u1+25.2+b1_amd64.deb"
+    },
+    "amd64/gcc-mingw-w64-i686-posix-runtime": {
+      "sha256": "efff508ea51549bbc91c9f40206e5007a08a33c78e805b898ddd9edb5573fba6",
+      "size": 11490476,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 49103872,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-i686-posix-runtime_12.2.0-14+deb12u1+25.2+b1_amd64.deb"
+    },
+    "amd64/gcc-mingw-w64-x86-64-posix": {
+      "sha256": "0c510d641cb9b56ceecba87f201b1796a34056f8ff63e53e3b3c42f52d3dcadd",
+      "size": 31816976,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 121693184,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-x86-64-posix_12.2.0-14+deb12u1+25.2+b1_amd64.deb"
+    },
+    "amd64/gcc-mingw-w64-x86-64-posix-runtime": {
+      "sha256": "27ecea7578d44dc4fdd34765e0b61d3d4e299b367ff16d41ddfdbacd92fb3568",
+      "size": 12236804,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 56441856,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-x86-64-posix-runtime_12.2.0-14+deb12u1+25.2+b1_amd64.deb"
+    },
+    "amd64/libatomic1": {
+      "sha256": "fbd4e154a6b444229ea002cc209df099209c0adc09102e5fd21239a3d2b55e2d",
+      "size": 9376,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 46080,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_amd64.deb"
+    },
+    "amd64/libbinutils": {
+      "sha256": "fcf55b99e5f8a78f3c8ce9b6957f1024f394cf20c196b100d308a57e43547710",
+      "size": 572104,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2528256,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/libbinutils_2.40-2_amd64.deb"
+    },
+    "amd64/libc6": {
+      "sha256": "ba4f88f73dbc3ae9055f3c20f4523bfdbaf1ad13ff95e258924f77d20b4fbedf",
+      "size": 2759320,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 13313024,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.36-9+deb12u14_amd64.deb"
+    },
+    "amd64/libc6-dev": {
+      "sha256": "0218fc2befcd784c1b0c6292c0a137ce89fad054efaa579ad083bee0f2c01aae",
+      "size": 1903668,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 12262400,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.36-9+deb12u14_amd64.deb"
+    },
+    "amd64/libctf-nobfd0": {
+      "sha256": "ef1dfcf22de41ea90ebd3d505447ccccd999e96b85aa777a1d7d981dc3b347aa",
+      "size": 153384,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 308224,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/libctf-nobfd0_2.40-2_amd64.deb"
+    },
+    "amd64/libctf0": {
+      "sha256": "3fb7b6f326be3fae4a87a3d33b9269bd06c1e4346a24bd737f265067e3b7427f",
+      "size": 89796,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 237568,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/libctf0_2.40-2_amd64.deb"
+    },
+    "amd64/libegl-dev": {
+      "sha256": "0ec9bffb024527dfb61eaeae44966e2b5b3114b3dc315b4117b0df95b1c96ef8",
+      "size": 19064,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 120832,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl-dev_1.6.0-1_amd64.deb"
+    },
+    "amd64/libegl1": {
+      "sha256": "fe4d8b39f6e6fe1a32ab1efd85893553eaa9cf3866aa668ccf355f585b37d523",
+      "size": 33652,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 113664,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl1_1.6.0-1_amd64.deb"
+    },
+    "amd64/libgcc-12-dev": {
+      "sha256": "d720259380a84f2ffc6fe516eff5cbe9c8a005138e8d6a5748747ba4b3404a82",
+      "size": 2437204,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 14626816,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_amd64.deb"
+    },
+    "amd64/libgcc-s1": {
+      "sha256": "3016e62cb4b7cd8038822870601f5ed131befe942774d0f745622cc77d8a88f7",
+      "size": 49856,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 143360,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_amd64.deb"
+    },
+    "amd64/libgl-dev": {
+      "sha256": "ebc12df48ae53924e114d9358ef3da4306d7ef8f7179300af52f1faef8b5db3e",
+      "size": 100164,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1396736,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl-dev_1.6.0-1_amd64.deb"
+    },
+    "amd64/libgles-dev": {
+      "sha256": "901b06c4a5223560617e9362d26ab349f9d9dd3d79e7d87d6ce0b06a7c7128f4",
+      "size": 50372,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 717824,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles-dev_1.6.0-1_amd64.deb"
+    },
+    "amd64/libgles2": {
+      "sha256": "07b2f51b8aa3c8d6d928133cd46087bd8793d0d67c203f09fc289d45a2cf5f47",
+      "size": 16828,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 107520,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles2_1.6.0-1_amd64.deb"
+    },
+    "amd64/libglvnd-dev": {
+      "sha256": "198f1ab72ead7ff4963875ebc239183f33f0e8171074204a59a6c493f208bfec",
+      "size": 4692,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 19456,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglvnd-dev_1.6.0-1_amd64.deb"
+    },
+    "amd64/libgmp10": {
+      "sha256": "187aedef2ed763f425c1e523753b9719677633c7eede660401739e9c893482bd",
+      "size": 562588,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 875520,
+      "url": "https://deb.debian.org/debian/pool/main/g/gmp/libgmp10_6.2.1+dfsg1-1.1_amd64.deb"
+    },
+    "amd64/libisl23": {
+      "sha256": "ebff0b2f8b220c74224197523019366e97ee4770d464bebc48e4865114e4da0e",
+      "size": 683060,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2357248,
+      "url": "https://deb.debian.org/debian/pool/main/i/isl/libisl23_0.25-1.1_amd64.deb"
+    },
+    "amd64/libjansson4": {
+      "sha256": "3fc9742f9f1a37bcb9931df6074b4d1483419ef832ad5349f47323e75fc27864",
+      "size": 40788,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 103424,
+      "url": "https://deb.debian.org/debian/pool/main/j/jansson/libjansson4_2.14-2_amd64.deb"
+    },
+    "amd64/liblz4-1": {
+      "sha256": "64cde86cef1deaf828bd60297839b59710b5cd8dc50efd4f12643caaee9389d3",
+      "size": 62884,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 173056,
+      "url": "https://deb.debian.org/debian/pool/main/l/lz4/liblz4-1_1.9.4-1_amd64.deb"
+    },
+    "amd64/liblzma5": {
+      "sha256": "f96d8876b53ec89d76a992bc199679b818cf518225a768954d9451fb556a4eb7",
+      "size": 205732,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 340992,
+      "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/liblzma5_5.4.1-1+deb12u1_amd64.deb"
+    },
+    "amd64/libmpc3": {
+      "sha256": "d7f79544790e44f9b0c8cb9034a18c58d37f8702a15f32539050718679e52f80",
+      "size": 51480,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 152576,
+      "url": "https://deb.debian.org/debian/pool/main/m/mpclib3/libmpc3_1.3.1-1_amd64.deb"
+    },
+    "amd64/libmpfr6": {
+      "sha256": "37b7a2b4e78890b6a074777f27b96c84f58e81558ba08410c2b6c0ca4a4ad77b",
+      "size": 700900,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1205248,
+      "url": "https://deb.debian.org/debian/pool/main/m/mpfr4/libmpfr6_4.2.0-1_amd64.deb"
+    },
+    "amd64/libsdl2-2.0-0": {
+      "sha256": "9f97f2ccf78573d5327ba34c9553952520f9d4da5af2b390d919eabdac69c546",
+      "size": 629460,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2015232,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-2.0-0_2.26.5+dfsg-1_amd64.deb"
+    },
+    "amd64/libsdl2-dev": {
+      "sha256": "c5f5d683f8a1c0772e75e82c0696e03476ddbb012ee0fc592d8472ebee524940",
+      "size": 1050108,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 6323200,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-dev_2.26.5+dfsg-1_amd64.deb"
+    },
+    "amd64/libssl-dev": {
+      "sha256": "43ef5c109056b1507a0972631ee8292e727029aeda1516b4672cb041730ae3af",
+      "size": 2443308,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 12482560,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.0.20-1~deb12u2_amd64.deb"
+    },
+    "amd64/libssl3": {
+      "sha256": "89be24b41bff568ee6e7caf5680a3d808e80315ed92e407056ce0fa7a5bda025",
+      "size": 2036016,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 6174720,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_amd64.deb"
+    },
+    "amd64/libstdc++6": {
+      "sha256": "5cd3171216d4ab0fc911cfe9c35509bf2dd8f47761c43b7f6a4296701551a24d",
+      "size": 612604,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2750464,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libstdc++6_12.2.0-14+deb12u1_amd64.deb"
+    },
+    "amd64/libzstd1": {
+      "sha256": "6315b5ac38b724a710fb96bf1042019398cb656718b1522279a5185ed39318fa",
+      "size": 290036,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 803840,
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5_amd64.deb"
+    },
+    "amd64/linux-libc-dev": {
+      "sha256": "8bb258735b9dffbb111da778ebdd024750878e435ffd9dfcadcb6762ede6b4cf",
+      "size": 2303828,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7207936,
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux-libc-dev_6.1.176-1_amd64.deb"
+    },
+    "amd64/mingw-w64-common": {
+      "sha256": "1317a00bbbc3866a6d23ff177bc3f6c92ccbfc9489f8d5314bfac76cf60ffc19",
+      "size": 5168888,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 62937088,
+      "url": "https://deb.debian.org/debian/pool/main/m/mingw-w64/mingw-w64-common_10.0.0-3_all.deb"
+    },
+    "amd64/mingw-w64-i686-dev": {
+      "sha256": "359eb8e9c28f25916a80f20eed80d8f46efa73b0db8db712a6c95301cd13c25b",
+      "size": 2835400,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 73937920,
+      "url": "https://deb.debian.org/debian/pool/main/m/mingw-w64/mingw-w64-i686-dev_10.0.0-3_all.deb"
+    },
+    "amd64/mingw-w64-x86-64-dev": {
+      "sha256": "6dc1360a4e643670c59b6056647af4ff9a3c254def43fc80e7922a25297fe7a1",
+      "size": 3551836,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 90502144,
+      "url": "https://deb.debian.org/debian/pool/main/m/mingw-w64/mingw-w64-x86-64-dev_10.0.0-3_all.deb"
+    },
+    "amd64/zlib1g": {
+      "sha256": "d7dd1d1411fedf27f5e27650a6eff20ef294077b568f4c8c5e51466dc7c08ce4",
+      "size": 86684,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 172032,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.2.13.dfsg-1_amd64.deb"
+    },
+    "amd64/zlib1g-dev": {
+      "sha256": "f9ce531f60cbd5df37996af9370e0171be96902a17ec2bdbd8d62038c354094f",
+      "size": 916272,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1341440,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.2.13.dfsg-1_amd64.deb"
+    },
+    "amd64/zstd": {
+      "sha256": "3f6f833ae2fd533a0c9238310aef1148f51a64aa5d5f1278451ddc793d4d6d15",
+      "size": 700656,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2152448,
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/zstd_1.5.4+dfsg2-5_amd64.deb"
+    },
+    "arm64/binutils-aarch64-linux-gnu": {
+      "sha256": "fa154fed9b3bb5e11c4c152c3faaa5b56dce9ea39fed68156c3d656c97b4a11e",
+      "size": 2637164,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 16176128,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-aarch64-linux-gnu_2.40-2_arm64.deb"
+    },
+    "arm64/binutils-arm-linux-gnueabi": {
+      "sha256": "4e64f4bdc89eab5c1f2c9fc9a69e34a4ff98369503733e0428a9118b22b25397",
+      "size": 2864096,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 16056320,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-arm-linux-gnueabi_2.40-2_arm64.deb"
+    },
+    "arm64/binutils-arm-linux-gnueabihf": {
+      "sha256": "3defa99e008641444c75f2d38a06a53cdb5760f7db215fa4c62c58011fd410c9",
+      "size": 2864360,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 16060416,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-arm-linux-gnueabihf_2.40-2_arm64.deb"
+    },
+    "arm64/binutils-i686-linux-gnu": {
+      "sha256": "d84e8692a2fe43005048656abe730aa50755a1b74c4b4a27aed9dd303c298bef",
+      "size": 2362416,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 14748672,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-i686-linux-gnu_2.40-2_arm64.deb"
+    },
+    "arm64/binutils-mingw-w64-i686": {
+      "sha256": "799177eebe1bb591c2ee84aab135ff21e7811b2ffffc7ad6c41f5651445b995f",
+      "size": 2505620,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 23069696,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils-mingw-w64/binutils-mingw-w64-i686_2.40-2+10.4_arm64.deb"
+    },
+    "arm64/binutils-mingw-w64-x86-64": {
+      "sha256": "f4598412fedda361edc1bfc1dd190bdc8bd720679f8b5d4b6734dbb941c6e8d2",
+      "size": 2999324,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 26365952,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils-mingw-w64/binutils-mingw-w64-x86-64_2.40-2+10.4_arm64.deb"
+    },
+    "arm64/binutils-x86-64-linux-gnu": {
+      "sha256": "01db01c3506e3d135c1ee3156e8ec6717a31f1986b8187fdae0b3533243e0e25",
+      "size": 2368284,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 14750720,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/binutils-x86-64-linux-gnu_2.40-2_arm64.deb"
+    },
+    "arm64/cpp-12": {
+      "sha256": "f95ae5b0f967bf9de96c952e12b865b133756f3f07f904a64a1fec5fcf3d20e7",
+      "size": 8228384,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 29471744,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/cpp-12_12.2.0-14+deb12u1_arm64.deb"
+    },
+    "arm64/cpp-12-arm-linux-gnueabi": {
+      "sha256": "92106efee09642009cb1971789dfa2a8c9775f62cf8d0fbd0c951adad5e9a222",
+      "size": 7758616,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 26193920,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-arm-linux-gnueabi_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/cpp-12-arm-linux-gnueabihf": {
+      "sha256": "6d8efa4f3d514341119445c7564bf8db26273a08159c1068c14f730e0f11b361",
+      "size": 7758288,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 26193920,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-arm-linux-gnueabihf_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/cpp-12-i686-linux-gnu": {
+      "sha256": "f5623da2a5ef0da795f7f302441bb48992f6868b33ba181ea240c26df91ed447",
+      "size": 8761668,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 32642048,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-i686-linux-gnu_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/cpp-12-x86-64-linux-gnu": {
+      "sha256": "920e889328a3165fcdbde222db0c2024adf66181d424941be6f8dd4eb66d59e7",
+      "size": 8764116,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 32707584,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/cpp-12-x86-64-linux-gnu_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/gcc-12": {
+      "sha256": "d4f6bc31cefeb188eddc7e0f738f51c12f863cd03502935c388a9f305f558996",
+      "size": 16300644,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 60220416,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/gcc-12_12.2.0-14+deb12u1_arm64.deb"
+    },
+    "arm64/gcc-12-arm-linux-gnueabi": {
+      "sha256": "8a5dd00a43631765e325a926899168ad1d6d98e9627ccbd76529c14698455574",
+      "size": 15400960,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 53699584,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-arm-linux-gnueabi_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/gcc-12-arm-linux-gnueabihf": {
+      "sha256": "56cebf37f9da7cae073dc9adb99fb12dea4e5241a3f19f028cac548b212a9247",
+      "size": 15401180,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 53699584,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-arm-linux-gnueabihf_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/gcc-12-i686-linux-gnu": {
+      "sha256": "985e712373732cf8e24b311cbb072296360b637d5689faa42b3e0d602d776374",
+      "size": 17394536,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 66695168,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-i686-linux-gnu_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/gcc-12-x86-64-linux-gnu": {
+      "sha256": "8ce1b9395390e513a0c1de952527e8ce362049eea58c5df25c39562868bf0172",
+      "size": 17390664,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 66760704,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12-cross/gcc-12-x86-64-linux-gnu_12.2.0-14cross1_arm64.deb"
+    },
+    "arm64/gcc-mingw-w64-i686-posix": {
+      "sha256": "4d951a9a1fd3dd0bf7a999fbbca33edef8562fb40f099a3325bd4ceb5291bcb1",
+      "size": 28756068,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 115733504,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-i686-posix_12.2.0-14+deb12u1+25.2+b1_arm64.deb"
+    },
+    "arm64/gcc-mingw-w64-i686-posix-runtime": {
+      "sha256": "4fd1104fb68c32c27920d41d6aa91c01683f2618626dd7a88ef30aec6edf3f62",
+      "size": 11490212,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 49103872,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-i686-posix-runtime_12.2.0-14+deb12u1+25.2+b1_arm64.deb"
+    },
+    "arm64/gcc-mingw-w64-x86-64-posix": {
+      "sha256": "5fd88ccd55af5b9573b004162a7449f136255d7739ead897cdbf1fc820acc8cf",
+      "size": 28910044,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 116979712,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-x86-64-posix_12.2.0-14+deb12u1+25.2+b1_arm64.deb"
+    },
+    "arm64/gcc-mingw-w64-x86-64-posix-runtime": {
+      "sha256": "b164397208ff237db0ea20990aa6717ba4e85afbe5a3620ca6bbd04a014f9fa8",
+      "size": 12237912,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 56441856,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64-x86-64-posix-runtime_12.2.0-14+deb12u1+25.2+b1_arm64.deb"
+    },
+    "arm64/libatomic1": {
+      "sha256": "1693aa13ce2b30d061a519fc28b77b9bab8c8e45804ced5969d99821e1bc2159",
+      "size": 9568,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 81920,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_arm64.deb"
+    },
+    "arm64/libbinutils": {
+      "sha256": "1987db5a2ca550be3153dce8b23d6b2e038079c4de0b26b349e5b742e293ad23",
+      "size": 645336,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2856960,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/libbinutils_2.40-2_arm64.deb"
+    },
+    "arm64/libc6": {
+      "sha256": "01f4330719fd4f65580e16ea5a0527f372fca750e8f588d26deaf09f2d3b1cf4",
+      "size": 2324660,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 23686144,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.36-9+deb12u14_arm64.deb"
+    },
+    "arm64/libc6-dev": {
+      "sha256": "8bc395bf2ee9939f1a6ae395f974cffdcf541d98f99adfe89ce7e4bef36d159e",
+      "size": 1435692,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 9216000,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.36-9+deb12u14_arm64.deb"
+    },
+    "arm64/libctf-nobfd0": {
+      "sha256": "27a232cba9b33bd8495e7ccc8ffbe24c729574a8073df0851decba037fb12a63",
+      "size": 143508,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 345088,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/libctf-nobfd0_2.40-2_arm64.deb"
+    },
+    "arm64/libctf0": {
+      "sha256": "539036b9ecf8af5e803962ffcf0639332dcb3a027a7ab10b174f8f92272f5b21",
+      "size": 79188,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 282624,
+      "url": "https://deb.debian.org/debian/pool/main/b/binutils/libctf0_2.40-2_arm64.deb"
+    },
+    "arm64/libegl-dev": {
+      "sha256": "8a3004f892785a5fa4c9f969c116f567a36d1c8e9b3d5fd0403055151e36c7d3",
+      "size": 19060,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 120832,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl-dev_1.6.0-1_arm64.deb"
+    },
+    "arm64/libegl1": {
+      "sha256": "707097a275155c600e2e9251c4ee7cdfdb2d8f50a678a850a2526a7bc9664166",
+      "size": 33104,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 162816,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl1_1.6.0-1_arm64.deb"
+    },
+    "arm64/libgcc-12-dev": {
+      "sha256": "c83d28b7c3397c25f15ae17783fce78716a3d7cd415940940cc2af8dc4db8d6d",
+      "size": 955600,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 11112448,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_arm64.deb"
+    },
+    "arm64/libgcc-s1": {
+      "sha256": "576926b283613db80168ddf76380a3bd877602778cf0d226caa7bfbfa71eacf3",
+      "size": 34816,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 150528,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_arm64.deb"
+    },
+    "arm64/libgl-dev": {
+      "sha256": "56add9e710c072cf56504beed50a639f9f7c64f4e31e66958fa65a566084888c",
+      "size": 100164,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1396736,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl-dev_1.6.0-1_arm64.deb"
+    },
+    "arm64/libgles-dev": {
+      "sha256": "941e9963d64479544691f7183fe0eeae32b53b633df71c4c51263517ab2ea8f3",
+      "size": 50360,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 717824,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles-dev_1.6.0-1_arm64.deb"
+    },
+    "arm64/libgles2": {
+      "sha256": "efeb2717380f8411d66b3f669bb99bbd83ff09db3d4a1661533aa31af659608c",
+      "size": 17524,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 234496,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles2_1.6.0-1_arm64.deb"
+    },
+    "arm64/libglvnd-dev": {
+      "sha256": "86cba4e243d10ae07cc6e769f23ecd097b2f87b722dc5ac48a48a3794cd29513",
+      "size": 4696,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 19456,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglvnd-dev_1.6.0-1_arm64.deb"
+    },
+    "arm64/libgmp10": {
+      "sha256": "9906387c1dd806518c915bd8616d072c741061d7fa26b222e52763456060b31a",
+      "size": 537920,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 875520,
+      "url": "https://deb.debian.org/debian/pool/main/g/gmp/libgmp10_6.2.1+dfsg1-1.1_arm64.deb"
+    },
+    "arm64/libisl23": {
+      "sha256": "e7232e299714254a9473d7eacdf6879eedf02b950c87da145f5d605800710c6c",
+      "size": 609984,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2350080,
+      "url": "https://deb.debian.org/debian/pool/main/i/isl/libisl23_0.25-1.1_arm64.deb"
+    },
+    "arm64/libjansson4": {
+      "sha256": "49fda2bcfdf6b78098a5cdc9eaee23ef1f3b331559f02f1e32bc26f1fb6b4aec",
+      "size": 40208,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 103424,
+      "url": "https://deb.debian.org/debian/pool/main/j/jansson/libjansson4_2.14-2_arm64.deb"
+    },
+    "arm64/liblz4-1": {
+      "sha256": "f061216ce11aabba8f032dfd6c75c181e782fef7493033b9621a8c3b2953b87e",
+      "size": 59808,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 222208,
+      "url": "https://deb.debian.org/debian/pool/main/l/lz4/liblz4-1_1.9.4-1_arm64.deb"
+    },
+    "arm64/liblzma5": {
+      "sha256": "647ce9d81e41c30071ce6ac0d3324579216a33aaa1d28971d6952315f6a95a75",
+      "size": 199508,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 349184,
+      "url": "https://deb.debian.org/debian/pool/main/x/xz-utils/liblzma5_5.4.1-1+deb12u1_arm64.deb"
+    },
+    "arm64/libmpc3": {
+      "sha256": "19fd1712d02a9ee3eeff5b6678a8766a12f2858c3384258c7abc15edd891739f",
+      "size": 49200,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 152576,
+      "url": "https://deb.debian.org/debian/pool/main/m/mpclib3/libmpc3_1.3.1-1_arm64.deb"
+    },
+    "arm64/libmpfr6": {
+      "sha256": "d818fbfb555561bff56694cc628dc9939f393a07026aefd237e9c818b9f2cb77",
+      "size": 600328,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 967680,
+      "url": "https://deb.debian.org/debian/pool/main/m/mpfr4/libmpfr6_4.2.0-1_arm64.deb"
+    },
+    "arm64/libsdl2-2.0-0": {
+      "sha256": "7d875b119108a240015e7739c7a0de402616975281bcd8169cb434326fa93a66",
+      "size": 565580,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1960960,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-2.0-0_2.26.5+dfsg-1_arm64.deb"
+    },
+    "arm64/libsdl2-dev": {
+      "sha256": "b69722e33bdce9102c8608a648a9969c7e9e03bdb9c894f1ba441f9229d3e273",
+      "size": 1007252,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 6349824,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-dev_2.26.5+dfsg-1_arm64.deb"
+    },
+    "arm64/libssl-dev": {
+      "sha256": "c6941a83bebd83d2a1cd2db56418062d8f48b3200786aacafa194b75a93a3702",
+      "size": 2312256,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 12677120,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.0.20-1~deb12u2_arm64.deb"
+    },
+    "arm64/libssl3": {
+      "sha256": "a256e03cc3abd7243ac5c6ee91a9deb56478221ef0d3c2b0748551e13140c0bf",
+      "size": 1823624,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 6129664,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_arm64.deb"
+    },
+    "arm64/libstdc++6": {
+      "sha256": "26e138c677a985775331373828a6c286c551ff397cb735d00e2383cb273d1cb2",
+      "size": 556608,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2734080,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libstdc++6_12.2.0-14+deb12u1_arm64.deb"
+    },
+    "arm64/libzstd1": {
+      "sha256": "95e173c9538f96ede4fc275ec7863f395a97dd0ea62454be9bc914efa1b9be93",
+      "size": 250548,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 697344,
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5_arm64.deb"
+    },
+    "arm64/linux-libc-dev": {
+      "sha256": "eeca5ec13bed7206f8171fab9a48e84119dcc20cc79557f104628447a524ad10",
+      "size": 2280448,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7076864,
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux-libc-dev_6.1.176-1_arm64.deb"
+    },
+    "arm64/mingw-w64-common": {
+      "sha256": "1317a00bbbc3866a6d23ff177bc3f6c92ccbfc9489f8d5314bfac76cf60ffc19",
+      "size": 5168888,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 62937088,
+      "url": "https://deb.debian.org/debian/pool/main/m/mingw-w64/mingw-w64-common_10.0.0-3_all.deb"
+    },
+    "arm64/mingw-w64-i686-dev": {
+      "sha256": "359eb8e9c28f25916a80f20eed80d8f46efa73b0db8db712a6c95301cd13c25b",
+      "size": 2835400,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 73937920,
+      "url": "https://deb.debian.org/debian/pool/main/m/mingw-w64/mingw-w64-i686-dev_10.0.0-3_all.deb"
+    },
+    "arm64/mingw-w64-x86-64-dev": {
+      "sha256": "6dc1360a4e643670c59b6056647af4ff9a3c254def43fc80e7922a25297fe7a1",
+      "size": 3551836,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 90502144,
+      "url": "https://deb.debian.org/debian/pool/main/m/mingw-w64/mingw-w64-x86-64-dev_10.0.0-3_all.deb"
+    },
+    "arm64/zlib1g": {
+      "sha256": "52b8b8a145bbe1956bba82034f77022cbef0c3d0885c9e32d9817a7932fe1913",
+      "size": 82744,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 184320,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.2.13.dfsg-1_arm64.deb"
+    },
+    "arm64/zlib1g-dev": {
+      "sha256": "afb60f0bae432f2f0edfe2d674e99c1a13a147c9aa2b52f2f23e3df19ece76f5",
+      "size": 912840,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1338368,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.2.13.dfsg-1_arm64.deb"
+    },
+    "arm64/zstd": {
+      "sha256": "97a58383b0ad55cc8183e59cbb112f2eb55c3dc1e90de816fa5cfb983d5c2ff0",
+      "size": 584044,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1955840,
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/zstd_1.5.4+dfsg2-5_arm64.deb"
+    },
+    "armel/libatomic1": {
+      "sha256": "cf05c67ba9e699105aff6717e02b5139cf77c1391d8a717e563de088839711ef",
+      "size": 9056,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 49152,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_armel.deb"
+    },
+    "armel/libc6": {
+      "sha256": "5eb674d8a73cccad372a7d35878209fc403266da1c23eb5974cdadb69de4091e",
+      "size": 2141784,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 9234432,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.36-9+deb12u14_armel.deb"
+    },
+    "armel/libc6-dev": {
+      "sha256": "f3a7f1a276d8676fe9ae60298577b7f33cc5c4571a2c2960f616ce80f24c6045",
+      "size": 1295196,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7265280,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.36-9+deb12u14_armel.deb"
+    },
+    "armel/libegl-dev": {
+      "sha256": "69e1cfee7368f2ab4d7fe2d0432a0ada6c302bf5a68cae040139eab27a58f50f",
+      "size": 19064,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 120832,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl-dev_1.6.0-1_armel.deb"
+    },
+    "armel/libegl1": {
+      "sha256": "90315a7d28c9d1406d860b59f34e7949098eb4a9488358291c3572200a9276c0",
+      "size": 30056,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 161792,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl1_1.6.0-1_armel.deb"
+    },
+    "armel/libgcc-12-dev": {
+      "sha256": "5916311189291783f80bfde6cf833bfef1a55593b5a845cb662c036a54fc5f55",
+      "size": 733472,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7783424,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_armel.deb"
+    },
+    "armel/libgcc-s1": {
+      "sha256": "4d9bf44b70e4437e652160ec8c042ed7a186662281f4d58a728f4a87225f1527",
+      "size": 38300,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 175104,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_armel.deb"
+    },
+    "armel/libgl-dev": {
+      "sha256": "7037923e0abca7c1e4551627854d522a5b9bc857c9055d42ab9ed76e1aa03818",
+      "size": 100168,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1396736,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl-dev_1.6.0-1_armel.deb"
+    },
+    "armel/libgles-dev": {
+      "sha256": "45a034f9f2b1df5bf22e5cfb04831a23a764c147046b12e1b449fb7ad583b28f",
+      "size": 50364,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 717824,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles-dev_1.6.0-1_armel.deb"
+    },
+    "armel/libgles2": {
+      "sha256": "16ac2cea1b6bfa1d299d15b3b01fe18a8b5a2895671e98378b71e3aa0971c748",
+      "size": 18892,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 102400,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles2_1.6.0-1_armel.deb"
+    },
+    "armel/libglvnd-dev": {
+      "sha256": "738072ef589eafc4481a179836676e8c13d13f0215136e6956fe18debad9a812",
+      "size": 4692,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 19456,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglvnd-dev_1.6.0-1_armel.deb"
+    },
+    "armel/libsdl2-2.0-0": {
+      "sha256": "53e84e84b8b44d7b1734a1b04d10ae6fb079f5cb723ac14e4f312d82ee473a07",
+      "size": 535568,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1729536,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-2.0-0_2.26.5+dfsg-1_armel.deb"
+    },
+    "armel/libsdl2-dev": {
+      "sha256": "3fa409307a672a909581e315f62281748ed002144409ab1c329ff92866873442",
+      "size": 967316,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 5428224,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-dev_2.26.5+dfsg-1_armel.deb"
+    },
+    "armel/libssl-dev": {
+      "sha256": "1397e90202d9a94852113ed5c3f1d9ef9a40cf2f12623f9f34dfe78538938855",
+      "size": 2117072,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 9046016,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.0.20-1~deb12u2_armel.deb"
+    },
+    "armel/libssl3": {
+      "sha256": "9718caf674956ecabcf0d2b3328f4d24cea5f1bf4e99a513fb89e7c5fbfcbf27",
+      "size": 1644304,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 4616192,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_armel.deb"
+    },
+    "armel/libzstd1": {
+      "sha256": "95eacfa9e2ea5ba5e2a6a8339361844e3ac58aabe3655bda1bf537a2a7b95641",
+      "size": 250684,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 766976,
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5_armel.deb"
+    },
+    "armel/linux-libc-dev": {
+      "sha256": "06c6fb53c25b204500c74a44b5b39aaaf5609bcf12f6b1c0680665db1ea4366a",
+      "size": 2265504,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7022592,
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux-libc-dev_6.1.176-1_armel.deb"
+    },
+    "armel/zlib1g": {
+      "sha256": "e048eb368e45058d2a62449e8a967a4cb336c7af05c9075a9bbd1107c38f627a",
+      "size": 73580,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 183296,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.2.13.dfsg-1_armel.deb"
+    },
+    "armel/zlib1g-dev": {
+      "sha256": "731bbcae63272072ac4332b3086e88306e116b789adc083f9f7af52c1a7bc813",
+      "size": 902336,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1305600,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.2.13.dfsg-1_armel.deb"
+    },
+    "armhf/libatomic1": {
+      "sha256": "9fefdd86958961a384bbb07de3105e6502d581831ba8f69bb8e1a84ab0e63baa",
+      "size": 6932,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 36864,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_armhf.deb"
+    },
+    "armhf/libc6": {
+      "sha256": "758c68b92654747025b48476a45c315bf16df1321224abdd9be672bfd120be45",
+      "size": 2146016,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 8169472,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.36-9+deb12u14_armhf.deb"
+    },
+    "armhf/libc6-dev": {
+      "sha256": "ca9486dc7f2dfb25c61c0c93d561c01f8abdf9866bd4c157f0ccd518295bbbb7",
+      "size": 1270320,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 6566912,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.36-9+deb12u14_armhf.deb"
+    },
+    "armhf/libegl-dev": {
+      "sha256": "51a5deb65ec66157ed217a545bf3f2e28f620455e19f4a43761ee0292403243c",
+      "size": 19068,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 120832,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl-dev_1.6.0-1_armhf.deb"
+    },
+    "armhf/libegl1": {
+      "sha256": "77575955e0823ff0a548d4c94fac889cebec33fd6e0161b1cfe7321d4b84ec68",
+      "size": 28500,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 96256,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl1_1.6.0-1_armhf.deb"
+    },
+    "armhf/libgcc-12-dev": {
+      "sha256": "f4af3b766ae50185d8c94933bfb369266aeb4b9288916d2c9789bf0283f3df5a",
+      "size": 741008,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7270400,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_armhf.deb"
+    },
+    "armhf/libgcc-s1": {
+      "sha256": "f58562bf01efd6112b914182147ee149e0d4c90869046e31844da8803669eeb3",
+      "size": 36464,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 150528,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_armhf.deb"
+    },
+    "armhf/libgl-dev": {
+      "sha256": "6efd4d6ebc2dd24efc840d97bfef3cc7d172797d3b06c70dbcc0e315773315a0",
+      "size": 100160,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1396736,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl-dev_1.6.0-1_armhf.deb"
+    },
+    "armhf/libgles-dev": {
+      "sha256": "07730e7e37dba80952f45242058762c177df366bbdcde9743fc87be51fc8467b",
+      "size": 50372,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 717824,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles-dev_1.6.0-1_armhf.deb"
+    },
+    "armhf/libgles2": {
+      "sha256": "4ad00b136cc9f6b10e8c9baf1ebbb744ea955a5a49a9e437d547c9bb685714a6",
+      "size": 17292,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 167936,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles2_1.6.0-1_armhf.deb"
+    },
+    "armhf/libglvnd-dev": {
+      "sha256": "777148fac92e053167c879da845501fc945d39176eeca0ab6bb36ebfbb96f1ca",
+      "size": 4692,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 19456,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglvnd-dev_1.6.0-1_armhf.deb"
+    },
+    "armhf/libsdl2-2.0-0": {
+      "sha256": "b76abdb214e7213a1ea6542dd618c940d3b5601c14dcf88577db1d13d6a80ec7",
+      "size": 537948,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1328128,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-2.0-0_2.26.5+dfsg-1_armhf.deb"
+    },
+    "armhf/libsdl2-dev": {
+      "sha256": "a3e7c33450966cbb744b4e6a8f45160f8df6934826ae5a59571aa34639e0cbce",
+      "size": 974488,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 5003264,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-dev_2.26.5+dfsg-1_armhf.deb"
+    },
+    "armhf/libssl-dev": {
+      "sha256": "2454498e072aa19108c906e9a5e45c3dfc2c80266fe02cf7fd278b27d6faf0b5",
+      "size": 2146476,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 8215552,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.0.20-1~deb12u2_armhf.deb"
+    },
+    "armhf/libssl3": {
+      "sha256": "8e7bfa25f6be0b5b0257e093ffad36f6ccb72f51ead97d8b7e78fafac59184a4",
+      "size": 1681260,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 3727360,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_armhf.deb"
+    },
+    "armhf/libzstd1": {
+      "sha256": "a2ca48bc43bb51d3cbc6beb07aefd3fe252859868a4ccb9c1edbfc942786e4b1",
+      "size": 248800,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 508928,
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5_armhf.deb"
+    },
+    "armhf/linux-libc-dev": {
+      "sha256": "5641c2f8c252bacc210abb9456deb4344357ccf32ca5821cb8ffe3a9a193a1fb",
+      "size": 2265432,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7022592,
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux-libc-dev_6.1.176-1_armhf.deb"
+    },
+    "armhf/zlib1g": {
+      "sha256": "b52fcc443085ff9c676648b4d0fc97cd31b8f119bdd4e7534e50b6e9386502ba",
+      "size": 73844,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 183296,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.2.13.dfsg-1_armhf.deb"
+    },
+    "armhf/zlib1g-dev": {
+      "sha256": "4fbb63530bb52324d74f42f6d69b6b1c6e3c09bd2cb84cecc121f688191e04f5",
+      "size": 902156,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1281024,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.2.13.dfsg-1_armhf.deb"
+    },
+    "i386/libatomic1": {
+      "sha256": "4c9e99e98b0372160ffcb6ee2548ca2a8e007283b08df3395f0eeca0d2288361",
+      "size": 7692,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 40960,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libatomic1_12.2.0-14+deb12u1_i386.deb"
+    },
+    "i386/libc6": {
+      "sha256": "76b12e06be66ec3fc2c1791d7d8cf34c2b828ed210e3913feeeb8edc9688f820",
+      "size": 2626392,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 12437504,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6_2.36-9+deb12u14_i386.deb"
+    },
+    "i386/libc6-dev": {
+      "sha256": "c02c0adacabf53b8f34364940c7c4fe5aedaf921765e915742cc31ffc7a9d1ad",
+      "size": 1724452,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 9398272,
+      "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.36-9+deb12u14_i386.deb"
+    },
+    "i386/libegl-dev": {
+      "sha256": "8997f1022bba2ada7053b8beaf6ccc360533b631cbbbeebca9bb0ddecea2a5ee",
+      "size": 19056,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 120832,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl-dev_1.6.0-1_i386.deb"
+    },
+    "i386/libegl1": {
+      "sha256": "af5fb2f55029f970ad1225adcd090e9ce4aca043cb8f1cbb4c05a18aac73e50c",
+      "size": 35624,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 116736,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libegl1_1.6.0-1_i386.deb"
+    },
+    "i386/libgcc-12-dev": {
+      "sha256": "d25bdc547dc760f2c48aa808dcd0c4f3b5bd124daa3b47186ee6070ea57d85f1",
+      "size": 2429500,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 10931200,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_i386.deb"
+    },
+    "i386/libgcc-s1": {
+      "sha256": "56b95a550b342418f6c4765d5c9b08df2c7167134767e44f1f1bc82ced363ece",
+      "size": 59560,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 171008,
+      "url": "https://deb.debian.org/debian/pool/main/g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_i386.deb"
+    },
+    "i386/libgl-dev": {
+      "sha256": "f867bf0eb4c99d0570f30a9726608e189baf0b9e115bf54c2529d2410c456a7a",
+      "size": 100164,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1396736,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl-dev_1.6.0-1_i386.deb"
+    },
+    "i386/libgles-dev": {
+      "sha256": "ced7200f7c4a05d63f680237a77eef6a9a1a452bb540ef7beffffd8c021897c6",
+      "size": 50364,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 717824,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles-dev_1.6.0-1_i386.deb"
+    },
+    "i386/libgles2": {
+      "sha256": "44d8cb5b7b44b3c59eb66d82ef043b9ef0ee25bca84a541b574b9b73df048616",
+      "size": 16300,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 90112,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgles2_1.6.0-1_i386.deb"
+    },
+    "i386/libglvnd-dev": {
+      "sha256": "a2048fd6a82eee945bece5a3a202ade8723f74571c680aad19dea2e1dc329e56",
+      "size": 4688,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 19456,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglvnd-dev_1.6.0-1_i386.deb"
+    },
+    "i386/libsdl2-2.0-0": {
+      "sha256": "ba21afbcaffdf4b2adc4d113fcc3e0d398d6e267e169aa304409a33e05e05fd0",
+      "size": 645596,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 2086912,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-2.0-0_2.26.5+dfsg-1_i386.deb"
+    },
+    "i386/libsdl2-dev": {
+      "sha256": "5b418402ef7b94e8657b3a9fc75355141f7c4632aa6c8e963607af4f03650287",
+      "size": 1098664,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 5877760,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-dev_2.26.5+dfsg-1_i386.deb"
+    },
+    "i386/libssl-dev": {
+      "sha256": "9c5aef6ef3487a1b6e6dc80dba045c0a281165c31f48f4a8b7f2d7b3c6144cf9",
+      "size": 2503172,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 10648576,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.0.20-1~deb12u2_i386.deb"
+    },
+    "i386/libssl3": {
+      "sha256": "dd62209dd6c12bb9240f4fab882b7d4e16e7d5f00f31304b8d9c35c5d431b662",
+      "size": 2040268,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 5976064,
+      "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl3_3.0.20-1~deb12u2_i386.deb"
+    },
+    "i386/libzstd1": {
+      "sha256": "b9009648837c1fa095ca3b79eec3e6358df3946dd0a70c0f66ec3558695af8d5",
+      "size": 274116,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 787456,
+      "url": "https://deb.debian.org/debian/pool/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5_i386.deb"
+    },
+    "i386/linux-libc-dev": {
+      "sha256": "94b68e46c4df2da33b443c0f1f3ec74691e71ff54b053f0a6198d7b62d159c5e",
+      "size": 2304116,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 7207936,
+      "url": "https://deb.debian.org/debian/pool/main/l/linux/linux-libc-dev_6.1.176-1_i386.deb"
+    },
+    "i386/zlib1g": {
+      "sha256": "3ca84a1245347652b7e1f8694db222851f7f1e7060515b21e1439b0cf84f96e1",
+      "size": 82644,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 162816,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g_1.2.13.dfsg-1_i386.deb"
+    },
+    "i386/zlib1g-dev": {
+      "sha256": "b2adaed3da68fd50f463407eda78b3d658932f675c99d979d0fbfcb4584457b9",
+      "size": 912964,
+      "snapshot": "20260712T000000Z",
+      "unpacked": 1328128,
+      "url": "https://deb.debian.org/debian/pool/main/z/zlib/zlib1g-dev_1.2.13.dfsg-1_i386.deb"
+    }
+  }
+}
