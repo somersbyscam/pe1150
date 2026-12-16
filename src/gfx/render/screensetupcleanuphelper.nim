@@ -3,15 +3,17 @@ import gamemath
 import gfxrendertypes
 
 proc setupForStandardUIDrawing(T: typedesc[ScreenSetupCleanupHelper], client: ClientInstance, context: var MceRenderContext) {.impl: "screensetupcleanuphelper_setupForStandardUIDrawing".} =
-  let width = float32(client.getUIWidth())
-  let widthScale = GuiData.getInvGuiScale()
-  let scaledWidth = cvttss2si32(width * widthScale)
-  let height = float32(client.getUIHeight())
-  let heightScale = GuiData.getInvGuiScale()
-  let scaledHeight = cvttss2si32(height * heightScale)
+  let width = client.getUIWidth()
+  let height = client.getUIHeight()
+  let inverse = GuiData.getInvGuiScale()
+  var scaledWidth = float32(width) * inverse
+  var scaledHeight = float32(height) * inverse
+  if AppPlatform.singleton().getUIScalingRules() != UIScalingRules.Desktop:
+    scaledWidth = float32(cvttss2si32(scaledWidth))
+    scaledHeight = float32(cvttss2si32(scaledHeight))
   let projection = MatrixStack.Projection.getTop()
-  let scaleX = 2'f32 / float32(scaledWidth)
-  let scaleY = 2'f32 / -float32(scaledHeight)
+  let scaleX = 2'f32 / scaledWidth
+  let scaleY = 2'f32 / -scaledHeight
   projection.m[0] = scaleX
   projection.m[2] = 0'f32
   projection.m[1] = 0'f32
@@ -28,7 +30,7 @@ proc setupForStandardUIDrawing(T: typedesc[ScreenSetupCleanupHelper], client: Cl
   projection.m[13] = 1'f32
   projection.m[14] = -1'f32
   projection.m[15] = 1'f32
-  context.setViewport(uint32(client.getUIWidth()), uint32(client.getUIHeight()), 0'f32, 1'f32)
+  context.setViewport(uint32(width), uint32(height), 0'f32, 1'f32)
   MatrixStack.View.getTop()[] = Matrix.IDENTITY
 
 proc setupForVRDrawing(T: typedesc[ScreenSetupCleanupHelper], client: ClientInstance, constants: MceWorldConstantsHolographic) {.impl: "screensetupcleanuphelper_setupForVRDrawing".} =
