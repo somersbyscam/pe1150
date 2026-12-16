@@ -225,6 +225,8 @@ The **Achievements** screen uses the 34-goal local achievement tree from the Jav
 | Android sound banks and FMOD behavior | Reference for decoding and mixing |
 
 ## Debug
+If you found a bug please open an issue in [work items](https://gitlab.com/badinteger/synonim/-/work_items)
+
 ### Desktop logging
 Start the game from terminal with `--debug` flag to mirror diagnostics to a terminal and a timestamped log beside the executable  
 The log name is `HH-MM-SS_DD-MM-YYYY.log`. The executable directory must be writable for file logging  
