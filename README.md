@@ -40,7 +40,7 @@ A reconstruction of **Minecraft - Pocket Edition 1.1.5.0** in Nim
 - JDK 17+ (for Android build support)  
 
 ### Usage
-| Platform | Script | Can build |
+| Build host | Script | Can build |
 |---|---|---|
 | Windows x64 | `.\build.ps1` | Windows, Android |
 | Linux x64 | `./build.sh` | Linux, Windows, Android |
@@ -49,9 +49,6 @@ A reconstruction of **Minecraft - Pocket Edition 1.1.5.0** in Nim
 ```
 ```bash
 ./build.sh -a original.apk -p android-armv8
-```
-```
--a original.apk [-p platform] [-o directory] [options...]
 ```
 ```
 -a, --apk       > original 1.1.5.0 APK
