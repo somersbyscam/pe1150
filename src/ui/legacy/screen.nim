@@ -1,4 +1,5 @@
 import api
+from guidata import backgroundSize
 
 proc handleButtonPress(self: Screen, button: int16, focusImpact: FocusImpact) {.impl: "screen_handleButtonPress".} =
   self.handleButtonPress(button)
@@ -204,7 +205,8 @@ proc renderBackground(self: Screen, a0: int32) {.impl: "screen_renderBackground"
     if not self.renderGameBehind():
       self.renderDirtBackground()
     else:
-      initScreenRenderer().fill(0, 0, self.width, self.height, Color(r: 0.0'f32, g: 0.0'f32, b: 0.0'f32, a: cast[float32](0x3efeff00'u32)))
+      let size = self.client.backgroundSize(GlmVec2(x: float32(self.width), y: float32(self.height)))
+      initScreenRenderer().fill(0'f32, 0'f32, size.x, size.y, Color(r: 0.0'f32, g: 0.0'f32, b: 0.0'f32, a: cast[float32](0x3efeff00'u32)))
 
 proc renderMenuBackground(self: Screen, alpha: float32) {.impl: "screen_renderMenuBackground".} =
   discard

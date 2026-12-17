@@ -1,5 +1,6 @@
 import gamemath
 import api
+from ui/legacy/guidata import backgroundSize
 
 proc construct(self: SpriteComponent, owner: UIControl) {.impl: "spritecomponent_construct".} =
   construct(RenderableComponent(self), owner)
@@ -129,6 +130,12 @@ proc render(self: SpriteComponent, ctx: UIRenderContext) {.impl: "spritecomponen
     return
   let position = self.getOwner().getPosition()
   let size = self.getOwner().getSize()
+  if uvSize.x == 1 and uvSize.y == 1 and position.x == 0 and position.y == 0 and
+      not self.tiled and self.clipDirection == UiClipDirection(0) and ctx of MinecraftUIRenderContext:
+    let background = MinecraftUIRenderContext(ctx).client.backgroundSize(size)
+    if background.x != size.x or background.y != size.y:
+      ctx.drawImage(self.texture, position, background, self.uv, uvSize)
+      return
   var sliceL, sliceT, sliceR, sliceB = 0.0'f32
 
   if size.x < 0.0'f32 or size.x > 0.0'f32:

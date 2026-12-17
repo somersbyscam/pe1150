@@ -278,6 +278,14 @@ proc getScreenWidth(self: GuiData): int32 {.impl: "guidata_getScreenWidth".} =
 proc getScreenHeight(self: GuiData): int32 {.impl: "guidata_getScreenHeight".} =
   ftoi(float32(self.client.getUIHeight()) * GuiData.InvGuiScale)
 
+proc backgroundSize*(client: ClientInstance, size: GlmVec2): GlmVec2 =
+  if AppPlatform.singleton().getUIScalingRules() == UIScalingRules.Desktop:
+    let width = float32(client.getUIWidth()) * GuiData.InvGuiScale
+    let height = float32(client.getUIHeight()) * GuiData.InvGuiScale
+    if size.x == float32(ftoi(width)) and size.y == float32(ftoi(height)):
+      return GlmVec2(x: width, y: height)
+  size
+
 proc touchEnabledOrHolographic(self: GuiData): bool {.impl: "guidata_touchEnabledOrHolographic".} =
   int32(self.client.getInput().getCurrentInputMode()) == 2
 
