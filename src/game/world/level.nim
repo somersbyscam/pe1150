@@ -2040,18 +2040,16 @@ proc getServerResourcePackManager(self: Level): ResourcePackManager {.impl: "lev
   nil
 
 proc onRegionDestroyed(self: Level, region: BlockSource) {.impl: "level_onRegionDestroyed".} =
-  for dim in self.dimensions.values:
-    for e in dim.getEntityIdMap()[].values:
-      if e.getRegion() == region:
-        let cp = e.chunkPos
-        var other: Player = nil
-        var i = 0
-        while i < self.activePlayers.len:
-          let player = self.activePlayers[i]
-          if player.isRegionValid() and player.getRegion() != region and
-              not player.getRegion().getChunk(cp).isNil:
-            other = player
-            break
-          inc i
-        if not other.isNil:
-          e.setRegion(other.getRegion())
+  let dim = region.getDimension2()
+  for entity in dim.getEntityIdMap()[].values:
+    if entity.region != region:
+      continue
+    var replacement = dim.getBlockSourceDEPRECATEDUSEPLAYERREGIONINSTEAD()
+    for player in self.activePlayers:
+      let candidate = player.getRegion()
+      if candidate == nil or candidate == region or candidate.getDimension2() != dim:
+        continue
+      if candidate.getChunk(entity.chunkPos) != nil:
+        replacement = candidate
+        break
+    entity.setRegion(replacement)
