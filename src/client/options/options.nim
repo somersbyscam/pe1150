@@ -119,6 +119,7 @@ proc registerOptions(self: Options) {.impl: "options_registerOptions".} =
   add newInputModeBoolOption(OptionID(139), "options.toggleCrouch", "ctrl_togglecrouch", false, true, false, false)
   add newInputModeBoolOption(OptionID(137), "options.autojump", "ctrl_autojump", true)
   discard opt(OptionID(137)).registerTelemetryProperty("autoJump")
+  add newInputModeBoolOption(OptionID.autoSprint, "options.autosprint", "ctrl_autosprint", false)
   add newIntOption(OptionID(20), "options.renderDistance", "gfx_viewdistance", self.defaultViewDistance, self.renderDistanceLevels, false)
   discard opt(OptionID(20)).registerTelemetryProperty("viewDistanceChunks")
   add newFloatOption(OptionID(21), "options.particleRenderDistance", "gfx_particleviewdistance", 0'f32, 0'f32, 1'f32)
@@ -512,6 +513,7 @@ proc updateInputMode(self: Options, mode: InputMode) {.impl: "options_updateInpu
   opt(OptionID.sensitivity).notifyOptionValueChanged(mode)
   opt(OptionID.invertYMouse).notifyOptionValueChanged(mode)
   opt(OptionID.autoJump).notifyOptionValueChanged(mode)
+  opt(OptionID.autoSprint).notifyOptionValueChanged(mode)
   opt(OptionID.destroyVibration).notifyOptionValueChanged(mode)
   opt(OptionID.toggleCrouch).notifyOptionValueChanged(mode)
 

@@ -1795,6 +1795,7 @@ type
     lastXuid = 143
     debugMenu = 144
     showCoordinates = 145
+    autoSprint = 146
   OptionType* {.pure.} = enum
     tBool = 0
     tInputModeBool = 1

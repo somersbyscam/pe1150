@@ -3,36 +3,53 @@ import re
 
 
 LABELS = {
-    "bg_BG": ("Меню за отстраняване на грешки", "Показване на координатите", "Най-много кадри в секунда"),
-    "cs_CZ": ("Nabídka ladění", "Zobrazit souřadnice", "Limit FPS"),
-    "da_DK": ("Fejlfindingsmenu", "Vis koordinater", "Højeste framerate"),
-    "de_DE": ("Debug-Menü", "Koordinaten anzeigen", "Max. Bildrate"),
-    "el_GR": ("Μενού εντοπισμού σφαλμάτων", "Εμφάνιση συντεταγμένων", "Μέγιστη απόδοση"),
-    "en_GB": ("Debug menu", "Show coordinates", "Framerate"),
-    "en_US": ("Debug menu", "Show coordinates", "Framerate"),
-    "es_ES": ("Menú de depuración", "Mostrar coordenadas", "FPS máximos"),
-    "es_MX": ("Menú de depuración", "Mostrar coordenadas", "FPS máximos"),
-    "fi_FI": ("Virheenkorjausvalikko", "Näytä koordinaatit", "Maksimikuvataajuus"),
-    "fr_CA": ("Menu de débogage", "Afficher les coordonnées", "FPS maximum"),
-    "fr_FR": ("Menu de débogage", "Afficher les coordonnées", "FPS max"),
-    "hu_HU": ("Hibakeresési menü", "Koordináták megjelenítése", "Max FPS"),
-    "id_ID": ("Menu debug", "Tampilkan koordinat", "Tkt Bingkai Mks"),
-    "it_IT": ("Menu di debug", "Mostra coordinate", "FPS massimi"),
-    "ja_JP": ("デバッグメニュー", "座標を表示", "最大フレームレート"),
-    "ko_KR": ("디버그 메뉴", "좌표 표시", "최대 프레임률"),
-    "nb_NO": ("Feilsøkingsmeny", "Vis koordinater", "Maksimal bildefrekvens"),
-    "nl_NL": ("Debugmenu", "Coördinaten weergeven", "Max. framerate"),
-    "pl_PL": ("Menu debugowania", "Pokaż współrzędne", "Maksymalne FPS"),
-    "pt_BR": ("Menu de depuração", "Mostrar coordenadas", "Limite de quadros"),
-    "pt_PT": ("Menu de depuração", "Mostrar coordenadas", "Taxa de FPS máxima"),
-    "ru_RU": ("Дебаг меню", "Показывать координаты", "Частота кадров"),
-    "sk_SK": ("Ponuka ladenia", "Zobraziť súradnice", "Limit FPS"),
-    "sv_SE": ("Felsökningsmeny", "Visa koordinater", "Max. bildfrekvens"),
-    "tr_TR": ("Hata ayıklama menüsü", "Koordinatları göster", "Maks. Kare hızı"),
-    "uk_UA": ("Меню налагодження", "Показувати координати", "Частота кадрів"),
-    "zh_CN": ("调试菜单", "显示坐标", "最大帧率"),
-    "zh_TW": ("偵錯選單", "顯示座標", "最大 FPS"),
+    "bg_BG": ("Меню за отстраняване на грешки", "Показване на координатите", "Най-много кадри в секунда", "Автоматично спринтиране"),
+    "cs_CZ": ("Nabídka ladění", "Zobrazit souřadnice", "Limit FPS", "Automatický sprint"),
+    "da_DK": ("Fejlfindingsmenu", "Vis koordinater", "Højeste framerate", "Automatisk spurt"),
+    "de_DE": ("Debug-Menü", "Koordinaten anzeigen", "Max. Bildrate", "Automatisches Sprinten"),
+    "el_GR": ("Μενού εντοπισμού σφαλμάτων", "Εμφάνιση συντεταγμένων", "Μέγιστη απόδοση", "Αυτόματο σπριντ"),
+    "en_GB": ("Debug menu", "Show coordinates", "Framerate", "Auto Sprint"),
+    "en_US": ("Debug menu", "Show coordinates", "Framerate", "Auto Sprint"),
+    "es_ES": ("Menú de depuración", "Mostrar coordenadas", "FPS máximos", "Correr automáticamente"),
+    "es_MX": ("Menú de depuración", "Mostrar coordenadas", "FPS máximos", "Carrera automática"),
+    "fi_FI": ("Virheenkorjausvalikko", "Näytä koordinaatit", "Maksimikuvataajuus", "Automaattinen juokseminen"),
+    "fr_CA": ("Menu de débogage", "Afficher les coordonnées", "FPS maximum", "Sprint automatique"),
+    "fr_FR": ("Menu de débogage", "Afficher les coordonnées", "FPS max", "Sprint auto"),
+    "hu_HU": ("Hibakeresési menü", "Koordináták megjelenítése", "Max FPS", "Automatikus futás"),
+    "id_ID": ("Menu debug", "Tampilkan koordinat", "Tkt Bingkai Mks", "Lari Cepat Otomatis"),
+    "it_IT": ("Menu di debug", "Mostra coordinate", "FPS massimi", "Corsa automatica"),
+    "ja_JP": ("デバッグメニュー", "座標を表示", "最大フレームレート", "オート ダッシュ"),
+    "ko_KR": ("디버그 메뉴", "좌표 표시", "최대 프레임률", "자동 달리기"),
+    "nb_NO": ("Feilsøkingsmeny", "Vis koordinater", "Maksimal bildefrekvens", "Automatisk sprint"),
+    "nl_NL": ("Debugmenu", "Coördinaten weergeven", "Max. framerate", "Automatisch sprinten"),
+    "pl_PL": ("Menu debugowania", "Pokaż współrzędne", "Maksymalne FPS", "Automatyczny sprint"),
+    "pt_BR": ("Menu de depuração", "Mostrar coordenadas", "Limite de quadros", "Corrida Automática"),
+    "pt_PT": ("Menu de depuração", "Mostrar coordenadas", "Taxa de FPS máxima", "Corrida Automática"),
+    "ru_RU": ("Дебаг меню", "Показывать координаты", "Частота кадров", "Автобег"),
+    "sk_SK": ("Ponuka ladenia", "Zobraziť súradnice", "Limit FPS", "Automatický beh"),
+    "sv_SE": ("Felsökningsmeny", "Visa koordinater", "Max. bildfrekvens", "Spring automatiskt"),
+    "tr_TR": ("Hata ayıklama menüsü", "Koordinatları göster", "Maks. Kare hızı", "Otomatik Koşma"),
+    "uk_UA": ("Меню налагодження", "Показувати координати", "Частота кадрів", "Автобіг"),
+    "zh_CN": ("调试菜单", "显示坐标", "最大帧率", "自动疾跑"),
+    "zh_TW": ("偵錯選單", "顯示座標", "最大 FPS", "自動跑步"),
 }
+
+
+def controls_settings(source):
+    toggles = {}
+    for match in re.finditer(r'\{\s*"[^"]+@settings_common\.option_toggle"\s*:\s*\{[^{}]*"options\.autojump"', source):
+        toggle, end = json.JSONDecoder().raw_decode(source, match.start())
+        control = next(iter(toggle.values()))
+        name = control["$toggle_name"].removesuffix("_autojump") + "_autosprint"
+        control.update({"$option_label": "options.autosprint", "$toggle_name": name,
+                        "$option_binding_name": "#" + name, "$option_enabled_binding_name": "#" + name + "_enabled"})
+        toggles[end] = {name + "@settings_common.option_toggle": control}
+    if {next(iter(t)).split("@")[0] for t in toggles.values()} != {
+            "keyboard_mouse_autosprint", "controller_autosprint", "touch_autosprint"}:
+        raise ValueError("Missing input settings in the APK")
+    for end, toggle in reversed(toggles.items()):
+        source = source[:end] + ",\n" + json.dumps(toggle) + source[end:]
+    return source
 
 
 def video_settings(source):
@@ -106,10 +123,12 @@ def hud_layout(source):
 
 
 def install_hud(pack):
-    for name, patch in (("settings_sections/general_section.json", video_settings), ("hud_screen.json", hud_layout)):
+    for name, patch in (("settings_sections/controls_section.json", controls_settings),
+                        ("settings_sections/general_section.json", video_settings),
+                        ("hud_screen.json", hud_layout)):
         path = pack / "ui" / name
         path.write_text(patch(path.read_text(encoding="utf-8-sig")), encoding="utf-8", newline="\n")
     for path in (pack / "texts").glob("*.lang"):
-        debug, coords, framerate = LABELS.get(path.stem, LABELS["en_US"])
+        debug, coords, framerate, sprint = LABELS.get(path.stem, LABELS["en_US"])
         with path.open("a", encoding="utf-8", newline="\n") as output:
-            output.write(f"\noptions.debugMenu={debug}\noptions.showCoordinates={coords}\noptions.framerate={framerate}\n")
+            output.write(f"\noptions.debugMenu={debug}\noptions.showCoordinates={coords}\noptions.framerate={framerate}\noptions.autosprint={sprint}\n")

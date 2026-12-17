@@ -558,6 +558,18 @@ proc aiStep(self: LocalPlayer) {.impl: "localplayer_aiStep".} =
   var canSprint = true
   if not (self.getAttribute(Player.HUNGER).getCurrentValue() > FoodConstants.FOOD_SPRINT_LEVEL):
     canSprint = self.abilities.getBool(Abilities.MAYFLY)
+  var autoJump = false
+  if self.autoJumpEnabled:
+    let flying = self.abilities.getBool(Abilities.FLYING)
+    autoJump = not flying
+    if not wasJumping and not flying:
+      autoJump = true
+      if not input.jumping and self.onGround:
+        autoJump = self.unk129c > 0
+  let mode = self.clientInstance.getInput().getCurrentInputMode()
+  let autoSprint = Options.mOptions[OptionID.autoSprint].getBool(mode)
+  let sprintHeld = input.unk3d or (autoSprint and not input.unk3c and
+    abs(moveX) <= 0.8'f32 and (autoJump or not self.unkd8))
   var trySprint = false
   if self.onGround:
     if not (wasSneaking or riding) and not (oldForward >= 0.8'f32):
@@ -570,25 +582,17 @@ proc aiStep(self: LocalPlayer) {.impl: "localplayer_aiStep".} =
         trySprint = true
   if trySprint:
     if not self.isSprinting() and canSprint and not self.isUsingItem() and not self.hasEffect(MobEffect.BLINDNESS):
-      if self.unk1298 > 0 or input.unk3d:
+      if self.unk1298 > 0 or sprintHeld:
         self.setSprinting(true)
       else:
         self.unk1298 = 7
   if not self.isSprinting() and moveY >= 0.8'f32 and canSprint and not self.isUsingItem() and
       not self.hasEffect(MobEffect.BLINDNESS):
-    if not (not input.unk3d or riding):
+    if sprintHeld and not riding:
       self.setSprinting(true)
-  var autoJump = false
-  if self.autoJumpEnabled:
-    let flying = self.abilities.getBool(Abilities.FLYING)
-    autoJump = not flying
-    if not wasJumping and not flying:
-      autoJump = true
-      if not input.jumping and self.onGround:
-        autoJump = self.unk129c > 0
   if self.isSprinting():
     var stop = true
-    if sqrt(moveY * moveY + moveX * moveX) >= 0.8'f32:
+    if (not autoSprint or moveY > 0'f32) and sqrt(moveY * moveY + moveX * moveX) >= 0.8'f32:
       riding = riding or abs(moveX) > 0.8'f32
       if not riding:
         if canSprint and (autoJump or not self.unkd8):

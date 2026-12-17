@@ -699,6 +699,22 @@ proc gather3x3(cells: array[9, Color]): array[4, Color] =
     let s = addColor(addColor(addColor(cells[picks[i][0]], cells[picks[i][1]]), cells[picks[i][2]]), cells[picks[i][3]])
     result[i] = Color(r: s.r * 0.25'f32, g: s.g * 0.25'f32, b: s.b * 0.25'f32, a: s.a * 0.25'f32)
 
+const liquidInset = 0.001'f32
+
+func packedInset(cell: float32): float32 =
+  if cell >= 8'f32: 1'f32 / 128'f32
+  elif cell >= 4'f32: 1'f32 / 256'f32
+  elif cell >= 2'f32: 1'f32 / 512'f32
+  else: liquidInset
+
+proc waterInset(self: BlockTessellator, pos: BlockPos, face: int8, cell: float32): float32 =
+  if cell >= 2'f32 and cell < 16'f32:
+    let neighbor = self.cache.getBlock(pos.neighbor(face))
+    if neighbor of TransparentBlock or neighbor of HalfTransparentBlock or
+        neighbor of IceBlock or neighbor of FrostedIceBlock:
+      return packedInset(cell)
+  liquidInset
+
 proc tessellateLiquidInWorld(self: BlockTessellator, blk: LiquidBlock, pos: BlockPos, data: uint8): bool {.impl: "blocktessellator_tessellateLiquidInWorld".} =
   let occluder = initBlockOccluder(self.cache, blk, pos, self.currentShape, @(Facing.ALL_FACES), self.useForcedData)
   let material = blk.getMaterial()
@@ -738,6 +754,13 @@ proc tessellateLiquidInWorld(self: BlockTessellator, blk: LiquidBlock, pos: Bloc
     corners = gather3x3(cells)
   let graphics = BlockGraphics.mBlocks[blk.blockId.value]
   let t = self.tessellator
+  let packedWater = not self.useForcedData and material.isType(MaterialType(5)) and
+    not t.vertexFormat.halfFloatsDisabled() and MceRenderDevice.instance[].checkFeatureSupport(MceRenderFeature(8))
+  var topInset = liquidInset
+  if packedWater and (h0 == 1 or h1 == 1 or h2 == 1 or h3 == 1):
+    topInset = self.waterInset(pos, 1, float32(pos.y) + t.offset.y)
+  template height(h: float32): float32 =
+    float32(pos.y) + (if h == 1'f32 - liquidInset: 1'f32 - topInset else: h)
   if anyLow or not occluder.occludes(1):
     var uv = graphics.getTexture(pos, 1, 0)
     let angle = LiquidBlock.getSlopeAngle(self.region, pos, material)
@@ -790,23 +813,23 @@ proc tessellateLiquidInWorld(self: BlockTessellator, blk: LiquidBlock, pos: Bloc
     if not self.useForcedData:
       t.tex1(lights[0])
     t.color(corners[0])
-    h0 = h0 + -0.001'f32
-    t.vertexUV(float32(pos.x), float32(pos.y) + h0, float32(pos.z), u0, v0)
+    h0 -= liquidInset
+    t.vertexUV(float32(pos.x), height(h0), float32(pos.z), u0, v0)
     if not self.useForcedData:
       t.tex1(lights[1])
     t.color(corners[1])
-    h1 = h1 + -0.001'f32
-    t.vertexUV(float32(pos.x), float32(pos.y) + h1, float32(pos.z) + 1.0'f32, u1, v1)
+    h1 -= liquidInset
+    t.vertexUV(float32(pos.x), height(h1), float32(pos.z) + 1.0'f32, u1, v1)
     if not self.useForcedData:
       t.tex1(lights[3])
     t.color(corners[3])
-    h2 = h2 + -0.001'f32
-    t.vertexUV(float32(pos.x) + 1.0'f32, float32(pos.y) + h2, float32(pos.z) + 1.0'f32, u2, v2)
+    h2 -= liquidInset
+    t.vertexUV(float32(pos.x) + 1.0'f32, height(h2), float32(pos.z) + 1.0'f32, u2, v2)
     if not self.useForcedData:
       t.tex1(lights[2])
     t.color(corners[2])
-    h3 = h3 + -0.001'f32
-    t.vertexUV(float32(pos.x) + 1.0'f32, float32(pos.y) + h3, float32(pos.z), u3, v3)
+    h3 -= liquidInset
+    t.vertexUV(float32(pos.x) + 1.0'f32, height(h3), float32(pos.z), u3, v3)
     result = true
   let sideShade = [0.6'f32, 0.9'f32][emissive]
   if not occluder.occludes(0):
@@ -820,30 +843,34 @@ proc tessellateLiquidInWorld(self: BlockTessellator, blk: LiquidBlock, pos: Bloc
     if occluder.occludes(face):
       continue
     var xa, za, xb, zb, ha, hb: float32
+    var inset = liquidInset
+    if packedWater:
+      let cell = if face < 4: float32(pos.z) + t.offset.z else: float32(pos.x) + t.offset.x
+      inset = self.waterInset(pos, face, cell)
     case face
     of 2:
-      za = float32(pos.z) + 0.001'f32
+      za = float32(pos.z) + inset
       ha = h0
       hb = h3
       xa = float32(pos.x)
       xb = float32(pos.x +% 1)
       zb = za
     of 3:
-      za = float32(pos.z +% 1) + -0.001'f32
+      za = float32(pos.z +% 1) - inset
       ha = h2
       hb = h1
       xa = float32(pos.x +% 1)
       xb = float32(pos.x)
       zb = za
     of 4:
-      xa = float32(pos.x) + 0.001'f32
+      xa = float32(pos.x) + inset
       ha = h1
       hb = h0
       za = float32(pos.z +% 1)
       zb = float32(pos.z)
       xb = xa
     else:
-      xa = float32(pos.x +% 1) + -0.001'f32
+      xa = float32(pos.x +% 1) - inset
       ha = h3
       hb = h2
       za = float32(pos.z)
@@ -854,8 +881,8 @@ proc tessellateLiquidInWorld(self: BlockTessellator, blk: LiquidBlock, pos: Bloc
     let vBottom = uv.offsetHeight(1.0'f32, 0.0'f32)
     self.lightTex1(self.getLightColor(pos.neighbor(face)))
     t.color(Color(r: corners[0].r * sideShade, g: corners[0].g * sideShade, b: corners[0].b * sideShade, a: corners[0].a * sideShade))
-    t.vertexUV(xa, float32(pos.y) + ha, za, uv.u0, va)
-    t.vertexUV(xb, float32(pos.y) + hb, zb, uv.u1, vb)
+    t.vertexUV(xa, height(ha), za, uv.u0, va)
+    t.vertexUV(xb, height(hb), zb, uv.u1, vb)
     t.vertexUV(xb, float32(pos.y), zb, uv.u1, vBottom)
     t.vertexUV(xa, float32(pos.y), za, uv.u0, vBottom)
     result = true
