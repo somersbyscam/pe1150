@@ -21,7 +21,7 @@ proc write(self: PlayerListPacket, stream: BinaryStream) {.impl: "playerlistpack
 
 proc read(self: PlayerListPacket, stream: BinaryStream) {.impl: "playerlistpacket_read".} =
   self.action = stream.getByte()
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if self.action == 0:
     while n != 0:
       var e = PlayerListEntry(id: EntityUniqueID(id: -1))

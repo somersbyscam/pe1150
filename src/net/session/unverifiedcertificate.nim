@@ -22,7 +22,8 @@ proc construct2(self: UnverifiedCertificate, other: UnverifiedCertificate) {.imp
 
 proc fromString(T: typedesc[UnverifiedCertificate], data: string): UnverifiedCertificate {.impl: "unverifiedcertificate_fromString".} =
   var root = jsonNull()
-  if jsonParse(data, root, true) and root["chain"].isArray:
+  # a real chain has three links, each link is another level of recursion below
+  if jsonParse(data, root, true) and root["chain"].isArray and root["chain"].size <= 16:
     var head: UnverifiedCertificate = nil
     for item in root["chain"]:
       if item.isString:

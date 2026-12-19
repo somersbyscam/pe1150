@@ -28,7 +28,7 @@ proc write(self: ResourcePackStackPacket, stream: BinaryStream) {.impl: "resourc
 proc read(self: ResourcePackStackPacket, stream: BinaryStream) {.impl: "resourcepackstackpacket_read".} =
   self.mustAccept = stream.getBool()
   self.behaviorPacks.setLen(0)
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if listFits(n, 0x28):
     while n != 0:
       self.behaviorPacks.add readPackId(stream)
@@ -36,7 +36,7 @@ proc read(self: ResourcePackStackPacket, stream: BinaryStream) {.impl: "resource
   else:
     stream.skipToEnd()
   self.resourcePacks.setLen(0)
-  n = stream.getUnsignedVarInt()
+  n = stream.getListCount()
   if listFits(n, 0x28):
     while n != 0:
       self.resourcePacks.add readPackId(stream)

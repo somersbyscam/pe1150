@@ -36,7 +36,7 @@ proc read(self: AddEntityPacket, stream: BinaryStream) {.impl: "addentitypacket_
   self.velocity = stream.getVec3()
   self.rot = stream.getVec2()
   self.syncedAttributes.setLen(0)
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if not listFits(n, 16):
     stream.skipToEnd()
   else:
@@ -50,7 +50,7 @@ proc read(self: AddEntityPacket, stream: BinaryStream) {.impl: "addentitypacket_
       dec n
   self.unpackedData = stream.getDataItems()
   self.links.setLen(0)
-  n = stream.getUnsignedVarInt()
+  n = stream.getListCount()
   if not listFits(n, 24):
     stream.skipToEnd()
   else:

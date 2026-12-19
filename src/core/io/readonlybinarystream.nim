@@ -111,7 +111,8 @@ proc getUnsignedVarInt64(self: ReadOnlyBinaryStream): uint64 {.impl: "readonlybi
 
 proc getString(self: ReadOnlyBinaryStream): string {.impl: "readonlybinarystream_getString".} =
   let n = self.rawVarInt()
-  if n > 0x3ffffffc'u32:
+  # a length beyond the remaining bytes cannot be real
+  if n > 0x3ffffffc'u32 or n > uint32(self.buffer[].len) - self.readPos:
     self.readPos = uint32(self.buffer[].len)
   elif n != 0:
     result = newString(int(n))

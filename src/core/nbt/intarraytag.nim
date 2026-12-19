@@ -31,6 +31,8 @@ proc write(self: IntArrayTag, output: IDataOutput) {.impl: "intarraytag_write".}
 
 proc load(self: IntArrayTag, input: IDataInput) {.impl: "intarraytag_load".} =
   self.data.size = input.readInt()
+  # every element takes at least one byte
+  if self.data.size < 0 or self.data.size > input.numBytesLeft(): self.data.size = 0
   self.data.data = newString(max(int(self.data.size), 0) * 4)
   var i = 0'u32
   while i < uint32(max(self.data.size, 0)):

@@ -959,12 +959,15 @@ proc serializeComponents(self: ItemInstance, output: IDataOutput) {.impl: "itemi
 
 proc deserializeComponents(self: var ItemInstance, input: IDataInput) {.impl: "iteminstance_deserializeComponents".} =
   var n = input.readInt()
+  # every name takes at least one byte
+  if n > input.numBytesLeft(): n = 0
   self.canPlaceOnBlocks.setLen(0)
   for i in 0 ..< n:
     let b = Block.lookupByName(input.readString(), true)
     if b != nil:
       self.canPlaceOnBlocks.add(unowned(b))
   n = input.readInt()
+  if n > input.numBytesLeft(): n = 0
   self.canDestroyBlocks.setLen(0)
   for i in 0 ..< n:
     let b = Block.lookupByName(input.readString(), true)

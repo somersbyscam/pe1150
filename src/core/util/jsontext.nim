@@ -779,6 +779,9 @@ proc readArray(r: var JsonReader, tokenStart: JsonToken): bool =
 proc readValue(r: var JsonReader): bool =
   var token: JsonToken
   r.skipCommentTokens(token)
+  # deeper documents overflow the stack
+  if r.nodes.len > 1000:
+    return r.addError("Exceeded stackLimit in readValue().", token)
   var successful = true
   if r.collectComments and r.commentsBefore.len != 0:
     setComment(r.currentValue, r.commentsBefore, jcBefore)

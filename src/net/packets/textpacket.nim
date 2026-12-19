@@ -1,4 +1,5 @@
 import api
+from serialize import getListCount
 
 proc createRaw(T: typedesc[TextPacket], message: string): TextPacket {.impl: "textpacket_createRaw".} =
   newTextPacket(TextPacketType(0), "", message, @[])
@@ -41,7 +42,7 @@ proc read(self: TextPacket, stream: BinaryStream) {.impl: "textpacket_read".} =
     if ((0xca'u32 shr t) and 1) == 0:
       if ((0x31'u32 shr t) and 1) == 0:
         self.message = stream.getString()
-        var n = stream.getUnsignedVarInt()
+        var n = stream.getListCount()
         while n != 0:
           self.parameters.add stream.getString()
           dec n

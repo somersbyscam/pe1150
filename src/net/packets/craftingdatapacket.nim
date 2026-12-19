@@ -8,7 +8,7 @@ proc write(self: CraftingDataPacket, stream: BinaryStream) {.impl: "craftingdata
 
 proc read(self: CraftingDataPacket, stream: BinaryStream) {.impl: "craftingdatapacket_read".} =
   self.entries.setLen(0)
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if listFits(n, 0x3c):
     while n != 0:
       var e = CraftingDataEntry(result: initItemInstance(), entryType: 1)

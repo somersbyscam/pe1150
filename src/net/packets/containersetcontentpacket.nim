@@ -23,7 +23,7 @@ proc read(self: ContainerSetContentPacket, stream: BinaryStream) {.impl: "contai
   self.containerId = cast[int8](uint8(stream.getUnsignedVarInt() and 0xff))
   self.targetId = stream.getUniqueId()
   self.items.setLen(0)
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if listFits(n, 0x2c):
     while n != 0:
       self.items.add stream.getItem()
@@ -31,7 +31,7 @@ proc read(self: ContainerSetContentPacket, stream: BinaryStream) {.impl: "contai
   else:
     stream.skipToEnd()
   self.hotbar.setLen(0)
-  n = stream.getUnsignedVarInt()
+  n = stream.getListCount()
   if listFits(n, 4):
     while n != 0:
       self.hotbar.add stream.getVarInt()

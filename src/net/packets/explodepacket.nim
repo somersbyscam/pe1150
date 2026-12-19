@@ -22,7 +22,7 @@ proc read(self: ExplodePacket, stream: BinaryStream) {.impl: "explodepacket_read
   self.radius = stream.getFixedFloat(32.0)
   let origin = initBlockPos(self.pos)
   self.blocks.setLen(0)
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if listFits(n, 12):
     while n != 0:
       let d = stream.getBlockPos()

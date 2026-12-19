@@ -29,6 +29,8 @@ proc write(self: ByteArrayTag, output: IDataOutput) {.impl: "bytearraytag_write"
 
 proc load(self: ByteArrayTag, input: IDataInput) {.impl: "bytearraytag_load".} =
   self.data.size = input.readInt()
+  # a size outside the remaining bytes cannot be real
+  if self.data.size < 0 or self.data.size > input.numBytesLeft(): self.data.size = 0
   self.data.data = newString(max(int(self.data.size), 0))
   if self.data.data.len > 0:
     discard input.readBytes(addr self.data.data[0], uint32(self.data.size))

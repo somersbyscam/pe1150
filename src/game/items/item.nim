@@ -1547,7 +1547,9 @@ proc appendFormattedHovertext(self: Item, inst: ItemInstance, level: Level, text
     text.add(formatReset)
 
 proc readUserData(self: Item, inst: var ItemInstance, input: IDataInput) {.impl: "item_readUserData".} =
-  let n = int(cast[uint16](input.readShort()))
+  var n = int(cast[uint16](input.readShort()))
+  # a length beyond the remaining bytes cannot be real
+  if n > int(input.numBytesLeft()): n = 0
   if n != 0:
     var buf = newString(n)
     discard input.readBytes(addr buf[0], uint32(n))

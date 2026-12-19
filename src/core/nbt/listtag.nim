@@ -1,4 +1,5 @@
 import api
+import tagdepth
 
 proc destruct(self: ListTag) {.impl: "listtag_destruct".} =
   discard
@@ -22,13 +23,18 @@ proc write(self: ListTag, output: IDataOutput) {.impl: "listtag_write".} =
 
 proc load(self: ListTag, input: IDataInput) {.impl: "listtag_load".} =
   let id = input.readByte()
-  let count = input.readInt()
+  var count = input.readInt()
   self.list.setLen(0)
   if id < 0 or id > int8(ord(high(TagType))):
 
     self.elementType = tagEnd
     return
   self.elementType = TagType(id)
+  # end tags take no bytes, every other element takes at least one
+  if self.elementType == tagEnd or count > input.numBytesLeft(): count = 0
+  if nesting >= maxNesting: return
+  inc nesting
+  defer: dec nesting
   var i = 0'i32
   while i < count:
     let tag = Tag.newTag(self.elementType, "")

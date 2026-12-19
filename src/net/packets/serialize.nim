@@ -72,6 +72,16 @@ template listFits*(n: uint32, elemSize: uint32): bool =
 template skipToEnd*(s: ReadOnlyBinaryStream) =
   s.readPos = uint32(s.buffer[].len)
 
+proc bytesLeft*(s: ReadOnlyBinaryStream): uint32 {.raises: [].} =
+  uint32(s.buffer[].len) - s.readPos
+
+proc getListCount*(s: ReadOnlyBinaryStream): uint32 {.raises: [].} =
+  # every element takes at least one byte, a longer list cannot be real
+  result = s.getUnsignedVarInt()
+  if result > s.bytesLeft():
+    s.skipToEnd()
+    result = 0
+
 proc writeEntityLink*(s: BinaryStream, v: EntityLink) {.raises: [].} =
   s.writeVarInt64(v.a.id)
   s.writeVarInt64(v.b.id)
@@ -181,7 +191,7 @@ proc writeDataItems*(s: BinaryStream, items: seq[DataItem]) {.raises: [].} =
       s.writeDataItem(it)
 
 proc getDataItems*(s: ReadOnlyBinaryStream): seq[DataItem] {.raises: [].} =
-  var n = s.getUnsignedVarInt()
+  var n = s.getListCount()
   while n != 0:
     let it = s.getDataItem()
     if not it.isNil:
@@ -224,7 +234,7 @@ proc writeGameRulesData*(s: BinaryStream, d: GameRulesChangedPacketData) {.raise
       s.writeBool(r.rule.getBool())
 
 proc getGameRulesData*(s: ReadOnlyBinaryStream): GameRulesChangedPacketData {.raises: [].} =
-  var n = s.getUnsignedVarInt()
+  var n = s.getListCount()
   if not listFits(n, 12):
     s.skipToEnd()
     return
@@ -295,7 +305,7 @@ proc writeCommandOrigin*(s: BinaryStream, d: CommandOriginData) {.raises: [].} =
     s.writeVarInt(d.unk18)
   else: discard
 
-proc getCommandOrigin*(s: ReadOnlyBinaryStream): CommandOriginData {.raises: [].} =
+proc getCommandOrigin*(s: ReadOnlyBinaryStream, depth = 0): CommandOriginData {.raises: [].} =
   result = initCommandOriginData()
   let kind = s.getUnsignedVarInt() and 0xff
   result.kind = cast[CommandOriginType](kind)
@@ -304,12 +314,16 @@ proc getCommandOrigin*(s: ReadOnlyBinaryStream): CommandOriginData {.raises: [].
   of 0, 4, 3, 7:
     result.entityId.id = s.getVarInt64()
   of 8:
-    let a = s.getCommandOrigin()
+    # every wrapped origin is another level of recursion
+    if depth >= 16:
+      result.kind = cast[CommandOriginType](0xff)
+      return
+    let a = s.getCommandOrigin(depth + 1)
     var ra: ref CommandOriginData
     new(ra)
     ra[] = initCommandOriginData(a)
     result.origin = ra
-    let b = s.getCommandOrigin()
+    let b = s.getCommandOrigin(depth + 1)
     var rb: ref CommandOriginData
     new(rb)
     rb[] = initCommandOriginData(b)

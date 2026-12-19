@@ -25,7 +25,7 @@ proc read(self: CraftingEventPacket, stream: BinaryStream) {.impl: "craftingeven
   self.containerType = stream.getVarInt()
   self.recipeId = stream.getUuid()
   self.input.setLen(0)
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if listFits(n, 0x2c):
     while n != 0:
       self.input.add stream.getItem()
@@ -33,7 +33,7 @@ proc read(self: CraftingEventPacket, stream: BinaryStream) {.impl: "craftingeven
   else:
     stream.skipToEnd()
   self.output.setLen(0)
-  n = stream.getUnsignedVarInt()
+  n = stream.getListCount()
   if listFits(n, 0x2c):
     while n != 0:
       self.output.add stream.getItem()

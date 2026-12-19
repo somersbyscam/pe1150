@@ -7,7 +7,7 @@ proc writeItems(stream: BinaryStream, items: seq[ItemInstance]) =
     stream.writeItem(it)
 
 proc readItems(stream: ReadOnlyBinaryStream): seq[ItemInstance] =
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if listFits(n, 0x2c):
     while n != 0:
       result.add stream.getItem()
@@ -32,7 +32,9 @@ proc writeShaped(stream: BinaryStream, recipe: ShapedRecipe) =
 proc readShaped(stream: ReadOnlyBinaryStream): ShapedRecipe =
   let width = stream.getVarInt()
   let height = stream.getVarInt()
-  let total = cast[int32](cast[uint32](height) * cast[uint32](width))
+  var total = cast[int32](cast[uint32](height) * cast[uint32](width))
+  # every ingredient takes at least one byte
+  if cast[uint32](total) > stream.bytesLeft(): total = 0
   var ingredients: seq[ItemInstance] = @[]
   if total != 0:
     for i in 0 ..< int(cast[uint32](total)):

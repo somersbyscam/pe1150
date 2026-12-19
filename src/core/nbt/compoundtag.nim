@@ -1,4 +1,5 @@
 import api
+import tagdepth
 
 proc find(self: CompoundTag, name: string): Tag =
   self.tags.getOrDefault(name)
@@ -37,6 +38,10 @@ proc write(self: CompoundTag, output: IDataOutput) {.impl: "compoundtag_write".}
 
 proc load(self: CompoundTag, input: IDataInput) {.impl: "compoundtag_load".} =
   self.tags.clear()
+  # deeper nesting than any real data would overflow the stack
+  if nesting >= maxNesting: return
+  inc nesting
+  defer: dec nesting
   var name = ""
   while true:
     let tag = Tag.readNamedTag(input, name)

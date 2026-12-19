@@ -23,7 +23,9 @@ proc read(self: ResourcePackChunkDataPacket, stream: BinaryStream) {.impl: "reso
   self.packId = stream.getString()
   self.chunkIndex = stream.getUnsignedInt()
   self.progress = stream.getUnsignedInt64()
-  let n = stream.getUnsignedInt()
+  var n = stream.getUnsignedInt()
+  # a length beyond the remaining bytes cannot be real
+  if n > uint32(stream.buffer[].len) - stream.readPos: n = 0
   self.data.setLen(int(n))
   if cast[int32](n) > 0:
     for i in 0 ..< int(n):

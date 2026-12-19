@@ -41,7 +41,7 @@ proc read(self: ClientboundMapItemDataPacket, stream: BinaryStream) {.impl: "cli
   self.mapIds[0] = stream.getUniqueId()
   self.typeFlags = stream.getUnsignedVarInt()
   if (self.typeFlags and 8) != 0:
-    let n = int(stream.getUnsignedVarInt())
+    let n = int(stream.getListCount())
     let old = self.mapIds.len
     self.mapIds.setLen(n)
     for i in old ..< n:
@@ -53,7 +53,7 @@ proc read(self: ClientboundMapItemDataPacket, stream: BinaryStream) {.impl: "cli
   if (self.typeFlags and 6) != 0:
     self.scale = cast[int8](stream.getByte())
   if (self.typeFlags and 4) != 0:
-    let n = int(stream.getUnsignedVarInt())
+    let n = int(stream.getListCount())
     self.decorations.setLen(n)
     for i in 0 ..< n:
       let b = uint8(cast[uint32](stream.getVarInt()) and 0xff)
@@ -75,7 +75,9 @@ proc read(self: ClientboundMapItemDataPacket, stream: BinaryStream) {.impl: "cli
     self.height = stream.getVarInt()
     self.startX = stream.getVarInt()
     self.startY = stream.getVarInt()
-    let total = int(cast[uint32](self.height *% self.width))
+    var total = int(cast[uint32](self.height *% self.width))
+    # every pixel takes at least one byte
+    if total > int(stream.bytesLeft()): total = 0
     self.mapPixels.setLen(total)
     for i in 0 ..< total:
       self.mapPixels[i] = stream.getUnsignedVarInt()

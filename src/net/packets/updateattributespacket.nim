@@ -25,7 +25,7 @@ proc write(self: UpdateAttributesPacket, stream: BinaryStream) {.impl: "updateat
 proc read(self: UpdateAttributesPacket, stream: BinaryStream) {.impl: "updateattributespacket_read".} =
   self.runtimeId = stream.getRuntimeId()
   self.attributes.setLen(0)
-  var n = stream.getUnsignedVarInt()
+  var n = stream.getListCount()
   if listFits(n, 20):
     while n != 0:
       var data: UpdateAttributesPacketAttributeData
