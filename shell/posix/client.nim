@@ -1,6 +1,7 @@
 import api, imports
 import ./clock
 import platform, gl, audio
+import ../gamepad
 
 type Touch = object
   active: bool
@@ -100,8 +101,30 @@ proc feedKey*(androidKey: int32, down: bool) =
     Keyboard.inputs.add KeyboardInput(state: int32(down), key: uint8(key))
     Keyboard.states[key] = int32(down)
 
+proc feedGamepadDevice*(deviceId: int32, connected, crete: bool) =
+  if client != nil:
+    gamepadConnect(deviceId, connected, crete)
+
+proc feedGamepadKey*(deviceId, code: int32, down: bool) =
+  if client != nil and not client.paused:
+    gamepadAndroidKey(deviceId, code, down)
+
+proc feedGamepadButton*(deviceId, button: int32, down: bool) =
+  if client != nil and not client.paused:
+    gamepadButton(deviceId, button, down)
+
+proc feedGamepadMotion*(deviceId: int32, lx, ly, rx, ry, lt, rt, hx, hy: float32) =
+  if client != nil and not client.paused:
+    gamepadAndroidMotion(deviceId, lx, ly, rx, ry, lt, rt, hx, hy)
+
+proc feedGamepadAxis*(deviceId, axis, value: int32) =
+  if client != nil and not client.paused:
+    let norm = clamp(float32(value) / 32767'f32, -1'f32, 1'f32)
+    gamepadAxis(deviceId, axis, norm)
+
 proc releaseInputs() =
   releaseTouches()
+  gamepadReleaseAll()
   for key, state in Keyboard.states.mpairs:
     if state != 0:
       Keyboard.inputs.add KeyboardInput(state: 0, key: uint8(key))

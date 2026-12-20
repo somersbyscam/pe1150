@@ -18,6 +18,9 @@ void synTrim(void);
 void synStop(void);
 void synTouch(int, int, int, int);
 void synKey(int, int);
+void synGamepadDevice(int, int, int);
+void synGamepadKey(int, int, int);
+void synGamepadMotion(int, float, float, float, float, float, float, float, float);
 int synImport(const char *, const char *);
 void synEdit(const char *, int);
 void synStorageResult(int);
@@ -121,6 +124,17 @@ JNIEXPORT void JNICALL GAME(touch)(JNIEnv *env, jobject self, jint id, jint acti
 }
 JNIEXPORT void JNICALL GAME(key)(JNIEnv *env, jobject self, jint code, jboolean down) {
     synKey(code, down);
+}
+JNIEXPORT void JNICALL GAME(gamepadDevice)(JNIEnv *env, jobject self, jint id, jboolean connected, jboolean crete) {
+    synGamepadDevice(id, connected, crete);
+}
+JNIEXPORT void JNICALL GAME(gamepadKey)(JNIEnv *env, jobject self, jint id, jint code, jboolean down) {
+    synGamepadKey(id, code, down);
+}
+JNIEXPORT void JNICALL GAME(gamepadMotion)(JNIEnv *env, jobject self, jint id,
+                                           jfloat lx, jfloat ly, jfloat rx, jfloat ry,
+                                           jfloat lt, jfloat rt, jfloat hx, jfloat hy) {
+    synGamepadMotion(id, lx, ly, rx, ry, lt, rt, hx, hy);
 }
 JNIEXPORT void JNICALL GAME(edit)(JNIEnv *env, jobject self, jbyteArray data, jint caret) {
     if (!data) {

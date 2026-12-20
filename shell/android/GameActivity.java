@@ -58,9 +58,13 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private native void key(int code, boolean down);
     private native void touch(int id, int action, int x, int y);
     private native void edit(byte[] text, int caret);
+    private native void gamepadDevice(int id, boolean connected, boolean crete);
+    private native void gamepadKey(int id, int code, boolean down);
+    private native void gamepadMotion(int id, float lx, float ly, float rx, float ry, float lt, float rt, float hx, float hy);
 
     private final BlockingQueue<Runnable> commands = new LinkedBlockingQueue<>();
     private final DisplaySurface display = DisplaySurface.create();
+    private Object gamepads;
     private SurfaceView screen;
     private EditText editor;
     private boolean changing, pickingImage;
@@ -133,6 +137,10 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             keyboardHeight = editor.hasFocus() ? Math.max(0, layout.getRootView().getHeight() - bounds.bottom) : 0;
         });
         setContentView(layout);
+        if (Build.VERSION.SDK_INT >= 16) {
+            gamepads = new GamepadMonitor(this, (id, connected, crete) ->
+                commands.offer(() -> { if (started) gamepadDevice(id, connected, crete); }));
+        }
         thread = new Thread(null, this::gameLoop, "game", 16 * 1024 * 1024);
         thread.start();
         if (state == null) imports.receive(getIntent());
@@ -182,14 +190,54 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         });
     }
 
+    private static boolean isGamepadKey(int code) {
+        return (code >= KeyEvent.KEYCODE_BUTTON_A && code <= KeyEvent.KEYCODE_BUTTON_MODE) ||
+               (code >= KeyEvent.KEYCODE_BUTTON_1 && code <= KeyEvent.KEYCODE_BUTTON_16);
+    }
+
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int code = event.getKeyCode();
         if (editor == null || editor.hasFocus() || code == KeyEvent.KEYCODE_VOLUME_UP ||
                 code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_MUTE)
             return super.dispatchKeyEvent(event);
+        int source = event.getSource();
+        boolean fromGamepad = (source & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD ||
+                              (source & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK ||
+                              isGamepadKey(code);
+        if (fromGamepad) {
+            if (event.getRepeatCount() > 0) return true;
+            int id = event.getDeviceId();
+            boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+            commands.offer(() -> { if (started) gamepadKey(id, code, down); });
+            return true;
+        }
         boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
         commands.offer(() -> { if (started) key(code, down); });
         return true;
+    }
+
+    @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (Build.VERSION.SDK_INT >= 12 &&
+                (event.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK &&
+                event.getAction() == MotionEvent.ACTION_MOVE) {
+            int id = event.getDeviceId();
+            boolean crete = Build.VERSION.SDK_INT >= 16 && gamepads != null && ((GamepadMonitor)gamepads).isCrete(id);
+            float lx = event.getAxisValue(MotionEvent.AXIS_X);
+            float ly = event.getAxisValue(MotionEvent.AXIS_Y);
+            float hx = event.getAxisValue(MotionEvent.AXIS_HAT_X);
+            float hy = event.getAxisValue(MotionEvent.AXIS_HAT_Y);
+            float rx = crete ? event.getAxisValue(MotionEvent.AXIS_RX)
+                             : event.getAxisValue(MotionEvent.AXIS_Z) + event.getAxisValue(MotionEvent.AXIS_RX);
+            float ry = crete ? event.getAxisValue(MotionEvent.AXIS_RY)
+                             : event.getAxisValue(MotionEvent.AXIS_RZ) + event.getAxisValue(MotionEvent.AXIS_RY);
+            float lt = crete ? event.getAxisValue(MotionEvent.AXIS_Z)
+                             : Math.max(event.getAxisValue(MotionEvent.AXIS_LTRIGGER), event.getAxisValue(MotionEvent.AXIS_BRAKE));
+            float rt = crete ? event.getAxisValue(MotionEvent.AXIS_RZ)
+                             : Math.max(event.getAxisValue(MotionEvent.AXIS_RTRIGGER), event.getAxisValue(MotionEvent.AXIS_GAS));
+            commands.offer(() -> { if (started) gamepadMotion(id, lx, ly, rx, ry, lt, rt, hx, hy); });
+            return true;
+        }
+        return super.dispatchGenericMotionEvent(event);
     }
 
     @Override public void onBackPressed() { commands.offer(() -> { if (started) key(4, true); }); }
@@ -220,6 +268,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
                     Locale.getDefault().toString(), getPackageName(), deviceModel(), w, h, dpi);
                 Log.i("synonim", "game initialized");
                 started = true;
+                if (Build.VERSION.SDK_INT >= 16 && gamepads != null) ((GamepadMonitor)gamepads).scan();
                 focus(focused);
                 if (!resumed) pauseGame();
             } else {
@@ -270,6 +319,10 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     }
     @Override protected void onDestroy() {
         destroyed = true;
+        if (Build.VERSION.SDK_INT >= 16 && gamepads != null) {
+            ((GamepadMonitor)gamepads).close();
+            gamepads = null;
+        }
         stopMultiplayerService();
         if (!loading) sync(() -> running = false);
         super.onDestroy();

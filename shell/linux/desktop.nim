@@ -191,6 +191,9 @@ proc tick*(self: DesktopClient, pending: var seq[string]): bool =
     of 11:
       if not self.hidden: Mouse.instance.inputs.add MouseAction(x: -1, y: -1)
     of 12: feedTouch(e.code, e.down, e.x, e.y)
+    of 13: feedGamepadDevice(e.code, down, false)
+    of 14: feedGamepadButton(e.x, e.code, down)
+    of 15: feedGamepadAxis(e.x, e.code, e.y)
     else: discard
   if self.destroyRequested: return false
   if self.paused:

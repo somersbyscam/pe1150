@@ -30,6 +30,12 @@ proc trim() {.exportc: "synTrim", cdecl.} = clientLowMemory()
 proc stop() {.exportc: "synStop", cdecl.} = clientStop()
 proc touch(id, action, x, y: int32) {.exportc: "synTouch", cdecl.} = feedTouch(id, action, x, y)
 proc key(code, down: int32) {.exportc: "synKey", cdecl.} = feedKey(code, down != 0)
+proc gamepadDevice(id, connected, crete: int32) {.exportc: "synGamepadDevice", cdecl.} =
+  feedGamepadDevice(id, connected != 0, crete != 0)
+proc gamepadKey(id, code, down: int32) {.exportc: "synGamepadKey", cdecl.} =
+  feedGamepadKey(id, code, down != 0)
+proc gamepadMotion(id: int32, lx, ly, rx, ry, lt, rt, hx, hy: float32) {.exportc: "synGamepadMotion", cdecl.} =
+  feedGamepadMotion(id, lx, ly, rx, ry, lt, rt, hx, hy)
 proc edit(text: cstring, caret: int32) {.exportc: "synEdit", cdecl.} =
   if text != nil:
     feedText($text)

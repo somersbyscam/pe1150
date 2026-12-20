@@ -1,7 +1,7 @@
 import api
 import ui/core/uicoretypes
 from ui/components/texteditcomponent import editTextAt
-import winbase, winwindow, wingl, winglhooks, winimage, winshell, winfile, windialog
+import winbase, winwindow, wingl, winglhooks, winimage, winshell, winfile, windialog, wingamepad
 import ../sound/fmodsound
 
 export winwindow, winglhooks, fmodsound, winshell
@@ -387,6 +387,7 @@ proc clipboardText(self: DesktopClient): string =
 include ../desktop/textinput
 
 proc releaseInput(self: AppPlatformWinClient) =
+  releaseWinGamepads()
   for key in 1 .. 255:
     if Keyboard.states[key] != 0:
       feedKey(int32(key), false)
@@ -474,6 +475,8 @@ proc clientStart*(config: ClientConfig, log: proc (text: string) {.nimcall, rais
 proc clientFrame*(self: AppPlatformWinClient): bool =
   for event in pumpMessages(self.window):
     self.handleEvent(event)
+  if self.window.focused and not self.window.minimized:
+    pollWinGamepads()
   holdPointer(self.window)
   if self.initialized and self.wantFullscreen >= 0:
     let on = self.wantFullscreen == 1

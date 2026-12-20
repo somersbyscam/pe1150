@@ -18,6 +18,8 @@ static int width, height, logicalWidth, logicalHeight;
 static int captured, focused;
 static int inbox = -1, owner = -1;
 static struct sockaddr_un endpoint;
+static SDL_GameController *pads[8];
+static SDL_JoystickID padIds[8];
 
 typedef struct {
     int kind, code, down, repeat, x, y;
@@ -25,8 +27,55 @@ typedef struct {
 } GameEvent;
 
 enum {
-    KEY = 1, TEXT, MOVE, DELTA, BUTTON, WHEEL, FOCUS, MINIMIZE, CLOSE, DROP, LEAVE, TOUCH
+    KEY = 1, TEXT, MOVE, DELTA, BUTTON, WHEEL, FOCUS, MINIMIZE, CLOSE, DROP, LEAVE, TOUCH,
+    PAD_DEVICE, PAD_BUTTON, PAD_AXIS
 };
+
+static int openPad(int index) {
+    if (!SDL_IsGameController(index)) return -1;
+    SDL_GameController *pad = SDL_GameControllerOpen(index);
+    if (!pad) return -1;
+    SDL_JoystickID id = SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(pad));
+    for (int i = 0; i < 8; i++) {
+        if (pads[i] && padIds[i] == id) { SDL_GameControllerClose(pad); return -1; }
+    }
+    for (int i = 0; i < 8; i++) {
+        if (!pads[i]) { pads[i] = pad; padIds[i] = id; return (int)id; }
+    }
+    SDL_GameControllerClose(pad);
+    return -1;
+}
+
+static int closePad(SDL_JoystickID id) {
+    for (int i = 0; i < 8; i++) {
+        if (pads[i] && padIds[i] == id) {
+            SDL_GameControllerClose(pads[i]);
+            pads[i] = NULL;
+            return (int)id;
+        }
+    }
+    return -1;
+}
+
+static int padButton(Uint8 button) {
+    switch (button) {
+        case SDL_CONTROLLER_BUTTON_A: return 0;
+        case SDL_CONTROLLER_BUTTON_B: return 1;
+        case SDL_CONTROLLER_BUTTON_X: return 2;
+        case SDL_CONTROLLER_BUTTON_Y: return 3;
+        case SDL_CONTROLLER_BUTTON_DPAD_UP: return 4;
+        case SDL_CONTROLLER_BUTTON_DPAD_DOWN: return 5;
+        case SDL_CONTROLLER_BUTTON_DPAD_LEFT: return 6;
+        case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: return 7;
+        case SDL_CONTROLLER_BUTTON_LEFTSTICK: return 8;
+        case SDL_CONTROLLER_BUTTON_RIGHTSTICK: return 9;
+        case SDL_CONTROLLER_BUTTON_LEFTSHOULDER: return 10;
+        case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: return 11;
+        case SDL_CONTROLLER_BUTTON_BACK: return 12;
+        case SDL_CONTROLLER_BUTTON_START: return 13;
+        default: return -1;
+    }
+}
 
 static int keycode(SDL_Scancode key) {
     if (key >= SDL_SCANCODE_A && key <= SDL_SCANCODE_Z) return 'A' + key - SDL_SCANCODE_A;
@@ -115,7 +164,9 @@ const char *gameOpen(const char *driver, const char *title, const char *icon) {
     SDL_SetHint(SDL_HINT_IME_SHOW_UI, "1");
     SDL_SetHint("SDL_VIDEO_WAYLAND_WMCLASS", "synonim");
     SDL_SetHint("SDL_VIDEO_X11_WMCLASS", "synonim");
-    if (SDL_Init(SDL_INIT_EVENTS)) return SDL_GetError();
+    if (SDL_Init(SDL_INIT_EVENTS | SDL_INIT_GAMECONTROLLER)) {
+        if (SDL_Init(SDL_INIT_EVENTS)) return SDL_GetError();
+    }
     if (!*driver) driver = SDL_getenv("SDL_VIDEODRIVER");
     if (driver && *driver) {
         if (!openWindow(driver, title)) return SDL_GetError();
@@ -215,6 +266,37 @@ int gamePoll(GameEvent *out) {
             out->x = event.tfinger.x * width;
             out->y = event.tfinger.y * height;
             return 1;
+        case SDL_CONTROLLERDEVICEADDED: {
+            int id = openPad(event.cdevice.which);
+            if (id < 0) continue;
+            out->kind = PAD_DEVICE;
+            out->code = id + 1;
+            out->down = 1;
+            return 1;
+        }
+        case SDL_CONTROLLERDEVICEREMOVED: {
+            int id = closePad(event.cdevice.which);
+            if (id < 0) continue;
+            out->kind = PAD_DEVICE;
+            out->code = id + 1;
+            out->down = 0;
+            return 1;
+        }
+        case SDL_CONTROLLERBUTTONDOWN: case SDL_CONTROLLERBUTTONUP: {
+            int btn = padButton(event.cbutton.button);
+            if (btn < 0) continue;
+            out->kind = PAD_BUTTON;
+            out->x = (int)event.cbutton.which + 1;
+            out->code = btn;
+            out->down = event.type == SDL_CONTROLLERBUTTONDOWN;
+            return 1;
+        }
+        case SDL_CONTROLLERAXISMOTION:
+            out->kind = PAD_AXIS;
+            out->x = (int)event.caxis.which + 1;
+            out->code = event.caxis.axis;
+            out->y = event.caxis.value;
+            return 1;
         default: continue;
         }
     }
@@ -260,6 +342,9 @@ int gameSend(const char *path) {
 }
 
 void gameClose(void) {
+    for (int i = 0; i < 8; i++) {
+        if (pads[i]) { SDL_GameControllerClose(pads[i]); pads[i] = NULL; }
+    }
     if (inbox >= 0) {
         close(inbox);
         if (owner >= 0) { unlink(endpoint.sun_path); close(owner); }
