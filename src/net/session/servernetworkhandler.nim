@@ -799,6 +799,8 @@ proc handle(self: ServerNetworkHandler, source: NetworkIdentifier, packet: UseIt
     p.unk1084 = p.tickCount
     discard self.gameMode.useItem(p, item)
     return
+  # a bucket empties its damage value as a block id
+  if item.item == Item.mBucket and not item.item.isValidAuxValue(int32(item.getAuxValue())): return
   let blk = p.getRegion().getBlock(packet.pos)
   if not (p.distanceTo(initVec3(packet.pos)) > 12.0'f32) and not blk.isType(Block.mInvisibleBedrock) and
       blk.blockId.value == packet.blockId and (p.isSneaking() or not blk.use(p, packet.pos)):

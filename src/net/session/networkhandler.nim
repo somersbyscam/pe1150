@@ -92,6 +92,9 @@ proc runEvents(self: NetworkHandler) {.impl: "networkhandler_runEvents".} =
       self.eventLoop(self.callback, c)
 
 proc eventLoop(self: NetworkHandler, callback: NetEventCallback, connection: var NetworkHandlerConnection) {.impl: "networkhandler_eventLoop".} =
+  if connection.closeConnection:
+    self.rakPeerClose(connection.id, true)
+    return
   while true:
     var data = ""
     let status = connection.peer.receivePacket(data)
